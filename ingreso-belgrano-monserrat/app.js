@@ -1518,12 +1518,13 @@
       {title:'¡Mirá todo lo que ya sabés!',
        body:'En el simulacro resolviste muy bien fracciones, operaciones con decimales, conversiones de medidas y problemas de perímetros y circunferencia. También pudiste combinar varias cuentas para llegar a un resultado.',
        closing:'Esa manera de pensar te va a servir mucho en el examen.'},
-      {title:'Tres detalles para aprender mejor',
+      {title:'Cuatro detalles para aprender mejor',
        body:'Los desafíos de hoy te van a ayudar a revisar:',
        focus:[
          'MCM: cuando dos colectivos pasan cada cierta cantidad de minutos, buscá el primer múltiplo que comparten.',
          'Problemas de reparto: distinguí cuánto se usó de cuánto queda antes de dividir.',
-         'Ángulos: los suplementarios suman 180°; los complementarios, 90°.'
+         'Ángulos: los suplementarios suman 180°; los complementarios, 90°.',
+         'Descuentos: con la regla de tres calculá el porcentaje y después restalo para encontrar el precio final.'
        ]},
       {title:'¿Cómo aprovechar los desafíos?',
        body:'Leé con calma qué te pregunta cada problema. Hacé las cuentas en papel si te ayuda y comprobá si la respuesta tiene sentido.',
@@ -1548,6 +1549,15 @@
 
   const SATURDAY_REMEDIAL={
     p1:[
+      {id:'SAT26-A-04',title:'Descuento con regla de tres simple',
+        prompt:'Una mochila cuesta $40.000 y tiene un 15 % de descuento. Usá una regla de tres simple para calcular el descuento y escribí cuál es el PRECIO FINAL de la mochila.',
+        steps:[
+          'El precio original ($40.000) representa el 100 %. El 15 % es la parte que vamos a descontar.',
+          'Armá la regla de tres: 100 % → $40.000; 15 % → x. Calculá x = 40.000 × 15 ÷ 100 = $6.000.',
+          '¡Atención! $6.000 es el DESCUENTO, no el precio que vas a pagar. Restalo al precio original: 40.000 − 6.000 = 34.000.',
+          'Respuesta: el precio final es $34.000. Para comprobar: tiene que ser menor que $40.000.'
+        ]},
+
       {id:'SAT26-A-01',title:'¿Cuándo vuelven a coincidir?',
         prompt:'Dos colectivos pasan por la misma parada: uno cada 6 minutos y otro cada 8 minutos. Si acaban de pasar juntos, ¿dentro de cuántos minutos volverán a coincidir?',
         steps:[
@@ -1637,7 +1647,7 @@
     },
     '2026-11-28':{
       p1:{heading:'Tres repasos para llegar con confianza',intro:'Revisión breve del simulacro de Matemática. Respondé primero, leé cada explicación y confirmá que la leíste antes de continuar. Podés usar papel y lapicera.',
-        tasks:[{id:'revision-m',label:'MCM, problemas con cantidades restantes y ángulos',detail:'3 consignas breves basadas en los errores del simulacro. La explicación paso a paso es obligatoria para avanzar.',action:'remedial:p1'}]},
+        tasks:[{id:'revision-m',label:'Descuentos, MCM, repartos y ángulos',detail:'4 consignas breves para reforzar procedimientos. La explicación paso a paso es obligatoria para avanzar.',action:'remedial:p1'}]},
       p2:{heading:'Tres repasos para llegar con confianza',intro:'Revisión breve del simulacro de Matemática. Respondé primero, leé cada explicación y confirmá que la leíste antes de continuar. Podés usar papel y lapicera.',
         tasks:[{id:'revision-m',label:'Decimales, litros y fracciones irreducibles',detail:'3 consignas breves basadas en los errores del simulacro. La explicación paso a paso es obligatoria para avanzar.',action:'remedial:p2'}]}
     },
@@ -1863,7 +1873,7 @@
         '<button class="primary-button" type="button" data-week-action="feedback-next" data-week-date="2026-11-28">Leer tarjeta '+(index+2)+'</button>':
         '<div class="week-feedback-finish"><label class="week-remedial-ack week-feedback-ack">'+
         '<input id="week-feedback-read" type="checkbox"> Leí las tres tarjetas y sé qué voy a practicar</label>'+
-        '<button class="primary-button" type="button" data-week-action="ack-remedial-intro" data-week-date="2026-11-28" disabled>Empezar mis 3 desafíos</button></div>')+
+        '<button class="primary-button" type="button" data-week-action="ack-remedial-intro" data-week-date="2026-11-28" disabled>Empezar mis '+SATURDAY_REMEDIAL[pid].length+' desafíos</button></div>')+
       '</div></div>';
   }
   function renderSaturdayRemedial(profile,task,date,status){
@@ -1880,7 +1890,7 @@
       renderSaturdayFeedbackCard(pid,true)+'</details>';
     const open=saturdayReviewOpen===pid;
     const toggle='<button class="primary-button" type="button" data-week-action="open-remedial" data-week-date="'+date+'">'+
-      (open?'Ocultar repaso':status==='completed'?'Ver explicaciones':status==='active'?'Continuar repaso':'Comenzar los 3 desafíos')+
+      (open?'Ocultar repaso':status==='completed'?'Ver explicaciones':status==='active'?'Continuar repaso':'Comenzar los '+questions.length+' desafíos')+
       '</button>';
     if(!open)return feedbackReview+toggle+'<small>Resueltos y explicados: '+done+' de '+questions.length+'. No necesitás repetir lo completado.</small>';
     if(done===questions.length){
@@ -1892,7 +1902,7 @@
           q.steps.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+
           '</ol></div></section>';
       }).join('');
-      return feedbackReview+toggle+'<div class="week-remedial-panel"><h4>¡Terminaste los tres repasos!</h4>'+
+      return feedbackReview+toggle+'<div class="week-remedial-panel"><h4>¡Terminaste los '+questions.length+' repasos!</h4>'+
         '<p>Repasaste los procedimientos con calma. No necesitás hacer más ejercicios de este bloque.</p>'+
         '<details><summary>Releer las explicaciones cuando quieras</summary>'+summary+'</details></div>';
     }
@@ -2007,7 +2017,7 @@
       saveState();
       renderWeekPlan();
       renderWeekFamily();
-      if(completed)toast('¡Repaso terminado! Leíste las tres explicaciones.');
+      if(completed)toast('¡Repaso terminado! Leíste todas las explicaciones.');
       else window.requestAnimationFrame(()=>$('#week-remedial-answer')?.focus());
     }
   }
