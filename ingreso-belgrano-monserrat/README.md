@@ -456,3 +456,10 @@ A continuación del simulacro en papel se suma un bloque individual de **tres de
 Cada consigna exige escribir una respuesta **antes** de mostrar un ejemplo de corrección. Después se confirma «Leí el ejemplo y revisé mi respuesta» para avanzar a la siguiente. Las respuestas abiertas requieren revisión adulta; leer el ejemplo no equivale a una corrección automática ni a dominio de la habilidad.
 
 Persistencia por perfil y actividad en `profile.weekLanguageResponses['2026-11-29']['revision-l'].items[<id>]` (`answerText`, `answeredAt`, `modelReadAt`); los tres ejemplos revisados registran `weekLog['2026-11-29']['revision-l']` como `repaso_guiado_lengua`, `reviewed:false`. Si se recarga la app, se retoma donde estaba sin repetir; al terminar se puede releer sin rehacer. El estado de los simulacros en papel, la progresión previa y el mastery no se modifican. Se conserva el cierre liviano del lunes 30.
+
+
+## v6.47.0 — fragmentos literales de producciones narrativas (29/11/2026)
+
+En el desafío `SUN26-LA-03` se sustituyó el fragmento **adaptado** por un pasaje **literal** de la narración de Julia y Nani, incluyendo errores originales como `sollosos`, `julia`, `nundún`, `unsolo`, `qué` y `cachibaches`. En `SUN26-LV-03` se hizo lo mismo con un pasaje continuo literal del relato de Maxi, incluyendo `hací`, `plazaa`, `afortuandamente`, `busar`, `untaxi` y `lledó`. Las consignas identifican explícitamente los textos como su escritura original, invitan a corregir sin cambiar lo sucedido y ofrecen una versión posible, no una reescritura obligatoria. Se mantiene la respuesta antes del ejemplo, la confirmación de lectura y el guardado por perfil.
+
+Se conservaron los IDs de los desafíos, sus estructuras de registro, el cierre original del simulacro y los avances existentes. Según la consulta al estado remoto inmediatamente anterior al cambio, ninguno de los perfiles había registrado respuestas de este bloque de Lengua todavía. Actualización visible y caché v6.47.0.
