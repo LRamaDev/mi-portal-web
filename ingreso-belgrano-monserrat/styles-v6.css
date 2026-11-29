@@ -276,3 +276,18 @@ body.ingreso-visitor #profile-gate,body.ingreso-visitor #profile-switch,body.ing
 .week-feedback-revisit>summary{font-size:.86rem;cursor:pointer;line-height:1.45;font-weight:700;color:#245b80;padding:7px 2px}
 .week-feedback-revisit .week-feedback-card{margin:6px 0 0}
 @media(max-width:600px){.week-feedback-card{padding:13px}.week-feedback-strength,.week-feedback-focus{padding:11px 12px}}
+
+/* v6.42: lectura en tres tarjetas secuenciales, sin bloquear ni reiniciar repasos previos. */
+.week-feedback-sequence{display:grid;gap:10px;min-width:0;margin:12px 0 18px}
+.week-feedback-sequence .week-feedback-card{margin:0}
+.week-feedback-body{line-height:1.65;margin:0 0 8px;overflow-wrap:anywhere}
+.week-feedback-list{padding-left:22px;margin:10px 0 0}
+.week-feedback-list li{line-height:1.55;margin:0 0 11px;overflow-wrap:anywhere}
+.week-feedback-list li:last-child{margin-bottom:0}
+.week-feedback-navigation{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.week-feedback-navigation .primary-button,.week-feedback-navigation .secondary-button{min-height:46px}
+.week-feedback-navigation .week-feedback-finish{width:100%}
+.week-feedback-navigation .week-feedback-finish .week-feedback-ack{margin-top:0!important}
+.week-feedback-review{display:grid;gap:8px;margin-top:8px}
+.week-feedback-review>.week-feedback-card{margin:0}
+@media(max-width:600px){.week-feedback-navigation{display:grid;grid-template-columns:minmax(0,1fr)}.week-feedback-navigation button{width:100%}}
