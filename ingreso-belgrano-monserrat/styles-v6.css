@@ -291,3 +291,13 @@ body.ingreso-visitor #profile-gate,body.ingreso-visitor #profile-switch,body.ing
 .week-feedback-review{display:grid;gap:8px;margin-top:8px}
 .week-feedback-review>.week-feedback-card{margin:0}
 @media(max-width:600px){.week-feedback-navigation{display:grid;grid-template-columns:minmax(0,1fr)}.week-feedback-navigation button{width:100%}}
+
+/* v6.44: transferencia breve y opcional, sin alterar el sábado completado. */
+.week-extra-practice{margin:18px 0 4px;padding:16px;border:1px solid #cbd9e4;border-radius:14px;background:#f8fbfd}
+.week-extra-practice h4{margin:6px 0 9px;font-size:1.04rem;color:#204863}
+.week-extra-practice p{line-height:1.55}
+.week-extra-practice .week-remedial-panel{margin-top:14px}
+.week-extra-practice .week-remedial-panel h5{font-size:.98rem;margin:2px 0 9px;color:#204863}
+.week-extra-practice .week-remedial-explanation ol{list-style:decimal;padding-left:23px}
+.week-extra-practice button{min-height:44px}
+@media(max-width:620px){.week-extra-practice{padding:12px}}
