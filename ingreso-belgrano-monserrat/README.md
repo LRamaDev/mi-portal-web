@@ -444,3 +444,15 @@ Dentro de **Semana Monserrat → Sábado 28** se agrega, después del repaso reg
 Antes de iniciar, se muestra **una tarjeta obligatoria con consejos generales de examen**, sin soluciones ni pistas: leer consignas enteras, hacer cuentas en papel, saltar y volver a preguntas complejas, comprobar unidades y reservar cinco minutos para revisar. Se confirma con una casilla y se guarda la lectura en `profile.weekExamIntros['2026-11-28'].simulacro-m2.readAt`.
 
 Durante el simulacro **no hay ayudas, pistas, devolución de correcto/incorrecto ni calificación automática**. Se guardan únicamente las respuestas en `profile.weekExamResponses['2026-11-28'].simulacro-m2.answers` con autosalvado. Al entregar, `submittedAt` bloquea nuevas modificaciones y se registra `weekLog['2026-11-28'].simulacro-m2` como pendiente de revisión adulta. Esta actividad no toca el simulacro original del viernes, el repaso concluido ni los ejercicios opcionales ya guardados. No modifica `mastery`. El modelo imprimible tampoco incluye respuestas. El seguimiento de la prueba queda aislado por perfil.
+
+
+## Desafíos personalizados de Lengua · Domingo 29 (v6.46.0)
+
+A continuación del simulacro en papel se suma un bloque individual de **tres desafíos breves (15–20 minutos)**, sin reemplazar el simulacro ya registrado, sus resultados ni el trabajo de Matemática. Requiere que el simulacro `simulacro-l` figure como realizado en `weekLog['2026-11-29']`. Los desafíos son originales y se basan en la revisión adulta de las producciones del examen, sin comparaciones ni calificaciones automáticas.
+
+- Perfil A (`p1`): formas verbales con **G/J**; concordancia y puntuación de diálogos; revisión de cinco errores ortográficos frecuentes en un breve fragmento adaptado de la narración de Julia y Nani.
+- Perfil V (`p2`): **inferencia en el momento narrativo indicado**; puntuación de un diálogo y forma verbal **dirige**; revisión de errores de su narración de Maxi.
+
+Cada consigna exige escribir una respuesta **antes** de mostrar un ejemplo de corrección. Después se confirma «Leí el ejemplo y revisé mi respuesta» para avanzar a la siguiente. Las respuestas abiertas requieren revisión adulta; leer el ejemplo no equivale a una corrección automática ni a dominio de la habilidad.
+
+Persistencia por perfil y actividad en `profile.weekLanguageResponses['2026-11-29']['revision-l'].items[<id>]` (`answerText`, `answeredAt`, `modelReadAt`); los tres ejemplos revisados registran `weekLog['2026-11-29']['revision-l']` como `repaso_guiado_lengua`, `reviewed:false`. Si se recarga la app, se retoma donde estaba sin repetir; al terminar se puede releer sin rehacer. El estado de los simulacros en papel, la progresión previa y el mastery no se modifican. Se conserva el cierre liviano del lunes 30.
