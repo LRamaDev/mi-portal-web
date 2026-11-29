@@ -424,3 +424,7 @@ Se conservan los 34 IDs, consignas y respuestas esperadas anteriores. A1/V1 y su
 ## Repaso guiado del sábado (v6.41.0, 29/11/2026)
 
 El día sábado 28 del plan «Semana Monserrat» contiene ahora tres ejercicios por perfil para revisar errores concretos del simulacro de Matemática del viernes. Cada respuesta abre una explicación paso a paso y el avance exige marcar «Leí la explicación». Las respuestas y las confirmaciones de lectura se guardan por perfil en `weekRemedialResponses`; solo tras confirmar las tres se registra `weekLog[fecha].revision-m` como `repaso_guiado`. No se modifica la evaluación de dominio, los ejercicios anteriores ni el simulacro. El sábado continúa accesible desde el selector de fecha, sin impedir hacer el simulacro de Lengua del domingo.
+
+## Tarjetas individuales de devolución antes de los desafíos (v6.42.0)
+
+En «Semana Monserrat» → sábado 28, cada perfil ve una tarjeta personal antes de los tres desafíos guiados: fortalezas observadas en el simulacro y tres procedimientos concretos a reforzar. No se muestran notas, porcentajes, recuentos comparativos ni información del otro perfil. La casilla «Leí mi devolución» desbloquea «Empezar mis 3 desafíos» y guarda `weekRemedialIntro['2026-11-28']['revision-m'].readAt` dentro de su perfil. Las respuestas y confirmaciones de explicaciones de los desafíos se conservan en `weekRemedialResponses`; el historial anterior no se modifica. Tras leer, la tarjeta queda disponible para releerla, sin obligar a repetirla.
