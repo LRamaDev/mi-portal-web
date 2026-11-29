@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.46.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.47.0').catch(() => {});
   }
 
   function bindUI() {
@@ -1582,10 +1582,11 @@
          '2) Lola dijo: «Encontré la llave». Pedro respondió: «Entonces podemos entrar». Cada intervención debe quedar bien separada y puntuada.'
        ]},
       {id:'SUN26-LA-03',title:'Releer y corregir mi narración',
-       prompt:'Reescribí este breve fragmento, corrigiendo ortografía y puntuación: «Julia, entre sollosos, buscó a Nani y no la encontró por nundún lado. Ahi vio a su abuela con la perrita en brasos y le dió un abrazo».',
+       prompt:'Este fragmento es de TU narración, copiado tal como lo escribiste. Reescribilo corrigiendo ortografía y puntuación, sin cambiar la historia: «La buscaron por toda la casa acompañados de los sollosos de julia, ¡no estaba por nundún lado!, ni abajo de la cama, tampoco en el lavadero y ni unsolo rastro en la cochera, qué llena de cachibaches tampoco se veía mucho.»',
        model:[
-         'Una posible corrección: «Julia, entre sollozos, buscó a Nani y no la encontró por ningún lado. Ahí vio a su abuela con la perrita en brazos y le dio un abrazo».',
-         'Revisá: sollozos, ningún, ahí, brazos y dio (sin tilde). Las ideas de la historia se mantienen: solo estamos mejorando su escritura.'
+         'Una posible revisión: «La buscaron por toda la casa, acompañados de los sollozos de Julia. ¡No estaba por ningún lado! No estaba debajo de la cama ni en el lavadero. Tampoco encontraron un solo rastro en la cochera, que estaba llena de cachivaches y donde casi no se veía nada».',
+         'Compará con lo que escribiste: sollozos, Julia con mayúscula, ningún, un solo, cachivaches y que (sin tilde en ese caso). Para que se entienda mejor, separá las acciones en oraciones cortas.',
+         'No hay una única manera de puntuar el relato. Lo importante es conservar tu voz y los hechos de tu historia mientras revisás.'
        ]}
     ],
     p2:[
@@ -1602,10 +1603,11 @@
          'Recordá que «dijo» no lleva tilde y que la forma «dirige», de dirigir, se escribe con G. Usá dos puntos y comillas, o rayas de diálogo bien colocadas.'
        ]},
       {id:'SUN26-LV-03',title:'Revisar un párrafo propio',
-       prompt:'Reescribí el fragmento corrigiendo palabras y signos: «Maxi llegó tarde a la parada, hací que se sentó en un banco. Afortuandamente pensó en busar untaxi y lledó a tiempo».',
+       prompt:'Este fragmento es de TU narración, copiado tal como lo escribiste. Reescribilo corrigiendo ortografía y puntuación, sin cambiar lo que pasa: «hací que se sentó en un banco de una plazaa a pensar que podía hacer y afortuandamente tuvo una idea ir a la parada a busar untaxi, cómo no se le había ocurrido antes, tomó un taxi y lledó al trabajo 2 minutos antes. Qué alivio.»',
        model:[
-         'Una versión correcta: «Maxi llegó tarde a la parada, así que se sentó en un banco. Afortunadamente, pensó en buscar un taxi y llegó a tiempo».',
-         'Revisá: así, afortunadamente, buscar, un taxi y llegó. La coma después de «Afortunadamente» ayuda a organizar la oración.'
+         'Una posible revisión: «Así que se sentó en un banco de una plaza a pensar qué podía hacer. Afortunadamente, tuvo una idea: ir a la parada a buscar un taxi. ¿Cómo no se le había ocurrido antes? Tomó un taxi y llegó al trabajo dos minutos antes. ¡Qué alivio!»',
+         'Revisá: así, plaza, qué podía hacer, afortunadamente, buscar, un taxi y llegó. Los puntos y signos de pregunta separan las acciones y hacen más clara la historia.',
+         'Este ejemplo no cambia tu argumento: el taxi sigue siendo la solución que encontró Maxi. Tu forma de escribir puede ser distinta si la puntuación y las palabras están bien.'
        ]}
     ]
   };
