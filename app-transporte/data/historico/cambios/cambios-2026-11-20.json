@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "previous_publication_date": "2026-11-13",
+  "publication_date": "2026-11-20",
+  "summary": {
+    "previous_services": 5315,
+    "current_services": 5316,
+    "unchanged": 5314,
+    "modified": 0,
+    "added": 2,
+    "removed": 1
+  },
+  "corridors": [
+    {
+      "corridor": "ESTE-SUDESTE",
+      "previous": 521,
+      "current": 522,
+      "difference": 1
+    },
+    {
+      "corridor": "NORESTE",
+      "previous": 406,
+      "current": 406,
+      "difference": 0
+    },
+    {
+      "corridor": "NORTE",
+      "previous": 703,
+      "current": 703,
+      "difference": 0
+    },
+    {
+      "corridor": "PUNILLA",
+      "previous": 1418,
+      "current": 1418,
+      "difference": 0
+    },
+    {
+      "corridor": "RUTA 5",
+      "previous": 552,
+      "current": 552,
+      "difference": 0
+    },
+    {
+      "corridor": "SIERRAS CHICAS",
+      "previous": 1021,
+      "current": 1021,
+      "difference": 0
+    },
+    {
+      "corridor": "SUR",
+      "previous": 476,
+      "current": 476,
+      "difference": 0
+    },
+    {
+      "corridor": "TRASLASIERRA",
+      "previous": 218,
+      "current": 218,
+      "difference": 0
+    }
+  ],
+  "new_lines": [],
+  "removed_lines": [],
+  "geography": {
+    "located": 176,
+    "unresolved": 6,
+    "newly_unresolved": []
+  },
+  "modified": [],
+  "added": [
+    {
+      "corridor": "ESTE-SUDESTE",
+      "line": "CÓRDOBA - LAGUNA LARGA",
+      "line_id": "este-sudeste-cordoba-laguna-larga",
+      "nodes": [
+        "CÓRDOBA",
+        "LAGUNA LARGA"
+      ],
+      "direction": "I",
+      "time": "12:50",
+      "minutes": 770,
+      "company": "MALVINAS ARGENTINAS SRL",
+      "cuit": "30-54635858-1",
+      "service_days_text": "LUNES A VIERNES",
+      "service_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modality": "REGULAR COMÚN",
+      "route": "",
+      "source_file": "01-este-sudeste.pdf",
+      "source_page": 4
+    },
+    {
+      "corridor": "ESTE-SUDESTE",
+      "line": "CÓRDOBA - LAGUNA LARGA",
+      "line_id": "este-sudeste-cordoba-laguna-larga",
+      "nodes": [
+        "CÓRDOBA",
+        "LAGUNA LARGA"
+      ],
+      "direction": "V",
+      "time": "14:45",
+      "minutes": 885,
+      "company": "MALVINAS ARGENTINAS SRL",
+      "cuit": "30-54635858-1",
+      "service_days_text": "LUNES A VIERNES",
+      "service_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modality": "REGULAR COMÚN",
+      "route": "",
+      "source_file": "01-este-sudeste.pdf",
+      "source_page": 5
+    }
+  ],
+  "removed": [
+    {
+      "corridor": "ESTE-SUDESTE",
+      "line": "CÓRDOBA - PILAR",
+      "line_id": "este-sudeste-cordoba-pilar",
+      "nodes": [
+        "CÓRDOBA",
+        "PILAR"
+      ],
+      "direction": "I",
+      "time": "12:50",
+      "minutes": 770,
+      "company": "MALVINAS ARGENTINAS SRL",
+      "cuit": "30-54635858-1",
+      "service_days_text": "LUNES A VIERNES",
+      "service_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modality": "REGULAR COMÚN",
+      "route": "",
+      "source_file": "01-este-sudeste.pdf",
+      "source_page": 9
+    }
+  ],
+  "warnings": []
+}

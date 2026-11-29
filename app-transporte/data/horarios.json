@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-13T00:00:00Z",
+  "generated_at": "2026-11-20T00:00:00Z",
   "timezone": "America/Argentina/Cordoba",
   "sources": [
     {
       "filename": "01-este-sudeste.pdf",
-      "sha256": "04ec540128b2d36af656323062e648e40e32c1c53538ea3f94e8150c2a184159",
-      "publication_date": "2026-11-13",
+      "sha256": "add4f391801ae0d3d456c438ff1a32c679d93d26cc916ea800fa0b0717c4da8d",
+      "publication_date": "2026-11-20",
       "unchanged_since": null,
       "pages": 25,
-      "source_rows": 521,
+      "source_rows": 522,
       "corridor": "ESTE-SUDESTE"
     },
     {
       "filename": "02-noreste.pdf",
-      "sha256": "063ffe1648bea7c5a97455ef1fdb72079d0ea01c3cf5f471012202431463e40d",
+      "sha256": "a99ecfe15782ec56417ead47b8f10ab92abf4c1e6c732b24b0ab34f12d5c83f2",
       "publication_date": "2026-11-06",
       "unchanged_since": null,
       "pages": 20,
@@ -23,7 +23,7 @@
     },
     {
       "filename": "03-norte.pdf",
-      "sha256": "9d36838cf67646c01d0b9a6c2cf34b0133c4b8ad9a99448dd9a583453041a25a",
+      "sha256": "df89e7d4b14761a7692a031cb1a96ea011b9f208c9c0d68abb77527f12bf206d",
       "publication_date": "2026-11-06",
       "unchanged_since": null,
       "pages": 34,
@@ -32,7 +32,7 @@
     },
     {
       "filename": "04-punilla.pdf",
-      "sha256": "fe5b3f8ee403fb6e3a75b7f0118ce7d9bba8470dd34a87ba2ee4ab7ade191b70",
+      "sha256": "d7d2419f2531f17b373e13bad2dde3b5cec8254c00e33ae7d00afe508bf8e28c",
       "publication_date": "2026-11-13",
       "unchanged_since": null,
       "pages": 68,
@@ -41,7 +41,7 @@
     },
     {
       "filename": "05-ruta-5.pdf",
-      "sha256": "25ecb20ef88c15c2c1a1e7595c43a0941361277ee3a59484e8601af6ce094ae5",
+      "sha256": "481feeaf5ab7446863324e5ae6f61d77ccb358a0a827b0fa7bc67b28c35f10db",
       "publication_date": "2026-11-13",
       "unchanged_since": null,
       "pages": 26,
@@ -50,7 +50,7 @@
     },
     {
       "filename": "06-sierras-chicas.pdf",
-      "sha256": "53005207e462402ece2b1995dd06bb6ca4b54af66647c4efc632516d350298ce",
+      "sha256": "e2dc7964e83d49bf5d3acba9cde82a17cbd2b3892ce8a71664e731005e909808",
       "publication_date": "2026-11-06",
       "unchanged_since": null,
       "pages": 49,
@@ -59,7 +59,7 @@
     },
     {
       "filename": "07-sur.pdf",
-      "sha256": "d9b0b80f48b820b8100249895d9bdbd5a102cac84df0f51add95a8eeaa8aae57",
+      "sha256": "1b13bcb2fa4dc04481c3eae98c33546928e8e0ea382b8584dc3421a2f8630b06",
       "publication_date": "2026-11-06",
       "unchanged_since": null,
       "pages": 22,
@@ -68,7 +68,7 @@
     },
     {
       "filename": "08-traslasierra.pdf",
-      "sha256": "ac4bfca3709c05d3bf47179bcb99dddbd1de086e847e0bb1a6fd56d25a43dfe7",
+      "sha256": "47dd009f9b480582ea45d8227f741f2ddaafcf817d22bce93e998fe6903b3fdd",
       "publication_date": "2026-08-21",
       "unchanged_since": null,
       "pages": 11,
@@ -78,13 +78,13 @@
   ],
   "ignored_older_sources": [],
   "stats": {
-    "source_rows": 5315,
-    "services": 5315,
+    "source_rows": 5316,
+    "services": 5316,
     "corridors": 8,
     "lines": 258,
     "companies": 39,
-    "possible_duplicate_excess": 18,
-    "without_route_description": 2001,
+    "possible_duplicate_excess": 17,
+    "without_route_description": 2002,
     "cuit_not_available": 0
   },
   "corridors": [
@@ -2036,6 +2036,35 @@
       "duplicate_ordinal": 1
     },
     {
+      "id": "svc-da3be4780a7e-1",
+      "corridor": "ESTE-SUDESTE",
+      "line": "CÓRDOBA - LAGUNA LARGA",
+      "line_id": "este-sudeste-cordoba-laguna-larga",
+      "nodes": [
+        "CÓRDOBA",
+        "LAGUNA LARGA"
+      ],
+      "direction": "I",
+      "time": "12:50",
+      "minutes": 770,
+      "company": "MALVINAS ARGENTINAS SRL",
+      "cuit": "30-54635858-1",
+      "service_days_text": "LUNES A VIERNES",
+      "service_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modality": "REGULAR COMÚN",
+      "route": "",
+      "source_file": "01-este-sudeste.pdf",
+      "source_page": 4,
+      "possible_duplicate": false,
+      "duplicate_ordinal": 1
+    },
+    {
       "id": "svc-0e629bdba941-1",
       "corridor": "ESTE-SUDESTE",
       "line": "CÓRDOBA - LAGUNA LARGA",
@@ -2517,7 +2546,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 4,
+      "source_page": 5,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -2633,6 +2662,35 @@
         5,
         6,
         7
+      ],
+      "modality": "REGULAR COMÚN",
+      "route": "",
+      "source_file": "01-este-sudeste.pdf",
+      "source_page": 5,
+      "possible_duplicate": false,
+      "duplicate_ordinal": 1
+    },
+    {
+      "id": "svc-34cf666f4103-1",
+      "corridor": "ESTE-SUDESTE",
+      "line": "CÓRDOBA - LAGUNA LARGA",
+      "line_id": "este-sudeste-cordoba-laguna-larga",
+      "nodes": [
+        "CÓRDOBA",
+        "LAGUNA LARGA"
+      ],
+      "direction": "V",
+      "time": "14:45",
+      "minutes": 885,
+      "company": "MALVINAS ARGENTINAS SRL",
+      "cuit": "30-54635858-1",
+      "service_days_text": "LUNES A VIERNES",
+      "service_days": [
+        1,
+        2,
+        3,
+        4,
+        5
       ],
       "modality": "REGULAR COMÚN",
       "route": "",
@@ -3110,7 +3168,7 @@
       "modality": "REGULAR COMÚN",
       "route": "RN 1V09, RP 13",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 5,
+      "source_page": 6,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -3136,7 +3194,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 5,
+      "source_page": 6,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -3718,7 +3776,7 @@
       "modality": "REGULAR COMÚN",
       "route": "RN 1V09, RP 13",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 6,
+      "source_page": 7,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -3747,7 +3805,7 @@
       "modality": "REGULAR COMÚN",
       "route": "RN 1V09, RP 13",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 6,
+      "source_page": 7,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -4326,7 +4384,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 7,
+      "source_page": 8,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -4357,7 +4415,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 7,
+      "source_page": 8,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -4912,7 +4970,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 8,
+      "source_page": 9,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -4941,7 +4999,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 8,
+      "source_page": 9,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -5353,37 +5411,8 @@
       "route": "",
       "source_file": "01-este-sudeste.pdf",
       "source_page": 9,
-      "possible_duplicate": true,
+      "possible_duplicate": false,
       "duplicate_ordinal": 1
-    },
-    {
-      "id": "svc-b26ba5bdfe9a-2",
-      "corridor": "ESTE-SUDESTE",
-      "line": "CÓRDOBA - PILAR",
-      "line_id": "este-sudeste-cordoba-pilar",
-      "nodes": [
-        "CÓRDOBA",
-        "PILAR"
-      ],
-      "direction": "I",
-      "time": "12:50",
-      "minutes": 770,
-      "company": "MALVINAS ARGENTINAS SRL",
-      "cuit": "30-54635858-1",
-      "service_days_text": "LUNES A VIERNES",
-      "service_days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "modality": "REGULAR COMÚN",
-      "route": "",
-      "source_file": "01-este-sudeste.pdf",
-      "source_page": 9,
-      "possible_duplicate": true,
-      "duplicate_ordinal": 2
     },
     {
       "id": "svc-03c672ead3c3-1",
@@ -5519,7 +5548,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 9,
+      "source_page": 10,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -6099,7 +6128,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 10,
+      "source_page": 11,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -6679,7 +6708,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 11,
+      "source_page": 12,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -7273,7 +7302,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 12,
+      "source_page": 13,
       "possible_duplicate": true,
       "duplicate_ordinal": 1
     },
@@ -7861,7 +7890,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 13,
+      "source_page": 14,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -8441,7 +8470,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 14,
+      "source_page": 15,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -9032,7 +9061,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 15,
+      "source_page": 16,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -9633,7 +9662,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 16,
+      "source_page": 17,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -10243,7 +10272,7 @@
       "modality": "REGULAR COMÚN DIRECTO",
       "route": "POR AUTOPISTA HASTA PILAR",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 17,
+      "source_page": 18,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -10859,7 +10888,7 @@
       "modality": "REGULAR COMÚN DIRECTO",
       "route": "POR AUTOPISTA HASTA PILAR",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 18,
+      "source_page": 19,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -11438,7 +11467,7 @@
       "modality": "REGULAR COMÚN",
       "route": "RN 19, RP 3",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 19,
+      "source_page": 20,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -12066,7 +12095,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 20,
+      "source_page": 21,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -12673,7 +12702,7 @@
       "modality": "REGULAR COMÚN",
       "route": "RN 1V09",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 21,
+      "source_page": 22,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -13263,7 +13292,7 @@
       "modality": "REGULAR COMÚN",
       "route": "RN 1V09",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 22,
+      "source_page": 23,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -13852,7 +13881,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 23,
+      "source_page": 24,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
@@ -14461,7 +14490,7 @@
       "modality": "REGULAR COMÚN",
       "route": "",
       "source_file": "01-este-sudeste.pdf",
-      "source_page": 24,
+      "source_page": 25,
       "possible_duplicate": false,
       "duplicate_ordinal": 1
     },
