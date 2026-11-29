@@ -32,6 +32,7 @@
   let screenExamOpen = null;
   let screenExamQuestions = Object.create(null);
   let saturdayReviewOpen = null;
+  let sundayLanguageOpen = null;
   let saturdayExtraOpen = null;
 
   const $ = (s, root = document) => root.querySelector(s);
@@ -89,6 +90,7 @@
     $('#week-plan-content')?.addEventListener('change',handleSaturdayRemedialRead);
     $('#week-plan-content')?.addEventListener('change',handleSaturdayExtraRead);
     $('#week-plan-content')?.addEventListener('change',handleSecondMockReady);
+    $('#week-plan-content')?.addEventListener('change',handleSundayLanguageRead);
     $('#week-day-select')?.addEventListener('change',event=>{selectedWeekDate=event.target.value;renderWeekPlan();});
     // Los accesos a Desafíos se atienden por delegación en document:
     // no dependen de la ubicación de las tarjetas ni de que bindUI llegue hasta aquí.
@@ -1562,6 +1564,52 @@
        ]}
     ]
   };
+  // Refuerzo de Lengua tras los simulacros del domingo: exclusivamente individual, sin nota.
+  const SUNDAY_LANGUAGE_REVIEW={
+    p1:[
+      {id:'SUN26-LA-01',title:'G y J en formas verbales',
+       prompt:'Completá con G o J y escribí las cuatro palabras enteras: 1) Yo prote_o a mi perrita. 2) La bibliotecaria diri_e la visita. 3) Ayer la maestra exi_ió silencio. 4) Los chicos reco_ieron los papeles.',
+       model:[
+         '1) protejo: primera persona del verbo proteger.',
+         '2) dirige: del verbo dirigir; en esta forma se escribe con G.',
+         '3) exigió: del verbo exigir, en pasado; mantiene la G y lleva tilde.',
+         '4) recogieron: del verbo recoger; se escribe con G.'
+       ]},
+      {id:'SUN26-LA-02',title:'Concordancia y diálogo',
+       prompt:'Reescribí correctamente estas dos oraciones. 1) Los niños preparó los carteles y la maestra les dió un consejo. 2) Lola dijo encontré la llave Pedro respondió entonces podemos entrar.',
+       model:[
+         '1) Los niños prepararon los carteles y la maestra les dio un consejo. «Prepararon» concuerda con «los niños»; «dio» no lleva tilde.',
+         '2) Lola dijo: «Encontré la llave». Pedro respondió: «Entonces podemos entrar». Cada intervención debe quedar bien separada y puntuada.'
+       ]},
+      {id:'SUN26-LA-03',title:'Releer y corregir mi narración',
+       prompt:'Reescribí este breve fragmento, corrigiendo ortografía y puntuación: «Julia, entre sollosos, buscó a Nani y no la encontró por nundún lado. Ahi vio a su abuela con la perrita en brasos y le dió un abrazo».',
+       model:[
+         'Una posible corrección: «Julia, entre sollozos, buscó a Nani y no la encontró por ningún lado. Ahí vio a su abuela con la perrita en brazos y le dio un abrazo».',
+         'Revisá: sollozos, ningún, ahí, brazos y dio (sin tilde). Las ideas de la historia se mantienen: solo estamos mejorando su escritura.'
+       ]}
+    ],
+    p2:[
+      {id:'SUN26-LV-01',title:'Inferir en el momento exacto',
+       prompt:'Leé el fragmento: «Antes de abrir la feria, Leo pensaba que no iría nadie. Cuando vio llegar a dos vecinos con sus libros, dejó de mirar el reloj y sonrió». ¿Qué pudo pensar Leo CUANDO llegaron los vecinos? Justificá usando un detalle del texto.',
+       model:[
+         'Una respuesta posible: «Pensó que sí habría visitantes y que la feria podría funcionar, porque llegaron dos vecinos y él sonrió».',
+         'La clave es responder sobre lo que Leo piensa DESPUÉS de ver llegar a las personas, no sobre la preocupación que tenía antes.'
+       ]},
+      {id:'SUN26-LV-02',title:'Puntuar diálogos y elegir la forma verbal',
+       prompt:'Reescribí correctamente: «nora dijó hoy abrimos el taller ana respondió yo busco las llaves. La coordinadora dirije a los grupos». Separá las intervenciones, corregí las tildes y revisá la forma del último verbo.',
+       model:[
+         'Una versión correcta: «Nora dijo: “Hoy abrimos el taller”. Ana respondió: “Yo busco las llaves”. La coordinadora dirige a los grupos».',
+         'Recordá que «dijo» no lleva tilde y que la forma «dirige», de dirigir, se escribe con G. Usá dos puntos y comillas, o rayas de diálogo bien colocadas.'
+       ]},
+      {id:'SUN26-LV-03',title:'Revisar un párrafo propio',
+       prompt:'Reescribí el fragmento corrigiendo palabras y signos: «Maxi llegó tarde a la parada, hací que se sentó en un banco. Afortuandamente pensó en busar untaxi y lledó a tiempo».',
+       model:[
+         'Una versión correcta: «Maxi llegó tarde a la parada, así que se sentó en un banco. Afortunadamente, pensó en buscar un taxi y llegó a tiempo».',
+         'Revisá: así, afortunadamente, buscar, un taxi y llegó. La coma después de «Afortunadamente» ayuda a organizar la oración.'
+       ]}
+    ]
+  };
+
   // Tres tarjetas breves de devolución por perfil; sin calificaciones ni comparaciones.
   const SATURDAY_FEEDBACK={
     p1:[
@@ -1704,10 +1752,12 @@
           {id:'simulacro-m2',label:'Segundo simulacro completo de Matemática',detail:'16 consignas · 100 puntos · 60 minutos. Primero leé los consejos; después resolvé sola, en papel y en la app, sin ayudas.',action:'paper:simulacro-m2'}]}
     },
     '2026-11-29':{
-      p1:{heading:'Simulacro de Lengua',intro:'60 minutos · lectura, gramática, ortografía y narración individual en papel.',
-        tasks:[{id:'simulacro-l',label:'Simulacro completo de Lengua',detail:'Incluye producción escrita. La corrección requiere lectura adulta.',action:'paper:simulacro-l'}]},
-      p2:{heading:'Simulacro de Lengua',intro:'60 minutos · lectura, gramática, ortografía y narración individual en papel.',
-        tasks:[{id:'simulacro-l',label:'Simulacro completo de Lengua',detail:'Incluye producción escrita. La corrección requiere lectura adulta.',action:'paper:simulacro-l'}]}
+      p1:{heading:'Simulacro y cierre de Lengua',intro:'Después del simulacro, un repaso breve de ortografía, puntuación y escritura. No hace falta repetir la prueba.',
+        tasks:[{id:'simulacro-l',label:'Simulacro completo de Lengua',detail:'Incluye producción escrita. La corrección requiere lectura adulta.',action:'paper:simulacro-l'},
+          {id:'revision-l',label:'Tres desafíos de Lengua para cerrar',detail:'15–20 minutos · G/J, concordancia y diálogo, corrección de un fragmento narrativo. Primero respondé; después revisá el ejemplo.',action:'language-review:p1'}]},
+      p2:{heading:'Simulacro y cierre de Lengua',intro:'Después del simulacro, un repaso breve de lectura atenta, puntuación y escritura. No hace falta repetir la prueba.',
+        tasks:[{id:'simulacro-l',label:'Simulacro completo de Lengua',detail:'Incluye producción escrita. La corrección requiere lectura adulta.',action:'paper:simulacro-l'},
+          {id:'revision-l',label:'Tres desafíos de Lengua para cerrar',detail:'15–20 minutos · inferencias, puntuación y forma verbal, corrección de un fragmento narrativo. Primero respondé; después revisá el ejemplo.',action:'language-review:p2'}]}
     },
     '2026-11-30':{
       p1:{heading:'Cierre liviano',intro:'15–20 minutos. Repasá lo que ya sabés; no hace falta empezar actividades nuevas.',
@@ -1757,6 +1807,13 @@
       return (profile.evidence||[]).some(e=>String(e.exerciseId||'').startsWith('MO26-'+block+'-'+round+'-'))
         ?'active':'pending';
     }
+    if(parts[0]==='language-review'){
+      const questions=SUNDAY_LANGUAGE_REVIEW[parts[1]];
+      if(!questions||task.id!=='revision-l'||date!=='2026-11-29')return 'locked';
+      const items=profile.weekLanguageResponses?.[date]?.[task.id]?.items||{};
+      if(questions.every(q=>Boolean(items[q.id]?.modelReadAt)))return 'completed';
+      return questions.some(q=>Boolean(items[q.id]?.answerText))?'active':'pending';
+    }
     if(parts[0]==='remedial'){
       const questions=SATURDAY_REMEDIAL[parts[1]];
       if(!questions)return 'locked';
@@ -1768,7 +1825,8 @@
     return profile.weekLog?.[date]?.[task.id]?'completed':'pending';
   }
   function weekStatusLabel(status,task){
-    if(status==='completed')return task.action==='paper:simulacro-m2'?'Entregado · revisión adulta pendiente':
+    if(status==='completed')return task.action.startsWith('language-review:')?'Desafíos realizados · modelos revisados':
+      task.action==='paper:simulacro-m2'?'Entregado · revisión adulta pendiente':
       task.action.startsWith('remedial:')?'Repaso terminado · explicaciones leídas':
       task.action.startsWith('paper:')?'Realizado en papel · sin corregir':
       task.action.startsWith('final:')?'Realizado · revisión adulta pendiente':'Realizado';
@@ -1780,6 +1838,7 @@
   function weekActivityAction(profile,task,date,status){
     const action=task.action;
     if(action.startsWith('remedial:'))return renderSaturdayRemedial(profile,task,date,status);
+    if(action.startsWith('language-review:'))return renderSundayLanguageReview(profile,task,date,status);
     if(action==='writing'){
       const draft=profile.weekWriting?.[date]?.text||'';
       return '<label class="week-write-label" for="week-writing-input">Tu narración (no se califica automáticamente)</label>'+
@@ -2201,6 +2260,111 @@
       else window.requestAnimationFrame(()=>$('#week-extra-answer')?.focus());
     }
   }
+
+  // Lectura de ejemplos solo después de responder. Las consignas abiertas NO se califican solas.
+  function sundayLanguageItems(profile,date,taskId){
+    return profile.weekLanguageResponses?.[date]?.[taskId]?.items||{};
+  }
+  function renderSundayLanguageReview(profile,task,date,status){
+    const pid=primaryProfileId(),questions=SUNDAY_LANGUAGE_REVIEW[pid]||[];
+    if(task.action!=='language-review:'+pid||date!=='2026-11-29'||task.id!=='revision-l')return '';
+    const introCompleted=Boolean(profile.weekLog?.[date]?.['simulacro-l']);
+    if(!introCompleted)return '<p class="week-lang-hint">Primero terminá el simulacro de Lengua y registralo como realizado en papel. Después aparecerá este repaso.</p>';
+    const items=sundayLanguageItems(profile,date,task.id);
+    const done=questions.filter(q=>Boolean(items[q.id]?.modelReadAt)).length;
+    const finished=done===questions.length;
+    const open=sundayLanguageOpen===pid;
+    const toggle='<button class="secondary-button" type="button" data-week-action="language-toggle" data-week-date="'+date+'">'+
+      (open?'Ocultar repaso':finished?'Releer mis tres desafíos':done?'Continuar mis desafíos':'Empezar mis tres desafíos')+'</button>';
+    let html='<div class="week-lang-review"><p class="week-remedial-step">Después del simulacro · 15–20 minutos</p>'+
+      '<p>Son tres consignas cortas para revisar algunos detalles. Primero escribí tu respuesta. Después comparala con un ejemplo y confirmá que lo leíste. No hay notas ni corrección automática.</p>'+
+      '<p><strong>'+done+' de '+questions.length+'</strong> ejemplos revisados.</p>'+toggle;
+    if(!open)return html+'</div>';
+    if(finished){
+      html+='<section class="week-remedial-panel"><h5>¡Terminaste tu repaso de Lengua!</h5>'+
+        '<p>Ya podés dar por cerrado este bloque. No hace falta repetirlo.</p>'+
+        '<details><summary>Releer mis respuestas y ejemplos</summary>'+
+        questions.map(q=>'<section class="week-remedial-item"><h5>'+escapeHtml(q.title)+'</h5>'+
+          '<p>'+escapeHtml(q.prompt)+'</p><p><strong>Mi respuesta:</strong> '+escapeHtml(items[q.id]?.answerText||'')+'</p>'+
+          '<div class="week-remedial-explanation"><strong>Ejemplo para comparar</strong><ol>'+
+          q.model.map(step=>'<li>'+escapeHtml(step)+'</li>').join('')+'</ol></div></section>').join('')+
+        '</details></section>';
+      return html+'</div>';
+    }
+    const question=questions.find(q=>!items[q.id]?.modelReadAt);
+    const answer=items[question.id]||{};
+    html+='<section class="week-remedial-panel" aria-label="Desafío de Lengua">'+
+      '<p class="week-remedial-step">Desafío '+(done+1)+' de '+questions.length+'</p>'+
+      '<h5>'+escapeHtml(question.title)+'</h5>'+
+      '<p class="week-remedial-question">'+escapeHtml(question.prompt)+'</p>';
+    if(!answer.answerText){
+      html+='<label class="week-remedial-label" for="week-lang-answer">Mi respuesta</label>'+
+        '<textarea id="week-lang-answer" class="week-lang-answer" rows="4" maxlength="1400" placeholder="Escribí tu respuesta con tus palabras" spellcheck="true"></textarea>'+
+        '<button class="primary-button" type="button" data-week-action="language-answer" data-week-date="'+date+'">Guardar y leer un ejemplo</button>';
+    }else{
+      html+='<p><strong>Mi respuesta guardada:</strong></p><p class="week-lang-saved">'+escapeHtml(answer.answerText)+'</p>'+
+        '<div class="week-remedial-explanation" id="week-lang-model" tabindex="-1"><h5>Un ejemplo para comparar</h5><ol>'+
+        question.model.map(step=>'<li>'+escapeHtml(step)+'</li>').join('')+'</ol>'+
+        '<p>Compará con tu respuesta. Puede haber otras formas correctas de escribirla.</p></div>'+
+        '<label class="week-remedial-ack"><input id="week-lang-read" type="checkbox"> Leí el ejemplo y revisé mi respuesta</label>'+
+        '<button class="primary-button" type="button" data-week-action="language-read" data-week-date="'+date+'" disabled>'+
+        (done===questions.length-1?'Terminar mi repaso':'Ir al próximo desafío')+'</button>';
+    }
+    return html+'</section></div>';
+  }
+  function handleSundayLanguageRead(event){
+    if(!event.target?.matches?.('#week-lang-read'))return;
+    const button=$('[data-week-action="language-read"]');
+    if(button)button.disabled=!event.target.checked;
+  }
+  function handleSundayLanguageAction(action,date,pid,profile){
+    if(date!=='2026-11-29'||!['p1','p2'].includes(pid))return;
+    const task=weekItems(pid,date).find(t=>t.id==='revision-l');
+    if(!task||task.action!=='language-review:'+pid||!profile.weekLog?.[date]?.['simulacro-l'])return;
+    if(action==='language-toggle'){
+      sundayLanguageOpen=sundayLanguageOpen===pid?null:pid;
+      renderWeekPlan();
+      return;
+    }
+    if(sundayLanguageOpen!==pid)return;
+    const questions=SUNDAY_LANGUAGE_REVIEW[pid];
+    profile.weekLanguageResponses||={};
+    profile.weekLanguageResponses[date]||={};
+    const record=profile.weekLanguageResponses[date][task.id]||{items:{}};
+    record.items||={};
+    const current=questions.find(q=>!record.items[q.id]?.modelReadAt);
+    if(!current)return;
+    if(action==='language-answer'){
+      if(record.items[current.id]?.answerText)return;
+      const answer=$('#week-lang-answer')?.value.trim()||'';
+      if(!answer)return toast('Escribí tu respuesta antes de ver el ejemplo.');
+      record.items[current.id]={answerText:answer.slice(0,1400),answeredAt:Date.now()};
+      record.updatedAt=Date.now();
+      profile.weekLanguageResponses[date][task.id]=record;
+      saveState();renderWeekPlan();
+      window.requestAnimationFrame(()=>$('#week-lang-model')?.focus());
+      return;
+    }
+    if(action==='language-read'){
+      if(!record.items[current.id]?.answerText||!$('#week-lang-read')?.checked)
+        return toast('Antes de continuar, leé el ejemplo y marcá la casilla.');
+      record.items[current.id].modelReadAt=Date.now();
+      record.updatedAt=Date.now();
+      profile.weekLanguageResponses[date][task.id]=record;
+      if(questions.every(q=>Boolean(record.items[q.id]?.modelReadAt))){
+        profile.weekLog||={};
+        profile.weekLog[date]||={};
+        profile.weekLog[date][task.id]={
+          at:Date.now(),kind:'repaso_guiado_lengua',total:questions.length,
+          explanationsRead:questions.length,reviewed:false
+        };
+      }
+      saveState();renderWeekPlan();renderWeekFamily();
+      if(questions.every(q=>Boolean(record.items[q.id]?.modelReadAt)))
+        toast('¡Terminaste! Ya podés descansar y cerrar Lengua por hoy.');
+      else window.requestAnimationFrame(()=>$('#week-lang-answer')?.focus());
+    }
+  }
   function renderWeekPlan(){
     const container=$('#week-plan-content'),picker=$('#week-day-select');
     if(!container||!picker)return;
@@ -2257,6 +2421,8 @@
     if(parts[0]==='final-extra')return startFinalChallenges(parts[1],true);
     if(parts[0]==='model')return startModelChallenges(parts[1],parts[2]);
     if(parts[0]==='ortho')return startOrthographyChallenges(parts[1],parts[2]);
+    if(['language-toggle','language-answer','language-read'].includes(action))
+      return handleSundayLanguageAction(action,date,pid,profile);
     if(['extra-toggle','extra-answer','extra-read'].includes(action))
       return handleSaturdayExtraAction(action,date,pid,profile);
     if(['feedback-prev','feedback-next','ack-remedial-intro','open-remedial','answer-remedial','read-remedial'].includes(action)){
