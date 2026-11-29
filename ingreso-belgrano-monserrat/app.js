@@ -30,7 +30,7 @@
   let saveReminderPending = false;
   let visitMetricsRequest = 0;
   let screenExamOpen = null;
-  let screenExamQuestions = null;
+  let screenExamQuestions = Object.create(null);
   let saturdayReviewOpen = null;
   let saturdayExtraOpen = null;
 
@@ -75,7 +75,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.39.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.45.0').catch(() => {});
   }
 
   function bindUI() {
@@ -88,6 +88,7 @@
     $('#week-plan-content')?.addEventListener('input',handleScreenExamInput);
     $('#week-plan-content')?.addEventListener('change',handleSaturdayRemedialRead);
     $('#week-plan-content')?.addEventListener('change',handleSaturdayExtraRead);
+    $('#week-plan-content')?.addEventListener('change',handleSecondMockReady);
     $('#week-day-select')?.addEventListener('change',event=>{selectedWeekDate=event.target.value;renderWeekPlan();});
     // Los accesos a Desafíos se atienden por delegación en document:
     // no dependen de la ubicación de las tarjetas ni de que bindUI llegue hasta aquí.
@@ -1695,10 +1696,12 @@
         tasks:[{id:'simulacro-m',label:'Simulacro completo de Matemática',detail:'Leé las consignas en pantalla, resolvé en tu cuaderno y escribí el resultado de cada una en la app.',action:'paper:simulacro-m'}]}
     },
     '2026-11-28':{
-      p1:{heading:'Tres repasos para llegar con confianza',intro:'Revisión breve del simulacro de Matemática. Respondé primero, leé cada explicación y confirmá que la leíste antes de continuar. Podés usar papel y lapicera.',
-        tasks:[{id:'revision-m',label:'Descuentos, MCM, repartos y ángulos',detail:'4 consignas breves para reforzar procedimientos. La explicación paso a paso es obligatoria para avanzar.',action:'remedial:p1'}]},
-      p2:{heading:'Tres repasos para llegar con confianza',intro:'Revisión breve del simulacro de Matemática. Respondé primero, leé cada explicación y confirmá que la leíste antes de continuar. Podés usar papel y lapicera.',
-        tasks:[{id:'revision-m',label:'Decimales, litros y fracciones irreducibles',detail:'3 consignas breves basadas en los errores del simulacro. La explicación paso a paso es obligatoria para avanzar.',action:'remedial:p2'}]}
+      p1:{heading:'Cierre de Matemática · segundo simulacro',intro:'El refuerzo ya realizado se conserva. Si querés cerrar Matemática, tenés un segundo examen de 60 minutos, sin pistas ni corrección durante la prueba.',
+        tasks:[{id:'revision-m',label:'Descuentos, MCM, repartos y ángulos',detail:'4 consignas breves de repaso ya realizadas. No necesitás repetirlas.',action:'remedial:p1'},
+          {id:'simulacro-m2',label:'Segundo simulacro completo de Matemática',detail:'16 consignas · 100 puntos · 60 minutos. Primero leé los consejos; después resolvé sola, en papel y en la app, sin ayudas.',action:'paper:simulacro-m2'}]},
+      p2:{heading:'Cierre de Matemática · segundo simulacro',intro:'El refuerzo ya realizado se conserva. Si querés cerrar Matemática, tenés un segundo examen de 60 minutos, sin pistas ni corrección durante la prueba.',
+        tasks:[{id:'revision-m',label:'Decimales, litros y fracciones irreducibles',detail:'3 consignas de repaso ya realizadas. No necesitás repetirlas.',action:'remedial:p2'},
+          {id:'simulacro-m2',label:'Segundo simulacro completo de Matemática',detail:'16 consignas · 100 puntos · 60 minutos. Primero leé los consejos; después resolvé sola, en papel y en la app, sin ayudas.',action:'paper:simulacro-m2'}]}
     },
     '2026-11-29':{
       p1:{heading:'Simulacro de Lengua',intro:'60 minutos · lectura, gramática, ortografía y narración individual en papel.',
@@ -1765,7 +1768,8 @@
     return profile.weekLog?.[date]?.[task.id]?'completed':'pending';
   }
   function weekStatusLabel(status,task){
-    if(status==='completed')return task.action.startsWith('remedial:')?'Repaso terminado · explicaciones leídas':
+    if(status==='completed')return task.action==='paper:simulacro-m2'?'Entregado · revisión adulta pendiente':
+      task.action.startsWith('remedial:')?'Repaso terminado · explicaciones leídas':
       task.action.startsWith('paper:')?'Realizado en papel · sin corregir':
       task.action.startsWith('final:')?'Realizado · revisión adulta pendiente':'Realizado';
     if(status==='active')return 'En curso';
@@ -1784,8 +1788,12 @@
         (profile.weekWriting?.[date]?.at?'<small>Último guardado: '+new Date(profile.weekWriting[date].at).toLocaleString('es-AR')+'</small>':'');
     }
     if(action.startsWith('paper:')){
-      const subject=action.slice(6),file=subject==='simulacro-m'?'./simulacro-final-matematica.html':'./simulacro-final-lengua.html';
-      if(subject==='simulacro-m'){
+      const subject=action.slice(6),file=subject==='simulacro-m'?'./simulacro-final-matematica.html':
+        subject==='simulacro-m2'?'./simulacro-final-matematica-2.html':'./simulacro-final-lengua.html';
+      if(subject==='simulacro-m'||subject==='simulacro-m2'){
+        if(subject==='simulacro-m2'&&!profile.weekExamIntros?.[date]?.[task.id]?.readAt){
+          return renderSecondMockIntro(date);
+        }
         const pid=primaryProfileId(),open=screenExamOpen?.pid===pid&&screenExamOpen.date===date&&screenExamOpen.taskId===task.id;
         const saved=profile.weekExamResponses?.[date]?.[task.id];
         return '<div class="week-actions"><button class="primary-button" type="button" data-week-action="open-screen:'+task.id+'" data-week-date="'+date+'">'+
@@ -1824,11 +1832,39 @@
       (status!=='completed'||extraStatus==='completed'?' disabled':'')+'>'+
       (extraStatus==='completed'?'Actividad adicional realizada':extraStatus==='active'?'Continuar adicional':'Practicar un poco más')+'</button></details>';
   }
+
+  // La tarjeta de entrada se lee ANTES de la prueba: nunca muestra soluciones.
+  function renderSecondMockIntro(date){
+    return '<section class="week-mock2-card" aria-label="Consejos previos al segundo simulacro">'+
+      '<p class="week-remedial-step">Antes de empezar · 60 minutos</p>'+
+      '<h4>¡Ya sabés mucho! Prepará tu segundo simulacro.</h4>'+
+      '<p>Esta prueba es para mostrar lo que aprendiste, no para practicar con pistas. Respirá, organizate y resolvé a tu ritmo.</p>'+
+      '<strong>Consejos para hacer el examen</strong>'+
+      '<ol>'+
+      '<li>Leé la consigna entera. Prestá atención a palabras como «final», «quedan», «justificá» y «convertí».</li>'+
+      '<li>Hacé los cálculos en papel; anotá el procedimiento cuando te lo pidan.</li>'+
+      '<li>Si una pregunta no te sale enseguida, seguí con otra y después volvé.</li>'+
+      '<li>Antes de escribir un resultado, comprobá las unidades y preguntate si tiene sentido.</li>'+
+      '<li>Reservá los últimos cinco minutos para revisar. Sin calculadora, pistas ni explicaciones durante la prueba.</li>'+
+      '</ol>'+
+      '<label class="week-remedial-ack"><input type="checkbox" id="week-mock2-ready"> Leí los consejos y estoy lista para empezar</label>'+
+      '<button class="primary-button" type="button" data-week-action="begin-mock2" data-week-date="'+date+'" disabled>Comenzar segundo simulacro</button>'+
+      '</section>';
+  }
+  function handleSecondMockReady(event){
+    if(!event.target?.matches?.('#week-mock2-ready'))return;
+    const button=$('[data-week-action="begin-mock2"]');
+    if(button)button.disabled=!event.target.checked;
+  }
+
   // Simulacro de Matemática en pantalla: reutiliza el modelo original.
   // Se guarda por perfil sin puntuar ni modificar mastery o historial previo.
-  async function loadScreenExamQuestions(){
-    if(screenExamQuestions)return screenExamQuestions;
-    const response=await fetch('./simulacro-final-matematica.html');
+  async function loadScreenExamQuestions(taskId){
+    const file=taskId==='simulacro-m'?'./simulacro-final-matematica.html':
+      taskId==='simulacro-m2'?'./simulacro-final-matematica-2.html':null;
+    if(!file)throw new Error('Simulacro desconocido.');
+    if(screenExamQuestions[taskId])return screenExamQuestions[taskId];
+    const response=await fetch(file);
     if(!response.ok)throw new Error('No se pudo abrir el simulacro.');
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
     const questions=[...doc.querySelectorAll('ol > li')].map((item,index)=>({
@@ -1836,7 +1872,7 @@
       prompt:item.querySelector('.prompt')?.innerHTML||''
     }));
     if(questions.length!==16||questions.some(q=>!q.prompt))throw new Error('No se encontraron las 16 consignas.');
-    screenExamQuestions=questions;
+    screenExamQuestions[taskId]=questions;
     return questions;
   }
   async function renderScreenExam(){
@@ -1844,7 +1880,7 @@
     if(!open||!mount||activeMode!==open.pid)return;
     mount.textContent='Cargando consignas…';
     try{
-      const questions=await loadScreenExamQuestions();
+      const questions=await loadScreenExamQuestions(open.taskId);
       if(!mount.isConnected||screenExamOpen!==open||activeMode!==open.pid)return;
       const record=state.profiles[open.pid].weekExamResponses?.[open.date]?.[open.taskId]||{};
       const answers=record.answers||{},submitted=Boolean(record.submittedAt);
@@ -1855,7 +1891,7 @@
         '<label class="week-exam-label" for="week-exam-answer-'+q.number+'">Mi resultado</label>'+
         '<input class="week-exam-input" id="week-exam-answer-'+q.number+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="100" '+
         'data-screen-exam-answer="'+q.number+'" value="'+escapeAttr(String(answers[q.number]||''))+'" placeholder="Escribí tu respuesta"'+(submitted?' disabled':'')+'></li>').join('');
-      mount.innerHTML='<div class="week-exam-intro"><h4>Simulacro de Matemática · 16 consignas</h4>'+
+      mount.innerHTML='<div class="week-exam-intro"><h4>'+(open.taskId==='simulacro-m2'?'Segundo simulacro':'Simulacro')+' de Matemática · 16 consignas</h4>'+
         '<p>Leé en pantalla, hacé las cuentas con papel y lapicera, y anotá cada resultado. Tiempo de referencia: 60 minutos.</p>'+
         '<p>Las respuestas correctas y el puntaje no se muestran durante la prueba.</p></div>'+
         '<ol class="week-exam-list">'+items+'</ol>'+
@@ -1872,7 +1908,7 @@
     const input=event.target;
     if(!input?.matches?.('[data-screen-exam-answer]')||!screenExamOpen)return;
     const {pid,date,taskId}=screenExamOpen;
-    if(activeMode!==pid||date!=='2026-11-27'||taskId!=='simulacro-m')return;
+    if(activeMode!==pid||!((date==='2026-11-27'&&taskId==='simulacro-m')||(date==='2026-11-28'&&taskId==='simulacro-m2')))return;
     const n=Number(input.dataset.screenExamAnswer);
     if(!Number.isInteger(n)||n<1||n>16)return;
     const profile=state.profiles[pid];
@@ -2226,13 +2262,31 @@
     if(['feedback-prev','feedback-next','ack-remedial-intro','open-remedial','answer-remedial','read-remedial'].includes(action)){
       return handleSaturdayRemedialAction(action,date,pid,profile);
     }
-    if(parts[0]==='open-screen'&&parts[1]==='simulacro-m'&&date==='2026-11-27'){
+    if(action==='begin-mock2'&&date==='2026-11-28'){
+      if(!weekItems(pid,date).some(t=>t.id==='simulacro-m2'))return;
+      if(!$('#week-mock2-ready')?.checked)return toast('Leé primero los consejos para el examen.');
+      profile.weekExamIntros||={};
+      profile.weekExamIntros[date]||={};
+      profile.weekExamIntros[date]['simulacro-m2']||={readAt:Date.now()};
+      saveState();
+      screenExamOpen={pid,date,taskId:'simulacro-m2'};
+      renderWeekPlan();
+      return;
+    }
+    if(parts[0]==='open-screen'&&
+      ((parts[1]==='simulacro-m'&&date==='2026-11-27')||
+       (parts[1]==='simulacro-m2'&&date==='2026-11-28'))){
+      if(parts[1]==='simulacro-m2'&&!profile.weekExamIntros?.[date]?.['simulacro-m2']?.readAt)
+        return toast('Leé primero la tarjeta introductoria.');
       if(screenExamOpen?.pid===pid&&screenExamOpen.date===date&&screenExamOpen.taskId===parts[1])screenExamOpen=null;
       else screenExamOpen={pid,date,taskId:parts[1]};
       renderWeekPlan();
       return;
     }
-    if(parts[0]==='submit-screen'&&parts[1]==='simulacro-m'&&date==='2026-11-27'){
+    if(parts[0]==='submit-screen'&&
+      ((parts[1]==='simulacro-m'&&date==='2026-11-27')||
+       (parts[1]==='simulacro-m2'&&date==='2026-11-28'))){
+      if(parts[1]==='simulacro-m2'&&!profile.weekExamIntros?.[date]?.['simulacro-m2']?.readAt)return;
       const record=profile.weekExamResponses?.[date]?.[parts[1]];
       if(!record||record.submittedAt)return;
       const answered=Array.from({length:16},(_,i)=>String(record.answers?.[i+1]||'').trim()).filter(Boolean).length;
@@ -2269,6 +2323,7 @@
     }
     if(parts[0]==='mark'){
       const taskId=parts[1];
+      if(taskId==='simulacro-m2'&&!profile.weekExamIntros?.[date]?.[taskId]?.readAt)return toast('Leé primero la tarjeta introductoria.');
       if(!weekItems(pid,date).some(t=>t.id===taskId&&t.action.startsWith('paper:')))return;
       profile.weekLog||={};profile.weekLog[date]||={};
       profile.weekLog[date][taskId]={at:Date.now(),kind:'self_report',reviewed:false};
