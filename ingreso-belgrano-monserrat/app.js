@@ -32,6 +32,7 @@
   let screenExamOpen = null;
   let screenExamQuestions = null;
   let saturdayReviewOpen = null;
+  let saturdayExtraOpen = null;
 
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -86,6 +87,7 @@
     document.addEventListener('click',handleWeekClick);
     $('#week-plan-content')?.addEventListener('input',handleScreenExamInput);
     $('#week-plan-content')?.addEventListener('change',handleSaturdayRemedialRead);
+    $('#week-plan-content')?.addEventListener('change',handleSaturdayExtraRead);
     $('#week-day-select')?.addEventListener('change',event=>{selectedWeekDate=event.target.value;renderWeekPlan();});
     // Los accesos a Desafíos se atienden por delegación en document:
     // no dependen de la ubicación de las tarjetas ni de que bindUI llegue hasta aquí.
@@ -1512,6 +1514,53 @@
   // habilitar la siguiente consigna. No actualiza el dominio ni borra historial.
   // Tarjetas de devolución privadas para leer antes del repaso del sábado.
   // Se priorizan fortalezas y procedimientos, sin puntajes ni comparaciones.
+
+  // Transferencia opcional tras completar el repaso del sábado.
+  // No modifica la jornada terminada ni pide repetir las consignas originales.
+  const SATURDAY_EXTRA={
+    p1:[
+      {id:'SAT26-AX-01',title:'¿Cuánto pago con descuento?',
+       prompt:'Una bicicleta cuesta $30.000 y tiene 10 % de descuento. ¿Cuál es el precio FINAL que se paga?',
+       steps:[
+         'El precio de $30.000 representa el 100 %.',
+         'Regla de tres: 100 % → $30.000; 10 % → x. Entonces x = 30.000 × 10 ÷ 100 = $3.000.',
+         '$3.000 es lo que te DESCUENTAN, no lo que pagás.',
+         'Restá: 30.000 − 3.000 = 27.000. Precio final: $27.000.'
+       ]},
+      {id:'SAT26-AX-02',title:'Un segundo descuento para comprobar',
+       prompt:'Un pantalón cuesta $24.000 y tiene 25 % de descuento. ¿Cuánto tenés que PAGAR después del descuento?',
+       steps:[
+         'El precio original de $24.000 es el 100 %. El descuento es el 25 %.',
+         'Regla de tres: 100 % → $24.000; 25 % → x. x = 24.000 × 25 ÷ 100 = $6.000.',
+         '$6.000 es solo la rebaja. Para saber cuánto pagás, restá el descuento.',
+         '24.000 − 6.000 = 18.000. Precio final: $18.000.'
+       ]},
+      {id:'SAT26-AX-03',title:'Lo que sobra es lo que repartimos',
+       prompt:'Hay 60 cuadernos. Se utilizan 2/3 para una actividad. Los que QUEDAN se guardan en paquetes de 5. ¿Cuántos paquetes completos se forman?',
+       steps:[
+         'Calculá los usados: 2/3 de 60 = 60 ÷ 3 × 2 = 40 cuadernos.',
+         'La pregunta no pide los usados. Calculá los restantes: 60 − 40 = 20.',
+         'Agrupá los 20 restantes en paquetes de 5: 20 ÷ 5 = 4.',
+         'Respuesta: 4 paquetes. Preguntate siempre qué cantidad te pide el último paso.'
+       ]}
+    ],
+    p2:[
+      {id:'SAT26-VX-01',title:'Valor posicional en otra cuenta',
+       prompt:'Calculá 45,6 ÷ 100. Escribí el resultado usando coma decimal.',
+       steps:[
+         'Dividir por 100 significa mover la coma dos lugares a la izquierda.',
+         '45,6 pasa primero a 4,56 y después a 0,456.',
+         'Resultado: 0,456. Es menor que 45,6 porque dividiste, no multiplicaste.'
+       ]},
+      {id:'SAT26-VX-02',title:'Litros y mililitros en un problema',
+       prompt:'Una jarra tiene 1,5 litros de jugo. Se sirven 350 mililitros. ¿Cuántos mililitros QUEDAN en la jarra?',
+       steps:[
+         'Primero expresá todo en la misma unidad: 1,5 litros = 1.500 mililitros.',
+         'Restá lo servido: 1.500 − 350 = 1.150.',
+         'Quedan 1.150 mililitros. Comprobá que queda menos de lo que había al comienzo.'
+       ]}
+    ]
+  };
   // Tres tarjetas breves de devolución por perfil; sin calificaciones ni comparaciones.
   const SATURDAY_FEEDBACK={
     p1:[
@@ -2021,6 +2070,101 @@
       else window.requestAnimationFrame(()=>$('#week-remedial-answer')?.focus());
     }
   }
+
+  // Actividad EXTRA opcional y separada de la ya realizada el sábado.
+  function saturdayExtraStore(profile,date){
+    return profile.weekOptionalPractice?.[date]?.items||{};
+  }
+  function renderSaturdayExtra(profile,pid,date){
+    if(date!=='2026-11-28'||!['p1','p2'].includes(pid))return '';
+    const mainTask=weekItems(pid,date).find(task=>task.id==='revision-m');
+    if(!mainTask||weekTaskStatus(profile,mainTask,date)!=='completed')return '';
+    const questions=SATURDAY_EXTRA[pid]||[],items=saturdayExtraStore(profile,date);
+    const done=questions.filter(q=>Boolean(items[q.id]?.explanationViewedAt)).length;
+    const finished=done===questions.length;
+    const open=saturdayExtraOpen===pid;
+    const title=pid==='p1'?'Transferencia: descuentos y cantidades restantes':'Transferencia: decimales y medidas';
+    let output='<article class="week-extra-practice" aria-label="Repaso opcional de transferencia">'+
+      '<p class="week-remedial-step">Opcional · '+(pid==='p1'?'10–12':'6–8')+' minutos</p>'+
+      '<h4>'+escapeHtml(title)+'</h4>'+
+      '<p>Ya terminaste el repaso del sábado. Si tenés ganas de seguir un poquito, probá estos '+questions.length+
+      ' ejercicios nuevos. No son obligatorios y no modifican lo que ya completaste.</p>'+
+      '<p><strong>'+done+' de '+questions.length+'</strong> explicaciones revisadas.</p>'+
+      '<button class="secondary-button" type="button" data-week-action="extra-toggle" data-week-date="'+date+'">'+
+      (open?'Ocultar actividad':finished?'Releer mi práctica':done?'Continuar práctica opcional':'Empezar práctica opcional')+'</button>';
+    if(!open)return output+'</article>';
+    if(finished){
+      output+='<div class="week-remedial-panel"><h5>¡Terminaste este repaso opcional!</h5>'+
+        '<p>Ya practicás estos procedimientos en nuevas situaciones. Es suficiente por hoy.</p>'+
+        '<details><summary>Volver a mirar las explicaciones</summary>'+
+        questions.map(q=>'<section class="week-remedial-item"><h5>'+escapeHtml(q.title)+'</h5>'+
+          '<p>'+escapeHtml(q.prompt)+'</p><p><strong>Tu respuesta:</strong> '+escapeHtml(items[q.id]?.answerText||'')+'</p>'+
+          '<ol>'+q.steps.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ol></section>').join('')+
+        '</details></div>';
+      return output+'</article>';
+    }
+    const question=questions.find(q=>!items[q.id]?.explanationViewedAt),entry=items[question.id]||{};
+    output+='<section class="week-remedial-panel" aria-label="Nuevo desafío opcional">'+
+      '<p class="week-remedial-step">Desafío '+(done+1)+' de '+questions.length+'</p>'+
+      '<h5>'+escapeHtml(question.title)+'</h5>'+
+      '<p class="week-remedial-question">'+escapeHtml(question.prompt)+'</p>';
+    if(!entry.answerText){
+      output+='<label class="week-remedial-label" for="week-extra-answer">Mi resultado</label>'+
+        '<input class="week-exam-input" id="week-extra-answer" type="text" maxlength="160" autocomplete="off" placeholder="Escribí tu respuesta">'+
+        '<p class="week-remedial-help">Pensá cómo resolverlo y después leé la explicación.</p>'+
+        '<button class="primary-button" type="button" data-week-action="extra-answer" data-week-date="'+date+'">Responder y ver explicación</button>';
+    }else{
+      output+='<p><strong>Tu respuesta:</strong> '+escapeHtml(entry.answerText)+'</p>'+
+        '<div class="week-remedial-explanation" id="week-extra-explanation" tabindex="-1"><h5>Cómo se resuelve</h5><ol>'+
+        question.steps.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ol></div>'+
+        '<label class="week-remedial-ack"><input id="week-extra-read" type="checkbox"> Leí la explicación y comprobé mi respuesta</label>'+
+        '<button class="primary-button" type="button" data-week-action="extra-read" data-week-date="'+date+'" disabled>'+
+        (done+1===questions.length?'Terminar práctica opcional':'Continuar')+'</button>';
+    }
+    return output+'</section></article>';
+  }
+  function handleSaturdayExtraRead(event){
+    if(!event.target?.matches?.('#week-extra-read'))return;
+    const button=$('[data-week-action="extra-read"]');
+    if(button)button.disabled=!event.target.checked;
+  }
+  function handleSaturdayExtraAction(action,date,pid,profile){
+    if(date!=='2026-11-28'||!['p1','p2'].includes(pid))return;
+    const mainTask=weekItems(pid,date).find(item=>item.id==='revision-m');
+    if(!mainTask||weekTaskStatus(profile,mainTask,date)!=='completed')return;
+    if(action==='extra-toggle'){
+      saturdayExtraOpen=saturdayExtraOpen===pid?null:pid;
+      renderWeekPlan();
+      return;
+    }
+    if(saturdayExtraOpen!==pid)return;
+    const questions=SATURDAY_EXTRA[pid]||[];
+    profile.weekOptionalPractice||={};
+    profile.weekOptionalPractice[date]||={items:{}};
+    const store=profile.weekOptionalPractice[date],items=store.items||={};
+    const question=questions.find(q=>!items[q.id]?.explanationViewedAt);
+    if(!question)return;
+    if(action==='extra-answer'){
+      if(items[question.id]?.answerText)return;
+      const answer=$('#week-extra-answer')?.value.trim()||'';
+      if(!answer)return toast('Primero escribí el resultado.');
+      items[question.id]={answerText:answer.slice(0,160),answeredAt:Date.now()};
+      store.updatedAt=Date.now();
+      saveState();renderWeekPlan();
+      window.requestAnimationFrame(()=>$('#week-extra-explanation')?.focus());
+      return;
+    }
+    if(action==='extra-read'){
+      if(!items[question.id]?.answerText||!$('#week-extra-read')?.checked)
+        return toast('Leé la explicación y confirmalo antes de avanzar.');
+      items[question.id].explanationViewedAt=Date.now();
+      store.updatedAt=Date.now();
+      saveState();renderWeekPlan();
+      if(questions.every(q=>items[q.id]?.explanationViewedAt))
+        toast('¡Terminaste! No hace falta hacer más Matemática hoy.');
+      else window.requestAnimationFrame(()=>$('#week-extra-answer')?.focus());
+    }
+  }
   function renderWeekPlan(){
     const container=$('#week-plan-content'),picker=$('#week-day-select');
     if(!container||!picker)return;
@@ -2042,7 +2186,8 @@
     }).join('');
     container.innerHTML='<div class="week-plan-heading"><h3>'+escapeHtml(day.heading)+'</h3>'+
       '<p>'+escapeHtml(day.intro)+'</p><small>'+complete+' de '+day.tasks.length+' actividades registradas para este día.</small></div>'+
-      '<div class="week-task-grid">'+cards+'</div>';
+      '<div class="week-task-grid">'+cards+'</div>'+
+      (date==='2026-11-28'?renderSaturdayExtra(profile,pid,date):'');
     if(screenExamOpen?.pid===pid&&screenExamOpen.date===date)renderScreenExam();
   }
   function renderWeekFamily(){
@@ -2076,6 +2221,8 @@
     if(parts[0]==='final-extra')return startFinalChallenges(parts[1],true);
     if(parts[0]==='model')return startModelChallenges(parts[1],parts[2]);
     if(parts[0]==='ortho')return startOrthographyChallenges(parts[1],parts[2]);
+    if(['extra-toggle','extra-answer','extra-read'].includes(action))
+      return handleSaturdayExtraAction(action,date,pid,profile);
     if(['feedback-prev','feedback-next','ack-remedial-intro','open-remedial','answer-remedial','read-remedial'].includes(action)){
       return handleSaturdayRemedialAction(action,date,pid,profile);
     }
