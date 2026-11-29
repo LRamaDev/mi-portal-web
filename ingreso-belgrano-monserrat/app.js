@@ -1512,27 +1512,38 @@
   // habilitar la siguiente consigna. No actualiza el dominio ni borra historial.
   // Tarjetas de devolución privadas para leer antes del repaso del sábado.
   // Se priorizan fortalezas y procedimientos, sin puntajes ni comparaciones.
+  // Tres tarjetas breves de devolución por perfil; sin calificaciones ni comparaciones.
   const SATURDAY_FEEDBACK={
-    p1:{
-      title:'¡Tenés mucho aprendido!',
-      strength:'En el simulacro resolviste bien fracciones, operaciones con decimales, conversiones de medidas y problemas de perímetros y circunferencia. También resolviste problemas con varios pasos.',
-      focus:[
-        'Si dos colectivos vuelven a coincidir, buscá el primer múltiplo que comparten.',
-        'En un problema de reparto, distinguí cuánto se usó de cuánto queda antes de dividir.',
-        'Recordá: los ángulos suplementarios suman 180° y los complementarios suman 90°.'
-      ],
-      closing:'En los desafíos, leé bien qué pregunta cada problema. Respondé sin apuro y después mirá la explicación completa, incluso si acertaste.'
-    },
-    p2:{
-      title:'¡Resolviste problemas importantes!',
-      strength:'En el simulacro resolviste bien los problemas de perímetros, circunferencia, compras con decimales y reparto de cantidades. Pudiste usar varios cálculos para llegar a la respuesta.',
-      focus:[
-        'Al dividir por 100, prestá atención a dónde queda la coma y comprobá el valor del resultado.',
-        'Para convertir litros a mililitros, multiplicá por 1.000 y revisá si el número tiene sentido.',
-        'Si te piden una fracción irreducible, simplificá hasta que los dos números no tengan divisores comunes mayores que 1.'
-      ],
-      closing:'Leé con atención las palabras «convertí», «simplificá» y «justificá». Después de responder cada desafío, leé la explicación paso a paso.'
-    }
+    p1:[
+      {title:'¡Mirá todo lo que ya sabés!',
+       body:'En el simulacro resolviste muy bien fracciones, operaciones con decimales, conversiones de medidas y problemas de perímetros y circunferencia. También pudiste combinar varias cuentas para llegar a un resultado.',
+       closing:'Esa manera de pensar te va a servir mucho en el examen.'},
+      {title:'Tres detalles para aprender mejor',
+       body:'Los desafíos de hoy te van a ayudar a revisar:',
+       focus:[
+         'MCM: cuando dos colectivos pasan cada cierta cantidad de minutos, buscá el primer múltiplo que comparten.',
+         'Problemas de reparto: distinguí cuánto se usó de cuánto queda antes de dividir.',
+         'Ángulos: los suplementarios suman 180°; los complementarios, 90°.'
+       ]},
+      {title:'¿Cómo aprovechar los desafíos?',
+       body:'Leé con calma qué te pregunta cada problema. Hacé las cuentas en papel si te ayuda y comprobá si la respuesta tiene sentido.',
+       closing:'Después de responder, leé la explicación completa, incluso si acertaste. No se trata de hacer más y más ejercicios: se trata de comprender esos pequeños detalles. ¡Confiá en lo que aprendiste!'}
+    ],
+    p2:[
+      {title:'¡Resolviste problemas importantes!',
+       body:'En el simulacro resolviste bien los problemas más largos: perímetros, circunferencia, una compra con decimales y un reparto de cantidades. También encontraste cuándo volvían a coincidir dos colectivos.',
+       closing:'Pudiste elegir operaciones y unir varios pasos para resolver. Eso es una fortaleza.'},
+      {title:'Tres detalles para aprender mejor',
+       body:'Los desafíos de hoy te van a ayudar a revisar:',
+       focus:[
+         'División por 100: observá hacia dónde se mueve la coma y comprobá el resultado.',
+         'Litros y mililitros: recordá que 1 litro equivale a 1.000 mililitros.',
+         'Fracciones: si piden una fracción irreducible, simplificá hasta que no se pueda reducir más.'
+       ]},
+      {title:'¿Cómo aprovechar los desafíos?',
+       body:'Antes de empezar una cuenta, prestá atención a las palabras «convertí», «simplificá» y «justificá». A veces el resultado es correcto, pero falta explicar por qué.',
+       closing:'Después de cada respuesta, leé la explicación paso a paso, aunque hayas acertado. Ya sabés resolver problemas difíciles; ahora vamos a cuidar esos detalles.'}
+    ]
   };
 
   const SATURDAY_REMEDIAL={
@@ -1827,20 +1838,33 @@
   function saturdayIntroRead(profile,date,taskId){
     return Boolean(profile.weekRemedialIntro?.[date]?.[taskId]?.readAt);
   }
-  function renderSaturdayFeedbackCard(pid,confirmed=false){
-    const info=SATURDAY_FEEDBACK[pid];
-    if(!info)return '';
-    return '<section class="week-feedback-card" aria-label="Tu devolución del simulacro">'+
-      '<p class="week-feedback-eyebrow">Antes de los desafíos · Tu devolución</p>'+
+  function saturdayIntroPage(profile,date,taskId){
+    const raw=Number(profile.weekRemedialIntro?.[date]?.[taskId]?.page);
+    const max=(SATURDAY_FEEDBACK[primaryProfileId()]||[]).length-1;
+    return Number.isInteger(raw)?Math.min(Math.max(raw,0),Math.max(max,0)):0;
+  }
+  function renderSaturdayFeedbackCard(pid,confirmed=false,page=0){
+    const cards=SATURDAY_FEEDBACK[pid];
+    if(!cards?.length)return '';
+    const one=(info,index)=>'<section class="week-feedback-card" aria-label="Tarjeta '+(index+1)+' de '+cards.length+'">'+
+      '<p class="week-feedback-eyebrow">Tu devolución · Tarjeta '+(index+1)+' de '+cards.length+'</p>'+
       '<h4>'+escapeHtml(info.title)+'</h4>'+
-      '<div class="week-feedback-strength"><strong>Lo que hiciste muy bien</strong><p>'+escapeHtml(info.strength)+'</p></div>'+
-      '<div class="week-feedback-focus"><strong>En estos desafíos prestá atención a…</strong><ul>'+
-      info.focus.map(item=>'<li>'+escapeHtml(item)+'</li>').join('')+
-      '</ul></div>'+
-      '<p class="week-feedback-closing">'+escapeHtml(info.closing)+'</p>'+
-      (confirmed?'':'<label class="week-remedial-ack week-feedback-ack"><input id="week-feedback-read" type="checkbox"> Leí mi devolución y sé qué voy a practicar</label>'+
-      '<button class="primary-button" type="button" data-week-action="ack-remedial-intro" data-week-date="2026-11-28" disabled>Empezar mis 3 desafíos</button>')+
+      '<p class="week-feedback-body">'+escapeHtml(info.body)+'</p>'+
+      (info.focus?.length?'<ul class="week-feedback-list">'+info.focus.map(item=>'<li>'+escapeHtml(item)+'</li>').join('')+'</ul>':'')+
+      (info.closing?'<p class="week-feedback-closing">'+escapeHtml(info.closing)+'</p>':'')+
       '</section>';
+    if(confirmed)return '<div class="week-feedback-review">'+cards.map(one).join('')+'</div>';
+    const index=Math.min(Math.max(Number(page)||0,0),cards.length-1);
+    return '<div class="week-feedback-sequence" aria-label="Leé tus tres tarjetas antes de los desafíos">'+
+      one(cards[index],index)+
+      '<div class="week-feedback-navigation">'+
+      (index>0?'<button class="secondary-button" type="button" data-week-action="feedback-prev" data-week-date="2026-11-28">Tarjeta anterior</button>':'')+
+      (index<cards.length-1?
+        '<button class="primary-button" type="button" data-week-action="feedback-next" data-week-date="2026-11-28">Leer tarjeta '+(index+2)+'</button>':
+        '<div class="week-feedback-finish"><label class="week-remedial-ack week-feedback-ack">'+
+        '<input id="week-feedback-read" type="checkbox"> Leí las tres tarjetas y sé qué voy a practicar</label>'+
+        '<button class="primary-button" type="button" data-week-action="ack-remedial-intro" data-week-date="2026-11-28" disabled>Empezar mis 3 desafíos</button></div>')+
+      '</div></div>';
   }
   function renderSaturdayRemedial(profile,task,date,status){
     const pid=primaryProfileId();
@@ -1851,7 +1875,7 @@
     const feedbackRead=saturdayIntroRead(profile,date,task.id);
     // Si ya había respuestas antes de instalar esta versión, se conservan.
     // La tarjeta se presenta antes de continuar, pero nunca reinicia el bloque.
-    if(!feedbackRead)return renderSaturdayFeedbackCard(pid,false);
+    if(!feedbackRead)return renderSaturdayFeedbackCard(pid,false,saturdayIntroPage(profile,date,task.id));
     const feedbackReview='<details class="week-feedback-revisit"><summary>Volver a leer mi devolución</summary>'+
       renderSaturdayFeedbackCard(pid,true)+'</details>';
     const open=saturdayReviewOpen===pid;
@@ -1906,12 +1930,30 @@
   function handleSaturdayRemedialAction(action,date,pid,profile){
     if(date!=='2026-11-28'||!['p1','p2'].includes(pid)||!SATURDAY_REMEDIAL[pid])return;
     const taskId='revision-m';
-    if(action==='ack-remedial-intro'){
-      if(!$('#week-feedback-read')?.checked)return toast('Leé primero tu devolución y marcá la casilla.');
+    if(action==='feedback-next'||action==='feedback-prev'){
+      if(saturdayIntroRead(profile,date,taskId))return;
       profile.weekRemedialIntro||={};
       profile.weekRemedialIntro[date]||={};
-      if(!profile.weekRemedialIntro[date][taskId]?.readAt){
-        profile.weekRemedialIntro[date][taskId]={readAt:Date.now()};
+      const record=profile.weekRemedialIntro[date][taskId]||{};
+      const page=saturdayIntroPage(profile,date,taskId);
+      record.page=Math.min(Math.max(page+(action==='feedback-next'?1:-1),0),SATURDAY_FEEDBACK[pid].length-1);
+      record.updatedAt=Date.now();
+      profile.weekRemedialIntro[date][taskId]=record;
+      saveState();
+      renderWeekPlan();
+      return;
+    }
+    if(action==='ack-remedial-intro'){
+      const page=saturdayIntroPage(profile,date,taskId);
+      if(page!==SATURDAY_FEEDBACK[pid].length-1||!$('#week-feedback-read')?.checked)
+        return toast('Leé las tres tarjetas antes de empezar.');
+      profile.weekRemedialIntro||={};
+      profile.weekRemedialIntro[date]||={};
+      const record=profile.weekRemedialIntro[date][taskId]||{};
+      if(!record.readAt){
+        record.readAt=Date.now();
+        record.page=page;
+        profile.weekRemedialIntro[date][taskId]=record;
         saveState();
       }
       saturdayReviewOpen=pid;
@@ -2024,7 +2066,7 @@
     if(parts[0]==='final-extra')return startFinalChallenges(parts[1],true);
     if(parts[0]==='model')return startModelChallenges(parts[1],parts[2]);
     if(parts[0]==='ortho')return startOrthographyChallenges(parts[1],parts[2]);
-    if(['ack-remedial-intro','open-remedial','answer-remedial','read-remedial'].includes(action)){
+    if(['feedback-prev','feedback-next','ack-remedial-intro','open-remedial','answer-remedial','read-remedial'].includes(action)){
       return handleSaturdayRemedialAction(action,date,pid,profile);
     }
     if(parts[0]==='open-screen'&&parts[1]==='simulacro-m'&&date==='2026-11-27'){
