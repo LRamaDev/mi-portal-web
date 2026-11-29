@@ -72,6 +72,13 @@
       "source_name": "Alto de los Quebrachos",
       "department": "Cruz del Eje"
     },
+    "ANISACATE": {
+      "lat": -31.7255025269638,
+      "lon": -64.4140689988532,
+      "source": "Georef Argentina · localidades",
+      "source_name": "Anisacate",
+      "department": "Santa María"
+    },
     "ARIAS": {
       "lat": -33.6420729225189,
       "lon": -62.4041194655182,
@@ -1234,13 +1241,6 @@
       "lon": -64.3646200261083,
       "source": "Georef Argentina · asentamientos",
       "source_name": "Yocsina",
-      "department": "Santa María"
-    },
-    "ANISACATE": {
-      "lat": -31.7255025269638,
-      "lon": -64.4140689988532,
-      "source": "Georef Argentina · localidades",
-      "source_name": "Anisacate",
       "department": "Santa María"
     }
   },
