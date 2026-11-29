@@ -301,3 +301,14 @@ body.ingreso-visitor #profile-gate,body.ingreso-visitor #profile-switch,body.ing
 .week-extra-practice .week-remedial-explanation ol{list-style:decimal;padding-left:23px}
 .week-extra-practice button{min-height:44px}
 @media(max-width:620px){.week-extra-practice{padding:12px}}
+
+/* v6.45: tarjeta previa al segundo simulacro sin revelar pistas ni soluciones. */
+.week-mock2-card{background:#fff;border:1px solid #c9dae5;border-radius:16px;padding:18px;margin:10px 0 12px;max-width:100%;min-width:0}
+.week-mock2-card h4{color:#1a4c72;font-size:1.16rem;margin:6px 0 12px;line-height:1.35}
+.week-mock2-card p{line-height:1.6}
+.week-mock2-card>strong{display:block;margin:16px 0 9px}
+.week-mock2-card ol{list-style:decimal;margin:10px 0 16px;padding-left:25px}
+.week-mock2-card ol li{margin-bottom:10px;line-height:1.55}
+.week-mock2-card button{min-height:46px}
+.week-mock2-card button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){.week-mock2-card{padding:13px}}
