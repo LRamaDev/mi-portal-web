@@ -236,3 +236,24 @@ body.ingreso-visitor #profile-gate,body.ingreso-visitor #profile-switch,body.ing
 .week-exam-footer{padding:14px;border:1px solid var(--line,#d5e1ea);border-radius:12px;background:var(--surface2,#f0f5f9)}
 .week-exam-save-status{margin:0 0 12px;font-size:.9rem}
 @media(max-width:620px){.week-exam-item{padding:12px}.week-exam-input{max-width:100%}}
+
+/* v6.41: repaso personalizado con explicación obligatoria antes de continuar. */
+.week-remedial-panel{width:100%;min-width:0;margin-top:14px;padding:16px;border:1px solid var(--line,#d5e1ea);border-radius:14px;background:#fff}
+.week-remedial-panel h4{margin:6px 0 10px;font-size:1.1rem;line-height:1.4}
+.week-remedial-panel p{line-height:1.6}
+.week-remedial-step{font-size:.84rem!important;color:var(--muted,#526679);font-weight:750;letter-spacing:.01em;margin:0}
+.week-remedial-question{font-size:1.02rem;font-weight:600;margin:8px 0 15px}
+.week-remedial-label{display:block;font-size:.88rem;font-weight:750;margin-bottom:6px}
+.week-remedial-help{font-size:.83rem;color:var(--muted,#526679);margin:8px 0 14px}
+.week-remedial-explanation{border-left:4px solid #397a98;border-radius:0 10px 10px 0;background:#eef7fb;padding:14px 17px;margin:15px 0}
+.week-remedial-explanation h5,.week-remedial-item h5{font-size:.96rem;margin:0 0 9px;color:#154a70}
+.week-remedial-explanation ol{padding-left:22px;margin:8px 0 0;list-style:decimal}
+.week-remedial-explanation li{margin:0 0 8px;line-height:1.6}
+.week-remedial-explanation:focus{outline:2px solid #5999c7;outline-offset:3px}
+.week-remedial-ack{display:flex;align-items:center;gap:11px;margin:14px 0;padding:14px;border:1px solid #b5cbd9;border-radius:10px;background:#f6fafc;font-weight:750;cursor:pointer}
+.week-remedial-ack input{width:21px;height:21px;flex-shrink:0;accent-color:#205e89}
+.week-remedial-panel button{min-height:44px}
+.week-remedial-panel button:disabled{opacity:.5;cursor:not-allowed}
+.week-remedial-item{margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line,#d5e1ea)}
+.week-remedial-panel summary{padding:10px 0;cursor:pointer;font-weight:700}
+@media(max-width:620px){.week-remedial-panel{padding:12px}.week-remedial-ack{align-items:flex-start}}

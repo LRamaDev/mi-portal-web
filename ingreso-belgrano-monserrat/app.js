@@ -31,6 +31,7 @@
   let visitMetricsRequest = 0;
   let screenExamOpen = null;
   let screenExamQuestions = null;
+  let saturdayReviewOpen = null;
 
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -84,6 +85,7 @@
     $('#start-recommended').addEventListener('click', startRecommended);
     document.addEventListener('click',handleWeekClick);
     $('#week-plan-content')?.addEventListener('input',handleScreenExamInput);
+    $('#week-plan-content')?.addEventListener('change',handleSaturdayRemedialRead);
     $('#week-day-select')?.addEventListener('change',event=>{selectedWeekDate=event.target.value;renderWeekPlan();});
     // Los accesos a Desafíos se atienden por delegación en document:
     // no dependen de la ubicación de las tarjetas ni de que bindUI llegue hasta aquí.
@@ -1504,6 +1506,63 @@
   // El plan es una propuesta, nunca bloquea una fecha posterior y no reinicia
   // las actividades previas. Los resultados y borradores se sincronizan a través
   // del estado familiar que ya utiliza Supabase.
+
+  // Refuerzo final personalizado del sábado 28/11: tres repasos breves por perfil.
+  // La explicación se revela tras responder y debe confirmarse como leída para
+  // habilitar la siguiente consigna. No actualiza el dominio ni borra historial.
+  const SATURDAY_REMEDIAL={
+    p1:[
+      {id:'SAT26-A-01',title:'¿Cuándo vuelven a coincidir?',
+        prompt:'Dos colectivos pasan por la misma parada: uno cada 6 minutos y otro cada 8 minutos. Si acaban de pasar juntos, ¿dentro de cuántos minutos volverán a coincidir?',
+        steps:[
+          'Anotá los primeros múltiplos de 6: 6, 12, 18, 24, 30…',
+          'Anotá los primeros múltiplos de 8: 8, 16, 24, 32…',
+          'El primer número que aparece en ambas listas es 24. Eso es el mínimo común múltiplo (MCM).',
+          'Respuesta: vuelven a coincidir dentro de 24 minutos.'
+        ]},
+      {id:'SAT26-A-02',title:'Primero lo usado, después lo que queda',
+        prompt:'En una caja hay 50 lápices. Se utilizan 2/5 para una actividad. Los lápices restantes se guardan en paquetes de 10. ¿Cuántos paquetes completos se forman?',
+        steps:[
+          'Calculá cuánto se utilizó: 2/5 de 50 = 50 ÷ 5 × 2 = 20 lápices.',
+          'La consigna pregunta por los que QUEDAN, no por los que se usaron: 50 − 20 = 30 lápices.',
+          'Formá paquetes de 10 con los 30 restantes: 30 ÷ 10 = 3.',
+          'Respuesta: se forman 3 paquetes completos.'
+        ]},
+      {id:'SAT26-A-03',title:'Suplementario no es complementario',
+        prompt:'Un ángulo mide 120°. ¿Cuántos grados mide su ángulo suplementario?',
+        steps:[
+          'Dos ángulos suplementarios suman 180°.',
+          'Restá al ángulo llano el que ya conocés: 180° − 120° = 60°.',
+          'Respuesta: 60°. Recordá la diferencia: los complementarios suman 90° y los suplementarios suman 180°.'
+        ]}
+    ],
+    p2:[
+      {id:'SAT26-V-01',title:'Dividir por 100 sin perder cifras',
+        prompt:'Calculá 36,8 ÷ 100. Escribí el resultado con coma decimal.',
+        steps:[
+          'Dividir por 100 hace que cada cifra valga cien veces menos: la coma se desplaza dos lugares a la izquierda.',
+          'Primer lugar: 36,8 pasa a 3,68.',
+          'Segundo lugar: 3,68 pasa a 0,368.',
+          'Respuesta: 0,368. Comprobación: 0,368 × 100 = 36,8.'
+        ]},
+      {id:'SAT26-V-02',title:'De litros a mililitros',
+        prompt:'Una jarra contiene 2,6 litros de agua. ¿Cuántos mililitros contiene?',
+        steps:[
+          'Recordá la equivalencia: 1 litro = 1.000 mililitros.',
+          'Para pasar de litros a mililitros, multiplicá por 1.000.',
+          '2,6 × 1.000 = 2.600.',
+          'Respuesta: 2.600 mL. El resultado debe ser mayor porque el mililitro es una unidad más pequeña.'
+        ]},
+      {id:'SAT26-V-03',title:'Una fracción que ya no se reduce',
+        prompt:'Simplificá 15/40 hasta obtener una fracción irreducible.',
+        steps:[
+          'Buscá un número que divida a 15 y a 40. Ambos son divisibles por 5.',
+          'Dividí numerador y denominador por el MISMO número: 15 ÷ 5 = 3 y 40 ÷ 5 = 8.',
+          'La fracción simplificada es 3/8.',
+          'Como 3 y 8 no tienen divisores comunes mayores que 1, 3/8 es irreducible. Si te piden justificar, explicá este último paso.'
+        ]}
+    ]
+  };
   const WEEK_DATES=['2026-11-24','2026-11-25','2026-11-26',
     '2026-11-27','2026-11-28','2026-11-29','2026-11-30'];
   const WEEK_LABELS=['Mar 24','Mié 25','Jue 26','Vie 27','Sáb 28','Dom 29','Lun 30'];
@@ -1541,10 +1600,10 @@
         tasks:[{id:'simulacro-m',label:'Simulacro completo de Matemática',detail:'Leé las consignas en pantalla, resolvé en tu cuaderno y escribí el resultado de cada una en la app.',action:'paper:simulacro-m'}]}
     },
     '2026-11-28':{
-      p1:{heading:'Corregir, no acumular',intro:'Con acompañamiento adulto, revisá solamente dos o tres dificultades del simulacro.',
-        tasks:[{id:'revision-m',label:'Revisión del simulacro matemático',detail:'Elegí con una persona adulta hasta tres ejercicios para revisar. Si ya están claros, no hace falta hacer otra tanda.',action:'note:revision-m'}]},
-      p2:{heading:'Corregir, no acumular',intro:'Revisá los errores del examen en papel; no repitas todo el banco.',
-        tasks:[{id:'revision-m',label:'Revisión del simulacro matemático',detail:'Elegí con una persona adulta hasta tres ejercicios para revisar. Si ya están claros, no hace falta hacer otra tanda.',action:'note:revision-m'}]}
+      p1:{heading:'Tres repasos para llegar con confianza',intro:'Revisión breve del simulacro de Matemática. Respondé primero, leé cada explicación y confirmá que la leíste antes de continuar. Podés usar papel y lapicera.',
+        tasks:[{id:'revision-m',label:'MCM, problemas con cantidades restantes y ángulos',detail:'3 consignas breves basadas en los errores del simulacro. La explicación paso a paso es obligatoria para avanzar.',action:'remedial:p1'}]},
+      p2:{heading:'Tres repasos para llegar con confianza',intro:'Revisión breve del simulacro de Matemática. Respondé primero, leé cada explicación y confirmá que la leíste antes de continuar. Podés usar papel y lapicera.',
+        tasks:[{id:'revision-m',label:'Decimales, litros y fracciones irreducibles',detail:'3 consignas breves basadas en los errores del simulacro. La explicación paso a paso es obligatoria para avanzar.',action:'remedial:p2'}]}
     },
     '2026-11-29':{
       p1:{heading:'Simulacro de Lengua',intro:'60 minutos · lectura, gramática, ortografía y narración individual en papel.',
@@ -1600,11 +1659,19 @@
       return (profile.evidence||[]).some(e=>String(e.exerciseId||'').startsWith('MO26-'+block+'-'+round+'-'))
         ?'active':'pending';
     }
+    if(parts[0]==='remedial'){
+      const questions=SATURDAY_REMEDIAL[parts[1]];
+      if(!questions)return 'locked';
+      const items=profile.weekRemedialResponses?.[date]?.[task.id]?.items||{};
+      if(questions.every(q=>Boolean(items[q.id]?.explanationViewedAt)))return 'completed';
+      return questions.some(q=>Boolean(items[q.id]?.answerText))?'active':'pending';
+    }
     if(parts[0]==='writing')return profile.weekWriting?.[date]?.text?'completed':'pending';
     return profile.weekLog?.[date]?.[task.id]?'completed':'pending';
   }
   function weekStatusLabel(status,task){
-    if(status==='completed')return task.action.startsWith('paper:')?'Realizado en papel · sin corregir':
+    if(status==='completed')return task.action.startsWith('remedial:')?'Repaso terminado · explicaciones leídas':
+      task.action.startsWith('paper:')?'Realizado en papel · sin corregir':
       task.action.startsWith('final:')?'Realizado · revisión adulta pendiente':'Realizado';
     if(status==='active')return 'En curso';
     if(status==='waiting')return 'Disponible más adelante';
@@ -1613,6 +1680,7 @@
   }
   function weekActivityAction(profile,task,date,status){
     const action=task.action;
+    if(action.startsWith('remedial:'))return renderSaturdayRemedial(profile,task,date,status);
     if(action==='writing'){
       const draft=profile.weekWriting?.[date]?.text||'';
       return '<label class="week-write-label" for="week-writing-input">Tu narración (no se califica automáticamente)</label>'+
@@ -1726,6 +1794,109 @@
     const label=$('.week-exam-save-status');
     if(label)label.textContent=count+' de 16 resultados escritos · guardado automático';
   }
+
+  // El repaso se muestra solo en el perfil seleccionado: nunca compara A y V.
+  function saturdayResponseStore(profile,date,taskId){
+    return profile.weekRemedialResponses?.[date]?.[taskId]?.items||{};
+  }
+  function renderSaturdayRemedial(profile,task,date,status){
+    const pid=primaryProfileId();
+    const questions=SATURDAY_REMEDIAL[pid]||[];
+    if(task.action!=='remedial:'+pid||date!=='2026-11-28')return '';
+    const items=saturdayResponseStore(profile,date,task.id);
+    const done=questions.filter(q=>Boolean(items[q.id]?.explanationViewedAt)).length;
+    const open=saturdayReviewOpen===pid;
+    const toggle='<button class="primary-button" type="button" data-week-action="open-remedial" data-week-date="'+date+'">'+
+      (open?'Ocultar repaso':status==='completed'?'Ver explicaciones':status==='active'?'Continuar repaso':'Comenzar los 3 desafíos')+
+      '</button>';
+    if(!open)return toggle+'<small>Resueltos y explicados: '+done+' de '+questions.length+'. No necesitás repetir lo completado.</small>';
+    if(done===questions.length){
+      const summary=questions.map(q=>{
+        const saved=items[q.id]||{};
+        return '<section class="week-remedial-item"><h5>'+escapeHtml(q.title)+'</h5>'+
+          '<p>'+escapeHtml(q.prompt)+'</p><p><strong>Tu respuesta:</strong> '+escapeHtml(saved.answerText||'')+'</p>'+
+          '<div class="week-remedial-explanation"><strong>Explicación paso a paso</strong><ol>'+
+          q.steps.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+
+          '</ol></div></section>';
+      }).join('');
+      return toggle+'<div class="week-remedial-panel"><h4>¡Terminaste los tres repasos!</h4>'+
+        '<p>Repasaste los procedimientos con calma. No necesitás hacer más ejercicios de este bloque.</p>'+
+        '<details><summary>Releer las explicaciones cuando quieras</summary>'+summary+'</details></div>';
+    }
+    const q=questions.find(q=>!items[q.id]?.explanationViewedAt);
+    const current=items[q.id]||{},answered=Boolean(current.answerText);
+    return toggle+'<section class="week-remedial-panel" aria-label="Desafío de repaso">'+
+      '<p class="week-remedial-step">Repaso '+(done+1)+' de '+questions.length+'</p>'+
+      '<h4>'+escapeHtml(q.title)+'</h4><p class="week-remedial-question">'+escapeHtml(q.prompt)+'</p>'+
+      (!answered?
+        '<label class="week-remedial-label" for="week-remedial-answer">Mi respuesta</label>'+
+        '<input id="week-remedial-answer" class="week-exam-input" type="text" maxlength="160" autocomplete="off" '+
+        'placeholder="Anotá tu resultado" aria-describedby="week-remedial-help">'+
+        '<p id="week-remedial-help" class="week-remedial-help">Hacé las cuentas en papel. Cuando respondas, aparecerá la explicación.</p>'+
+        '<button class="primary-button" type="button" data-week-action="answer-remedial" data-week-date="'+date+'">Responder y ver explicación</button>'
+        :'<p><strong>Tu respuesta guardada:</strong> '+escapeHtml(current.answerText)+'</p>'+
+        '<div class="week-remedial-explanation" id="week-remedial-explanation" tabindex="-1" aria-label="Explicación obligatoria">'+
+        '<h5>Leamos cómo se resuelve, paso a paso</h5><ol>'+
+        q.steps.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol></div>'+
+        '<label class="week-remedial-ack"><input type="checkbox" id="week-remedial-read"> Leí la explicación paso a paso</label>'+
+        '<button class="primary-button" type="button" data-week-action="read-remedial" data-week-date="'+date+'" disabled>'+
+        (done===questions.length-1?'Terminar el repaso':'Continuar al siguiente desafío')+'</button>')+
+      '</section>';
+  }
+  function handleSaturdayRemedialRead(event){
+    if(!event.target?.matches?.('#week-remedial-read'))return;
+    const button=$('[data-week-action="read-remedial"]');
+    if(button)button.disabled=!event.target.checked;
+  }
+  function handleSaturdayRemedialAction(action,date,pid,profile){
+    if(date!=='2026-11-28'||!['p1','p2'].includes(pid)||!SATURDAY_REMEDIAL[pid])return;
+    if(action==='open-remedial'){
+      saturdayReviewOpen=saturdayReviewOpen===pid?null:pid;
+      renderWeekPlan();
+      return;
+    }
+    if(saturdayReviewOpen!==pid)return;
+    const taskId='revision-m',questions=SATURDAY_REMEDIAL[pid];
+    profile.weekRemedialResponses||={};
+    profile.weekRemedialResponses[date]||={};
+    const record=profile.weekRemedialResponses[date][taskId]||{items:{}};
+    record.items||={};
+    const q=questions.find(q=>!record.items[q.id]?.explanationViewedAt);
+    if(!q)return;
+    if(action==='answer-remedial'){
+      if(record.items[q.id]?.answerText)return;
+      const answer=$('#week-remedial-answer')?.value.trim()||'';
+      if(!answer)return toast('Escribí una respuesta para poder ver la explicación.');
+      record.items[q.id]={answerText:answer.slice(0,160),answeredAt:Date.now()};
+      record.updatedAt=Date.now();
+      profile.weekRemedialResponses[date][taskId]=record;
+      saveState();
+      renderWeekPlan();
+      window.requestAnimationFrame(()=>$('#week-remedial-explanation')?.focus());
+      return;
+    }
+    if(action==='read-remedial'){
+      if(!record.items[q.id]?.answerText||!$('#week-remedial-read')?.checked)
+        return toast('Primero leé la explicación y marcá la casilla.');
+      record.items[q.id].explanationViewedAt=Date.now();
+      record.updatedAt=Date.now();
+      profile.weekRemedialResponses[date][taskId]=record;
+      const completed=questions.every(item=>Boolean(record.items[item.id]?.explanationViewedAt));
+      if(completed){
+        profile.weekLog||={};
+        profile.weekLog[date]||={};
+        profile.weekLog[date][taskId]={
+          at:Date.now(),kind:'repaso_guiado',total:questions.length,
+          explanationsRead:questions.length,reviewed:false
+        };
+      }
+      saveState();
+      renderWeekPlan();
+      renderWeekFamily();
+      if(completed)toast('¡Repaso terminado! Leíste las tres explicaciones.');
+      else window.requestAnimationFrame(()=>$('#week-remedial-answer')?.focus());
+    }
+  }
   function renderWeekPlan(){
     const container=$('#week-plan-content'),picker=$('#week-day-select');
     if(!container||!picker)return;
@@ -1781,6 +1952,9 @@
     if(parts[0]==='final-extra')return startFinalChallenges(parts[1],true);
     if(parts[0]==='model')return startModelChallenges(parts[1],parts[2]);
     if(parts[0]==='ortho')return startOrthographyChallenges(parts[1],parts[2]);
+    if(['open-remedial','answer-remedial','read-remedial'].includes(action)){
+      return handleSaturdayRemedialAction(action,date,pid,profile);
+    }
     if(parts[0]==='open-screen'&&parts[1]==='simulacro-m'&&date==='2026-11-27'){
       if(screenExamOpen?.pid===pid&&screenExamOpen.date===date&&screenExamOpen.taskId===parts[1])screenExamOpen=null;
       else screenExamOpen={pid,date,taskId:parts[1]};
