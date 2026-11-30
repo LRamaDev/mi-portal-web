@@ -325,3 +325,22 @@ body.ingreso-visitor #profile-gate,body.ingreso-visitor #profile-switch,body.ing
 .week-lang-saved{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #d7e2e9;border-radius:9px;padding:12px}
 .week-lang-hint{line-height:1.6}
 @media(max-width:600px){.week-lang-review{padding:12px}.week-lang-review button{max-width:100%}}
+
+/* v6.48 · Tarjetas de tips (lectura sin nota, ejemplos reales por perfil). */
+.week-tips{padding:13px 15px;margin:8px 0;border:1px solid #d0dde7;border-radius:14px;background:#f8fbfd;min-width:0}
+.week-tips p{line-height:1.58}
+.week-tip-card{padding:15px;border:1px solid #d7e4ed;background:#fff;border-radius:12px;min-width:0}
+.week-tip-card h5{font-size:1.06rem;color:#19486c;margin:5px 0 12px}
+.week-tip-example{border-left:3px solid #8a9aa5;background:#f3f6f8;margin:11px 0;padding:10px 13px;border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.week-tip-example-good{border-left-color:#2a765b;background:#f2f8f5}
+.week-tip-example strong{display:block;margin-bottom:5px;color:#264353;font-size:.9rem}
+.week-tip-example p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.week-tip-explanation{margin:14px 0;line-height:1.6}
+.week-tip-note{font-weight:600;margin:9px 0 0}
+.week-tip-navigation{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0 1px}
+.week-tip-navigation button{min-height:44px}
+.week-tips-all{display:grid;gap:10px;margin:12px 0}
+.week-tip-previous-note{margin-top:14px}
+.week-tip-previous-note summary,.week-tips>details>summary{cursor:pointer;font-weight:650;padding:7px 0}
+.week-tip-previous-note textarea{display:block;width:100%;box-sizing:border-box}
+@media(max-width:600px){.week-tips{padding:11px}.week-tip-card{padding:12px}.week-tip-navigation button{width:100%}}
