@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.52.0';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.52.1';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.52.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.52.1').catch(() => {});
   }
 
   function bindUI() {
@@ -2536,9 +2536,9 @@
       '</section>';
     const note=profile.weekNotes?.[date]?.['cierre']||'';
     const previousNote='<details class="week-tip-previous-note"><summary>Mi nota del lunes (opcional)</summary>'+
-      '<p>Si querés, podés conservar tus propias palabras de cierre. No es obligatorio.</p>'+
+      '<p>Si querés, podés conservar tus propias palabras de cierre. Tenés espacio para escribir hasta 6.000 caracteres. No es obligatorio.</p>'+
       '<label class="week-write-label" for="week-note-input">Mi nota personal</label>'+
-      '<textarea id="week-note-input" rows="3" maxlength="750" placeholder="Lo que quiero recordar mañana">'+escapeHtml(note)+'</textarea>'+
+      '<textarea id="week-note-input" rows="8" maxlength="6000" placeholder="Lo que quiero recordar mañana">'+escapeHtml(note)+'</textarea>'+
       '<button class="secondary-button" type="button" data-week-action="save-note:cierre" data-week-date="'+date+'">Guardar nota opcional</button></details>';
     if(completed)return '<section class="week-tips"><h5>¡Terminaste tus consejos!</h5>'+
       '<p>Ya tenés tus herramientas. No hace falta hacer más actividades hoy.</p>'+

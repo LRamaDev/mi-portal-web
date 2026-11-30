@@ -12,7 +12,7 @@ const bank=JSON.parse(read('data/desafios-modelo.json'));
 const html=read('index.html');
 
 test('calendario 24–30, dos perfiles, materiales imprimibles y versión coherente',()=>{
-  assert.match(html,/app-version" content="6\.52\.0"/);
+  assert.match(html,/app-version" content="6\.52\.1"/);
   for(const date of ['2026-11-24','2026-11-25','2026-11-26','2026-11-27','2026-11-28','2026-11-29','2026-11-30'])
     assert.ok(html.includes('value="'+date+'"'),date);
   assert.match(html,/id="week-plan-content"/);
@@ -24,7 +24,7 @@ test('calendario 24–30, dos perfiles, materiales imprimibles y versión cohere
   const sw=read('sw.js');
   for(const file of ['simulacro-final-matematica.html','simulacro-final-lengua.html'])
     assert.ok(sw.includes("'./"+file+"'"),file);
-  assert.ok(sw.includes("const VERSION='6.52.0'"));
+  assert.ok(sw.includes("const VERSION='6.52.1'"));
   for(const file of ['simulacro-final-matematica.html','simulacro-final-lengua.html']){
     const body=read(file);
     assert.match(body,/60 minutos/);
@@ -80,7 +80,7 @@ function harness(){
     marker
   ].join('\n');
   assert.ok(app.includes(marker));
-  vm.runInNewContext(app.replace(marker,instrument),{window,document,localStorage,Date,Intl,console,CustomEvent:class{}});
+  vm.runInNewContext(app.replace(marker,instrument),{window,document,localStorage,Date,Intl,console,CustomEvent:class{},setTimeout(){},clearTimeout(){}});
   return {test:window.__weekTest,node,opens,saved,listeners};
 }
 
@@ -158,7 +158,7 @@ function engineHarness(){
   const document={
     getElementById:id=>id==='fraction-challenge-dialog'?dialog:
       id==='fraction-challenge-content'?surface:node(id),
-    querySelector:sel=>sel==='meta[name="app-version"]'?{content:'6.52.0'}:null
+    querySelector:sel=>sel==='meta[name="app-version"]'?{content:'6.52.1'}:null
   };
   const window={};
   const fetch=async()=>({ok:true,json:async()=>bank});
@@ -188,4 +188,22 @@ test('las 14 conversiones y problemas de magnitudes aceptan sus respuestas y rec
     }
     w.IngresoFractionChallenges.close();
   }
+});
+
+test('nota personal del lunes: admite más de 750 caracteres y conserva cada perfil',()=>{
+ const {test:t,node,saved}=harness();const date='2026-11-30';
+ const p1=t.profiles().p1,p2=t.profiles().p2;
+ p1.weekNotes={[date]:{cierre:'Nota anterior de uno.'}};
+ p2.weekNotes={[date]:{cierre:'Nota anterior de dos.'}};
+ t.mode('p1');t.date(date);t.render();
+ assert.match(node('#week-plan-content').innerHTML,/rows="8" maxlength="6000"/);
+ assert.match(node('#week-plan-content').innerHTML,/Nota anterior de uno/);
+ const long='Nota anterior de uno. '+ 'Quiero recordar lo que aprendí. '.repeat(170).trim();
+ assert.ok(long.length>750&&long.length<6000);
+ node('#week-note-input').value=long;
+ t.click({target:{closest:()=>({disabled:false,dataset:{weekAction:'save-note:cierre',weekDate:date}})},preventDefault(){}});
+ assert.equal(p1.weekNotes[date].cierre,long);
+ assert.equal(p2.weekNotes[date].cierre,'Nota anterior de dos.');
+ assert.equal(JSON.parse(saved.at(-1).v).profiles.p1.weekNotes[date].cierre,long);
+ assert.ok(node('#week-plan-content').innerHTML.includes(long));
 });
