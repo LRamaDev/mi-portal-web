@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.49.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.50.0').catch(() => {});
   }
 
   function bindUI() {
@@ -97,8 +97,8 @@
     $('#start-diagnostic').addEventListener('click', () => startSession({ type: 'diagnostico', area: 'all', origin: 'manual' }));
     $$('[data-practice]').forEach(btn => btn.addEventListener('click', () => startSession({ type: 'practica', area: btn.dataset.practice, origin: 'manual' })));
     $$('[data-sim-school]').forEach(btn => btn.addEventListener('click', () => startSession({ type: 'simulacro', area: btn.dataset.simArea, school: btn.dataset.simSchool, origin: 'simulacro' })));
-    $('[data-skill-filter]').forEach(btn => btn.addEventListener('click', () => {
-      $('[data-skill-filter]').forEach(x => x.classList.remove('active'));
+    $$('[data-skill-filter]').forEach(btn => btn.addEventListener('click', () => {
+      $$('[data-skill-filter]').forEach(x => x.classList.remove('active'));
       btn.classList.add('active');
       renderSkills(btn.dataset.skillFilter);
     }));
