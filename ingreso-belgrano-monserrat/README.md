@@ -482,3 +482,10 @@ La fuente verificada es el programa aportado para ingreso **2026**, no una certi
 ## v6.50.0 — reparación de los filtros de Contenidos
 
 La versión 6.49.0 intentó registrar eventos mediante `$('[data-skill-filter]').forEach(...)`, pero `$` equivale a `document.querySelector` (devuelve un solo elemento). Por eso fallaba `forEach` durante `bindUI` y se interrumpía el registro de varios botones posteriores. Se cambia por `$$('[data-skill-filter]').forEach(...)` en los dos lugares del manejador; `$$` corresponde a `document.querySelectorAll` convertido a Array. Sin modificar el banco, los filtros, la búsqueda, los registros, estados ni los ejercicios, se actualiza la versión a 6.50.0 y se renueva el caché.
+
+
+## v6.51.0 — filtros combinados en Contenidos (30/11/2026)
+
+En la pestaña Contenidos se puede **combinar** texto libre, colegio (incluidos los temas comunes), asignatura (Todas, Matemática, Lengua) y estado pedagógico del **perfil individual**. Los estados no usan el porcentaje de mastery: son los del motor pedagógico real, `sin_evidencia`, `explorando`, `en_desarrollo`, `consistente`, `consolidado`. Sin evidencia incluye habilidades aún sin práctica suficiente; no se presenta como desaprobación. En modo juntas se deshabilita el filtro de avance y se fuerza `Todos los estados`, para evitar la comparación entre perfiles. El contador refleja la intersección de los filtros. `Limpiar filtros` restaura texto, colegio, asignatura y estado. Los filtros no crean registros, no reescriben estados y no modifican ejercicios. Se mantiene la búsqueda por sinónimos y el resto de la semana. Versión y caché actualizados a 6.51.0.
+
+Por tratarse de un filtro cualitativo en la pestaña de Contenidos, no se exponen notas ni porcentajes de cada estudiante. La aplicación existente ya mostraba etiquetas cualitativas en las tarjetas de contenidos individuales; este cambio solo permite encontrar temas por esa clasificación.
