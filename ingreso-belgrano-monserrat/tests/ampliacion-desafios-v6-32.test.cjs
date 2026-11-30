@@ -131,8 +131,8 @@ test('el motor abre y corrige 28 ejercicios nuevos, incluidos los decimales con 
 });
 
 test('versión, menú y datos en caché; mantienen los accesos previos',()=>{
-  assert.equal((html.match(/data-start-model=/g)||[]).length,6);
-  assert.equal((html.match(/data-start-ortho=/g)||[]).length,7);
+  assert.equal((html.match(/data-start-model=/g)||[]).length,8);
+  assert.equal((html.match(/data-start-ortho=/g)||[]).length,11);
   assert.equal((html.match(/data-start-fractions(?=[ >])/g)||[]).length,1);
   assert.ok(appVersion, 'Missing visible version');
   const sw=file('sw.js');

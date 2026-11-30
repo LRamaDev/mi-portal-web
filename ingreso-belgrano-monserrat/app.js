@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.39.0';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.52.0';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.51.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.52.0').catch(() => {});
   }
 
   function bindUI() {
@@ -1007,6 +1007,7 @@
     const cards=$$('.challenge-hub-card[data-challenge-state]');
     const counts={completed:0,active:0,new:0,pending:0,reinforce:0,verification:0,waiting:0};
     cards.forEach(card=>{
+      if(card.dataset.optionalReview==='true')return;
       const state=card.dataset.challengeState;
       if(Object.prototype.hasOwnProperty.call(counts,state))counts[state]++;
     });
@@ -1139,11 +1140,13 @@
     E: {label:'Conversión entre fracción y decimal',skill:'MAT-FR-DEC',school:null},
     S: {label:'Medidas y divisibilidad',skill:null,school:'monserrat'},
     X: {label:'Conversión y capacidad · Refuerzo específico',skill:null,school:'monserrat',profile:'p1'},
-    Y: {label:'Divisiones y medidas · Refuerzo específico',skill:null,school:'monserrat',profile:'p2'}
+    Y: {label:'Divisiones y medidas · Refuerzo específico',skill:null,school:'monserrat',profile:'p2'},
+    G: {label:'Polígonos',skill:null,school:'monserrat'},
+    H: {label:'Horas y temperatura',skill:null,school:'monserrat'}
   };
   const MODEL_ROUNDS=['A','B','C','D','E'];
   function modelRounds(block){
-    if(['X','Y'].includes(block))return MODEL_ROUNDS.slice(0,1);
+    if(['X','Y','G','H'].includes(block))return MODEL_ROUNDS.slice(0,1);
     if(['C','F','D'].includes(block))return MODEL_ROUNDS.slice(0,4);
     if(block==='E')return MODEL_ROUNDS;
     return MODEL_ROUNDS.slice(0,2);
@@ -1237,14 +1240,16 @@
     }).catch(error=>{console.error('[Ingreso bloques]',error);toast('No se pudieron abrir estos desafíos.');});
   }
   function recordModelAttempt(pid,result){
-    if(!/^MB26-[RPCFDESXY]-[ABCDE]-0[1-7]$/.test(result.id)||!MODEL_BLOCKS[result.block])return;
+    if(!/^MB26-[RPCFDESXYGH]-[ABCDE]-0[1-7]$/.test(result.id)||!MODEL_BLOCKS[result.block])return;
     if(MODEL_BLOCKS[result.block].profile&&pid!==MODEL_BLOCKS[result.block].profile)return;
     if(!modelRounds(result.block).includes(result.round))return;
     if(!['autonoma','ayuda','revisar'].includes(result.status))return;
     const multipleSkills={
       S:['MAT-MED-CAP','MAT-MED-MASA','MAT-MED-TIEMPO','MAT-MCM','MAT-MULT','MAT-ANG-CS','MAT-PRIM','MAT-COMB'],
       X:['MAT-FR-DEC','MAT-MED-CAP','MAT-DEC-OPS'],
-      Y:['MAT-DEC-OPS','MAT-FR-DEC','MAT-MED-MASA']
+      Y:['MAT-DEC-OPS','MAT-FR-DEC','MAT-MED-MASA'],
+      G:['MAT-POL','MAT-PER'],
+      H:['MAT-MED-TIEMPO','MAT-NAT-OPS']
     };
     if(multipleSkills[result.block]
        ? !multipleSkills[result.block].includes(result.skill)
@@ -1263,7 +1268,7 @@
     const event=engine.createEvidence({
       profileId:pid,exercise,correct:result.status!=='revisar',
       hintUsed:result.status!=='autonoma',sessionType:'practica',
-      origin:'desafios_modelo_'+({R:'representaciones',P:'perimetros',C:'circunferencia',F:'comparacion',D:'decimales',E:'conversion',S:'medidas',X:'refuerzo_conversion_p1',Y:'refuerzo_division_p2'}[result.block]),
+      origin:'desafios_modelo_'+({R:'representaciones',P:'perimetros',C:'circunferencia',F:'comparacion',D:'decimales',E:'conversion',S:'medidas',X:'refuerzo_conversion_p1',Y:'refuerzo_division_p2',G:'repaso_poligonos',H:'repaso_horas_temperatura'}[result.block]),
       purpose,durationMs:Math.max(0,Number(result.durationMs)||0),
       evaluationWeight:result.status==='ayuda'?0.75:1,school:MODEL_BLOCKS[result.block].school,at:now
     });
@@ -1280,10 +1285,12 @@
     D:'Diptongo e hiato',J:'Uso de G y J: detectar y escribir',
     B:'Uso de B, V, C, S y Z',A:'Acentuación general',
     T:'Tilde diacrítica en monosílabos',P:'Puntuación y concordancia',
-    U:'Oraciones, conectores y revisión de textos'
+    U:'Oraciones, conectores y revisión de textos',
+    K:'Repaso G y J',L:'Repaso B y V',M:'Repaso C, S y Z',N:'Repaso de acentuación'
   };
   const ORTHOGRAPHY_ROUNDS=['A','B','C','D','E','F'];
   function orthographyRounds(block){
+    if(['K','L','M','N'].includes(block))return ORTHOGRAPHY_ROUNDS.slice(0,1);
     if(['J','T'].includes(block))return ORTHOGRAPHY_ROUNDS;
     if(block==='A')return ORTHOGRAPHY_ROUNDS.slice(0,5);
     if(block==='P')return ORTHOGRAPHY_ROUNDS.slice(0,3);
@@ -1370,7 +1377,7 @@
     }).catch(error=>{console.error('[Desafíos ortografía]',error);toast('No se pudieron abrir los desafíos de ortografía.');});
   }
   function recordOrthographyAttempt(pid,result){
-    const match=/^MO26-([DJBATPU])-([ABCDEF])-0[1-7]$/.exec(result.id||'');
+    const match=/^MO26-([DJBATPUKLMN])-([ABCDEF])-0[1-7]$/.exec(result.id||'');
     if(match&&!orthographyRounds(match[1]).includes(match[2]))return;
     if(!match||match[1]!==result.orthographyBlock||!ORTHOGRAPHY_SKILLS.has(result.skill))return;
     if(!['autonoma','ayuda','revisar'].includes(result.status))return;

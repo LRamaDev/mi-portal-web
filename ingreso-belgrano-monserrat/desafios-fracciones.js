@@ -262,9 +262,19 @@
     }).join('');
     return '<figure class="final-circle-diagram"><svg viewBox="0 0 340 126" role="img" aria-label="Esquema de las circunferencias, no a escala">'+shapes+'</svg><figcaption>Esquema orientativo, no a escala.</figcaption></figure>';
   }
+  function polygonDiagram(task){
+    const n=Number(task.polygonSides);
+    if(!Number.isInteger(n)||n<3||n>10)return '';
+    const points=Array.from({length:n},(_,i)=>{
+      const angle=2*Math.PI*i/n-Math.PI/2;
+      return (150+52*Math.cos(angle)).toFixed(2)+','+(72+52*Math.sin(angle)).toFixed(2);
+    }).join(' ');
+    return '<figure class="final-circle-diagram"><svg viewBox="0 0 300 145" role="img" aria-label="Figura de lados rectos"><polygon points="'+points+'" fill="#e6f4ff" stroke="#23628c" stroke-width="3"/></svg></figure>';
+  }
   function modelBoard(task) {
+    if(task.kind==='model-choice')return polygonDiagram(task)+orthoButtons(task.options);
     if(['circle-pick','circle-number','fraction-compare','fraction-order','fraction-between'].includes(task.kind))return comparisonBoard(task);
-    if(task.kind==='model-decimal') return finalDiagram(task)+
+    if(task.kind==='model-decimal') return polygonDiagram(task)+finalDiagram(task)+
       '<div class="fraction-fields"><label>Resultado numérico (podés usar coma decimal)<input id="fraction-ans1" type="text" inputmode="decimal" autocomplete="off" placeholder="Ejemplo: 1,25"></label>'+
       (task.finalBlock?'<label>'+(session?.supportive?'Cuentas o explicación breve (opcional): ':'Explicá cómo lo resolviste (lectura y revisión adulta): ')+'<span class="final-reason-prompt">'+esc(task.reasoningPrompt||'Escribí tu procedimiento')+'</span><textarea id="fraction-reason" rows="3" maxlength="600" spellcheck="true" placeholder="'+(session?.supportive?'Podés anotar las cuentas acá o hacerlas en papel.':'Describí las operaciones y por qué las elegiste')+'"></textarea></label>':'')+'</div>';
     if(task.kind==='model-fraction') return '<div class="fraction-fields"><label>Fracción irreducible<input id="fraction-ans1" type="text" inputmode="text" autocomplete="off" placeholder="Ejemplo: 3/4"></label></div>';
@@ -284,12 +294,13 @@
     return '<div class="fraction-fields"><label>Escribí la fracción que corresponde<input id="fraction-ans1" type="text" inputmode="text" placeholder="Por ejemplo: 3/4" autocomplete="off"></label></div>';
   }
   function modelEvaluate(task) {
+    if(task.kind==='model-choice')return {valid:session.choice!==null,correct:session.choice!==null&&task.options[session.choice]===task.expected,reason:'Contá los lados del polígono y volvé a elegir.'};
     if(task.kind==='model-decimal'){
       const answer=readDecimalAnswer();
       const reason=app.querySelector('#fraction-reason')?.value.trim()||'';
       if(task.finalBlock&&!session?.supportive&&(answer===null||reason.length<12))return {valid:false,correct:false};
       return {valid:answer!==null,correct:answer!==null&&Math.abs(answer-task.expected)<0.00001,
-        reason:'Revisá el valor de cada cifra decimal y comprobá la operación con un cálculo inverso.'};
+        reason:task.challengePurpose==='repaso_opcional'?'Releé la consigna y probá nuevamente. Podés usar una pista.':'Revisá el valor de cada cifra decimal y comprobá la operación con un cálculo inverso.'};
     }
     if(task.kind==='model-fraction'){
       const answer=readFraction();
@@ -715,14 +726,15 @@
     if(finalBlock && (!['A1','A2','V1','V2','L1A','L1V'].includes(finalBlock)||block||orthographyBlock||checkArea||checkPhase||round!=='A'))return;
     if(checkArea!==null && !['M','L'].includes(checkArea))return;
     if(checkArea && (!['transferencia','retencion'].includes(checkPhase)||block||orthographyBlock||round!=='A'))return;
-    if(!checkArea && (checkPhase|| (block!==null && !['R','P','C','F','D','E','S','X','Y'].includes(block))||
-        (orthographyBlock!==null && !['D','J','B','A','T','P','U'].includes(orthographyBlock))))return;
+    if(!checkArea && (checkPhase|| (block!==null && !['R','P','C','F','D','E','S','X','Y','G','H'].includes(block))||
+        (orthographyBlock!==null && !['D','J','B','A','T','P','U','K','L','M','N'].includes(orthographyBlock))))return;
     if(block&&orthographyBlock)return;
-    if(!checkArea && block && !(['X','Y'].includes(block)?round==='A':
+    if(!checkArea && block && !(['X','Y','G','H'].includes(block)?round==='A':
        block==='R'||block==='P'||block==='S'?['A','B'].includes(round):
        ['C','F'].includes(block)?['A','B','C','D'].includes(round):
        block==='D'?['A','B','C','D'].includes(round):['A','B','C','D','E'].includes(round)))return;
     if(!checkArea && orthographyBlock && !(
+       ['K','L','M','N'].includes(orthographyBlock)?round==='A':
        ['J','T'].includes(orthographyBlock)?['A','B','C','D','E','F'].includes(round):
        orthographyBlock==='A'?['A','B','C','D','E'].includes(round):
        orthographyBlock==='P'?['A','B','C'].includes(round):['A','B'].includes(round)))return;
@@ -730,8 +742,9 @@
     dialog.showModal();
     app.innerHTML='<p role="status">Cargando los desafíos…</p>';
     try{
-      const version=document.querySelector('meta[name="app-version"]')?.content || '6.39.0';
-      const source=finalBlock?'./data/desafios-finales.json':checkArea?'./data/desafios-comprobacion.json':orthographyBlock?'./data/desafios-ortografia.json':block?'./data/desafios-modelo.json':'./data/desafios-fracciones.json';
+      const version=document.querySelector('meta[name="app-version"]')?.content || '6.52.0';
+      const optionalReview=['G','H'].includes(block)||['K','L','M','N'].includes(orthographyBlock);
+      const source=optionalReview?'./data/desafios-repaso-opcional.json':finalBlock?'./data/desafios-finales.json':checkArea?'./data/desafios-comprobacion.json':orthographyBlock?'./data/desafios-ortografia.json':block?'./data/desafios-modelo.json':'./data/desafios-fracciones.json';
       const response=await fetch(source+'?v='+encodeURIComponent(version));
       if(!response.ok)throw new Error('No se pudo cargar el banco de desafíos');
       const data=await response.json();
