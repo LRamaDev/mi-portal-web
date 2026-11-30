@@ -344,3 +344,17 @@ body.ingreso-visitor #profile-gate,body.ingreso-visitor #profile-switch,body.ing
 .week-tip-previous-note summary,.week-tips>details>summary{cursor:pointer;font-weight:650;padding:7px 0}
 .week-tip-previous-note textarea{display:block;width:100%;box-sizing:border-box}
 @media(max-width:600px){.week-tips{padding:11px}.week-tip-card{padding:12px}.week-tip-navigation button{width:100%}}
+
+
+/* v6.49 · Buscador contextual en Contenidos (búsqueda local + filtros por escuela). */
+.skill-search-tools{padding:14px 16px;border:1px solid #d1e0e9;border-radius:13px;background:#f8fbfd;margin:16px 0 12px}
+.skill-search-tools label{display:block;font-weight:750;margin-bottom:9px}
+.skill-search-line{display:flex;align-items:stretch;gap:9px}
+.skill-search-line input{flex:1;min-width:0;min-height:45px;box-sizing:border-box;border:1px solid #9db6c5;border-radius:9px;padding:11px 13px;background:#fff;color:#19364a;font:inherit}
+.skill-search-line input:focus{outline:2px solid #1d6a9f;outline-offset:1px}
+.skill-search-line button{min-height:45px}
+#skill-search-help{font-size:.86rem;line-height:1.45;margin:9px 0 0;color:#48677e}
+.skill-search-summary{font-size:.88rem;color:#526d7f;margin:12px 0 14px}
+.skill-empty{padding:20px;border:1px dashed #bdcdd9;border-radius:12px;line-height:1.55}
+.skill-description{line-height:1.5;margin:7px 0 9px;font-size:.88rem;color:#3e6076}
+@media(max-width:600px){.skill-search-tools{padding:12px}.skill-search-line{flex-wrap:wrap}.skill-search-line input{flex-basis:100%}.skill-search-line button{width:100%}}
