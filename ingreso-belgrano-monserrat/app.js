@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.50.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.51.0').catch(() => {});
   }
 
   function bindUI() {
@@ -103,12 +103,22 @@
       renderSkills(btn.dataset.skillFilter);
     }));
     $('#skill-search-input')?.addEventListener('input',()=>renderSkills());
+    $('#skill-search-subject')?.addEventListener('change',()=>renderSkills());
+    $('#skill-search-state')?.addEventListener('change',()=>renderSkills());
     $('#skill-search-clear')?.addEventListener('click',()=>{
       const input=$('#skill-search-input');
       if(!input)return;
       input.value='';
       renderSkills();
       input.focus();
+    });
+    $('#skill-filters-reset')?.addEventListener('click',()=>{
+      const input=$('#skill-search-input'),subject=$('#skill-search-subject'),status=$('#skill-search-state');
+      if(input)input.value='';
+      if(subject)subject.value='all';
+      if(status)status.value='all';
+      $$('[data-skill-filter]').forEach(btn=>btn.classList.toggle('active',btn.dataset.skillFilter==='all'));
+      renderSkills('all');
     });
     $('#save-profile-names').addEventListener('click', saveProfileNames);
     $('#close-exercise').addEventListener('click', () => closeExercise(true));
@@ -545,11 +555,31 @@
       term===token||term.startsWith(token)||
       (token.length>=4&&term.length>=4&&token.startsWith(term))));
   }
+  // Un filtro no modifica el diagnóstico ni recalcula puntajes.
+  // Estado pedagógico del perfil individual; nunca combinar perfiles en modo juntas.
+  function filterSkillStage(skill,stage){
+    if(stage==='all')return true;
+    if(!['p1','p2'].includes(activeMode))return false;
+    const current=skillAnalysis(activeMode,skill.id)?.state||'sin_evidencia';
+    return current===stage;
+  }
   function renderSkills(filter=$('.chip.active')?.dataset.skillFilter||'all'){
     const container=$('#skills-container');
     if(!container)return;
     const query=$('#skill-search-input')?.value||'';
-    const matching=skills.filter(skill=>skillMatchesFilter(skill,filter)&&skillMatchesQuery(skill,query));
+    const subject=$('#skill-search-subject')?.value||'all';
+    const stateSelector=$('#skill-search-state');
+    const individualMode=activeMode==='p1'||activeMode==='p2';
+    // Sin perfil individual no se consultan estados ni se compara a las chicas.
+    if(stateSelector){
+      stateSelector.disabled=!individualMode;
+      if(!individualMode)stateSelector.value='all';
+    }
+    const stateFilter=individualMode?(stateSelector?.value||'all'):'all';
+    const matching=skills.filter(skill=>skillMatchesFilter(skill,filter)
+      &&(subject==='all'||skill.area===subject)
+      &&skillMatchesQuery(skill,query)
+      &&(stateFilter==='all'||filterSkillStage(skill,stateFilter)));
     const panels=['matematica','lengua'].map(area=>{
       const rows=matching.filter(s=>s.area===area);
       if(!rows.length)return '';
@@ -560,13 +590,19 @@
       return '<section><div class="page-heading"><p class="eyebrow">'+
         (area==='matematica'?'Matemática':'Lengua')+'</p></div>'+groupHtml+'</section>';
     }).join('');
-    container.innerHTML=panels||'<p class="skill-empty">No encontramos ese tema con los filtros actuales. Probá con «geometría», «pentágono», «fracciones» o elegí «Todos».</p>';
+    container.innerHTML=panels||'<p class="skill-empty">No encontramos temas con esta combinación. Probá quitar algún filtro o tocar «Limpiar filtros».</p>';
     const summary=$('#skill-search-summary');
     if(summary)summary.textContent=matching.length+' '+(matching.length===1?'tema encontrado':'temas encontrados')+
       (filter==='monserrat'?' · Incluye los temas comunes al Monserrat':
        filter==='belgrano'?' · Incluye los temas comunes al Belgrano':'');
     const clear=$('#skill-search-clear');
     if(clear)clear.hidden=!query;
+    const reset=$('#skill-filters-reset');
+    if(reset)reset.hidden=!(query||filter!=='all'||subject!=='all'||stateFilter!=='all');
+    const stateHelp=$('#skill-search-state-help');
+    if(stateHelp)stateHelp.textContent=individualMode?
+      'Se filtra según la evidencia de tu perfil, no por una nota.':
+      'El filtro de avance solo está disponible en un perfil individual.';
   }
   function skillMatchesFilter(skill,filter){
     if(filter==='all')return true;
