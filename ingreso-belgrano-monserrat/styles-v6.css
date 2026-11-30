@@ -358,3 +358,16 @@ body.ingreso-visitor #profile-gate,body.ingreso-visitor #profile-switch,body.ing
 .skill-empty{padding:20px;border:1px dashed #bdcdd9;border-radius:12px;line-height:1.55}
 .skill-description{line-height:1.5;margin:7px 0 9px;font-size:.88rem;color:#3e6076}
 @media(max-width:600px){.skill-search-tools{padding:12px}.skill-search-line{flex-wrap:wrap}.skill-search-line input{flex-basis:100%}.skill-search-line button{width:100%}}
+
+
+/* v6.51 · Filtros cruzados del mapa de contenidos. */
+.skill-more-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0}
+.skill-more-filters label{display:flex;flex-direction:column;gap:7px;font-weight:700;font-size:.91rem;color:#234661;min-width:0}
+.skill-more-filters select{min-height:44px;width:100%;padding:10px 12px;border:1px solid #9db6c5;background:#fff;border-radius:9px;color:#18364a;font:inherit;font-weight:500}
+.skill-more-filters select:focus{outline:2px solid #1d6a9f;outline-offset:1px}
+.skill-more-filters select:disabled{background:#f2f5f7;color:#6e8090;cursor:not-allowed}
+.skill-state-help{font-size:.82rem;line-height:1.48;color:#516c7c;margin:9px 0 10px}
+.skill-results-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:7px 0 12px}
+.skill-results-bar>.skill-search-summary{margin:0}
+.skill-results-bar button{min-height:40px}
+@media(max-width:600px){.skill-more-filters{grid-template-columns:1fr}.skill-results-bar button{width:100%}}
