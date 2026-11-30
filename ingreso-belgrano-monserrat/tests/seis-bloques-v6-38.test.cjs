@@ -67,7 +67,7 @@ function engineHarness(){
   const surface={innerHTML:'',querySelector:node,querySelectorAll(){return [];}};
   const document={
     getElementById:key=>key==='fraction-challenge-dialog'?dialog:key==='fraction-challenge-content'?surface:node(key),
-    querySelector:key=>key==='meta[name="app-version"]'?{content:'6.39.0'}:null
+    querySelector:key=>key==='meta[name="app-version"]'?{content:'6.52.0'}:null
   };
   const source={
     './data/desafios-finales.json':bank,
@@ -198,10 +198,10 @@ test('las respuestas se conservan por perfil y no se califican automáticamente 
   assert.equal(t.profiles().p2.finalResponses,undefined,'no cross-profile writes');
 });
 test('versión publicada y caché contienen el nuevo banco sin reiniciar los datos',()=>{
-  assert.match(read('index.html'),/app-version" content="6\.39\.0"/);
+  assert.match(read('index.html'),/app-version" content="6\.52\.0"/);
   assert.match(read('index.html'),/id="final-family-work"/);
-  assert.ok(read('sw.js').includes('desafios-finales.json?v=6.39.0'));
-  assert.ok(read('sw.js').includes("const VERSION='6.39.0'"));
+  assert.ok(read('sw.js').includes('desafios-finales.json?v=6.52.0'));
+  assert.ok(read('sw.js').includes("const VERSION='6.52.0'"));
   new vm.Script(app);
   new vm.Script(engine);
 });
@@ -228,7 +228,8 @@ test('selección de jueves graduada, opcionales no bloquean el cierre ni sobresc
   assert.equal(t.status(p,block,true),'completed');
  }
  assert.match(node('#week-plan-content').innerHTML,/¿Por qué estaba cerrada la biblioteca/);
- for(const p of ['p1','p2'])assert.equal(t.plan['2026-11-28'][p].tasks.length,1);
+ // Desde las actualizaciones posteriores al 26/11, el sábado incluye refuerzo y segundo simulacro.
+ for(const p of ['p1','p2'])assert.deepEqual(Array.from(t.plan['2026-11-28'][p].tasks.map(task=>task.action)),['remedial:'+p,'paper:simulacro-m2']);
 });
 test('simulacro conserva 16 consignas y 100 puntos, con gráfico y figura de perímetro',()=>{
  const m=read('simulacro-final-matematica.html');

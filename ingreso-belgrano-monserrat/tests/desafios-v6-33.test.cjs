@@ -145,8 +145,8 @@ test('el motor abre y corrige todos los 70 nuevos ejercicios',async()=>{
 });
 test('versionado de PWA y tarjetas visibles, sin bloquear las anteriores',()=>{
   assert.ok(appVersion,'app version missing');
-  assert.equal((html.match(/data-start-model=/g)||[]).length,6);
-  assert.equal((html.match(/data-start-ortho=/g)||[]).length,7);
+  assert.equal((html.match(/data-start-model=/g)||[]).length,8);
+  assert.equal((html.match(/data-start-ortho=/g)||[]).length,11);
   for(const block of ['R','P','C','F','D','E'])assert.match(html,new RegExp('data-start-model="'+block+'"'));
   assert.match(html,/data-start-ortho="P"/);
   const sw=read('sw.js');

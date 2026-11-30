@@ -1,0 +1,1099 @@
+{
+  "version": 1,
+  "description": "Repaso opcional del 30/11. Seis circuitos breves, no forman parte de la agenda obligatoria.",
+  "blocks": {
+    "G": {
+      "label": "Polígonos",
+      "rounds": {
+        "A": [
+          {
+            "kind": "model-choice",
+            "prompt": "¿Cómo se llama este polígono?",
+            "polygonSides": 5,
+            "options": [
+              "Cuadrilátero",
+              "Pentágono",
+              "Hexágono"
+            ],
+            "expected": "Pentágono",
+            "skill": "MAT-POL",
+            "hints": [
+              "Contá los lados rectos que forman el borde.",
+              "Relacioná la cantidad de lados con el nombre."
+            ],
+            "steps": [
+              "La figura tiene 5 lados.",
+              "Un polígono de 5 lados se llama pentágono.",
+              "La opción correcta es Pentágono."
+            ],
+            "title": "Polígonos",
+            "difficulty": 2,
+            "id": "MB26-G-A-01",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "G"
+          },
+          {
+            "kind": "model-choice",
+            "prompt": "Observá esta figura. ¿Qué nombre recibe?",
+            "polygonSides": 6,
+            "options": [
+              "Hexágono",
+              "Octógono",
+              "Pentágono"
+            ],
+            "expected": "Hexágono",
+            "skill": "MAT-POL",
+            "hints": [
+              "Contá los lados rectos que forman el borde.",
+              "Relacioná la cantidad de lados con el nombre."
+            ],
+            "steps": [
+              "La figura tiene 6 lados.",
+              "Un polígono de 6 lados se llama hexágono.",
+              "La opción correcta es Hexágono."
+            ],
+            "title": "Polígonos",
+            "difficulty": 2,
+            "id": "MB26-G-A-02",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "G"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "¿Cuántos lados tiene este polígono?",
+            "expected": 8,
+            "skill": "MAT-POL",
+            "hints": [
+              "Seguí el borde de la figura.",
+              "Contá cada segmento recto una sola vez."
+            ],
+            "steps": [
+              "Cada segmento del borde es un lado.",
+              "Contamos 8 segmentos.",
+              "Tiene 8 lados."
+            ],
+            "polygonSides": 8,
+            "title": "Polígonos",
+            "difficulty": 2,
+            "id": "MB26-G-A-03",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "G"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "¿Cuántos vértices tiene el polígono del dibujo?",
+            "expected": 4,
+            "skill": "MAT-POL",
+            "hints": [
+              "Los vértices son las esquinas.",
+              "Contá los puntos donde se unen dos lados."
+            ],
+            "steps": [
+              "Los lados se encuentran en las esquinas.",
+              "Hay 4 esquinas.",
+              "Tiene 4 vértices."
+            ],
+            "polygonSides": 4,
+            "title": "Polígonos",
+            "difficulty": 2,
+            "id": "MB26-G-A-04",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "G"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "¿Cuántos lados tiene un heptágono?",
+            "expected": 7,
+            "skill": "MAT-POL",
+            "hints": [
+              "Recordá la lista de nombres de los polígonos.",
+              "Hepta significa siete."
+            ],
+            "steps": [
+              "Un pentágono tiene cinco lados.",
+              "Un hexágono tiene seis.",
+              "Un heptágono tiene siete."
+            ],
+            "title": "Polígonos",
+            "difficulty": 3,
+            "id": "MB26-G-A-05",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "G"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "Un pentágono regular tiene lados de 4 cm. ¿Cuántos centímetros mide su perímetro?",
+            "expected": 20,
+            "skill": "MAT-PER",
+            "hints": [
+              "Un pentágono tiene 5 lados.",
+              "Sumá cinco veces 4 cm."
+            ],
+            "steps": [
+              "Perímetro = suma de lados.",
+              "5 × 4 = 20.",
+              "Mide 20 cm."
+            ],
+            "polygonSides": 5,
+            "title": "Polígonos",
+            "difficulty": 3,
+            "id": "MB26-G-A-06",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "G"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "Una señal tiene forma de hexágono regular y su perímetro es de 36 cm. ¿Cuántos centímetros mide cada lado?",
+            "expected": 6,
+            "skill": "MAT-PER",
+            "hints": [
+              "Un hexágono regular tiene 6 lados iguales.",
+              "Repartí 36 entre 6."
+            ],
+            "steps": [
+              "El perímetro suma 6 lados iguales.",
+              "36 ÷ 6 = 6.",
+              "Cada lado mide 6 cm."
+            ],
+            "polygonSides": 6,
+            "title": "Polígonos",
+            "difficulty": 3,
+            "id": "MB26-G-A-07",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "G"
+          }
+        ]
+      }
+    },
+    "H": {
+      "label": "Horas y temperatura",
+      "rounds": {
+        "A": [
+          {
+            "kind": "model-decimal",
+            "prompt": "¿Cuántos minutos hay en 1 hora y media?",
+            "expected": 90,
+            "skill": "MAT-MED-TIEMPO",
+            "hints": [
+              "Una hora son 60 minutos.",
+              "Media hora son 30 minutos."
+            ],
+            "steps": [
+              "1 h = 60 min.",
+              "Media hora = 30 min.",
+              "60 + 30 = 90 min."
+            ],
+            "title": "Horas y temperatura",
+            "difficulty": 2,
+            "id": "MB26-H-A-01",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "H"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "¿Cuántos minutos son 2 horas y 15 minutos?",
+            "expected": 135,
+            "skill": "MAT-MED-TIEMPO",
+            "hints": [
+              "Convertí primero las horas.",
+              "2 × 60 = 120."
+            ],
+            "steps": [
+              "2 h = 120 min.",
+              "120 + 15 = 135.",
+              "Son 135 minutos."
+            ],
+            "title": "Horas y temperatura",
+            "difficulty": 2,
+            "id": "MB26-H-A-02",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "H"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "La temperatura era de 17 °C y subió 5 °C. ¿Cuántos grados Celsius marca ahora?",
+            "expected": 22,
+            "skill": "MAT-NAT-OPS",
+            "hints": [
+              "Si sube, sumamos.",
+              "17 + 5."
+            ],
+            "steps": [
+              "Temperatura inicial: 17 °C.",
+              "Subió 5 °C.",
+              "17 + 5 = 22 °C."
+            ],
+            "title": "Horas y temperatura",
+            "difficulty": 2,
+            "id": "MB26-H-A-03",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "H"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "Por la tarde hacía 26 °C y a la noche 18 °C. ¿Cuántos grados Celsius bajó la temperatura?",
+            "expected": 8,
+            "skill": "MAT-NAT-OPS",
+            "hints": [
+              "Buscá la diferencia.",
+              "Restá 18 a 26."
+            ],
+            "steps": [
+              "La temperatura bajó.",
+              "26 − 18 = 8.",
+              "Bajó 8 °C."
+            ],
+            "title": "Horas y temperatura",
+            "difficulty": 2,
+            "id": "MB26-H-A-04",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "H"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "Una película empieza a las 15:40 y termina a las 17:10. ¿Cuántos minutos dura?",
+            "expected": 90,
+            "skill": "MAT-MED-TIEMPO",
+            "hints": [
+              "Contá primero hasta las 16:00.",
+              "Después sumá una hora y 10 minutos."
+            ],
+            "steps": [
+              "De 15:40 a 16:00 hay 20 min.",
+              "De 16:00 a 17:10 hay 70 min.",
+              "20 + 70 = 90 min."
+            ],
+            "title": "Horas y temperatura",
+            "difficulty": 3,
+            "id": "MB26-H-A-05",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "H"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "Una excursión dura 150 minutos. ¿Cuántas horas completas contiene?",
+            "expected": 2,
+            "skill": "MAT-MED-TIEMPO",
+            "hints": [
+              "Cada hora dura 60 minutos.",
+              "120 minutos son dos horas; quedan 30."
+            ],
+            "steps": [
+              "150 = 120 + 30.",
+              "120 ÷ 60 = 2.",
+              "Contiene 2 horas completas."
+            ],
+            "title": "Horas y temperatura",
+            "difficulty": 3,
+            "id": "MB26-H-A-06",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "H"
+          },
+          {
+            "kind": "model-decimal",
+            "prompt": "Un termómetro marca 12 °C por la mañana. Al mediodía sube 9 °C y luego baja 4 °C. ¿Cuántos grados Celsius marca al final?",
+            "expected": 17,
+            "skill": "MAT-NAT-OPS",
+            "hints": [
+              "Sumá la subida y restá la bajada.",
+              "12 + 9 = 21."
+            ],
+            "steps": [
+              "12 + 9 = 21 °C.",
+              "21 − 4 = 17 °C.",
+              "Marca 17 °C."
+            ],
+            "title": "Horas y temperatura",
+            "difficulty": 3,
+            "id": "MB26-H-A-07",
+            "round": "A",
+            "area": "matematica",
+            "school": "monserrat",
+            "challengePurpose": "repaso_opcional",
+            "block": "H"
+          }
+        ]
+      }
+    },
+    "K": {
+      "label": "G y J",
+      "A": [
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Prepararon todo para el via_e.",
+          "masked": "via_e",
+          "expected": "viaje",
+          "letter": "j",
+          "skill": "LEN-GJ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Las palabras terminadas en -aje suelen escribirse con J."
+          ],
+          "steps": [
+            "La palabra incompleta es via_e.",
+            "Se escribe viaje, con J.",
+            "Las palabras terminadas en -aje suelen escribirse con J."
+          ],
+          "title": "G y J",
+          "difficulty": 2,
+          "id": "MO26-K-A-01",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "K"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "El _irasol creció en el jardín.",
+          "masked": "_irasol",
+          "expected": "girasol",
+          "letter": "g",
+          "skill": "LEN-GJ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Girasol pertenece a la familia de girar."
+          ],
+          "steps": [
+            "La palabra incompleta es _irasol.",
+            "Se escribe girasol, con G.",
+            "Girasol pertenece a la familia de girar."
+          ],
+          "title": "G y J",
+          "difficulty": 2,
+          "id": "MO26-K-A-02",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "K"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "El relo_ero arregló el reloj.",
+          "masked": "relo_ero",
+          "expected": "relojero",
+          "letter": "j",
+          "skill": "LEN-GJ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Relojero conserva la J de reloj."
+          ],
+          "steps": [
+            "La palabra incompleta es relo_ero.",
+            "Se escribe relojero, con J.",
+            "Relojero conserva la J de reloj."
+          ],
+          "title": "G y J",
+          "difficulty": 2,
+          "id": "MO26-K-A-03",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "K"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Fue muy _entil con sus vecinos.",
+          "masked": "_entil",
+          "expected": "gentil",
+          "letter": "g",
+          "skill": "LEN-GJ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Gentil se escribe con G."
+          ],
+          "steps": [
+            "La palabra incompleta es _entil.",
+            "Se escribe gentil, con G.",
+            "Gentil se escribe con G."
+          ],
+          "title": "G y J",
+          "difficulty": 2,
+          "id": "MO26-K-A-04",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "K"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Tenemos que ele_ir un cuento.",
+          "masked": "ele_ir",
+          "expected": "elegir",
+          "letter": "g",
+          "skill": "LEN-GJ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Los verbos terminados en -gir suelen llevar G, como elegir."
+          ],
+          "steps": [
+            "La palabra incompleta es ele_ir.",
+            "Se escribe elegir, con G.",
+            "Los verbos terminados en -gir suelen llevar G, como elegir."
+          ],
+          "title": "G y J",
+          "difficulty": 3,
+          "id": "MO26-K-A-05",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "K"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Yo eli_o el libro de aventuras.",
+          "masked": "eli_o",
+          "expected": "elijo",
+          "letter": "j",
+          "skill": "LEN-GJ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Elegir cambia G por J delante de O: elijo."
+          ],
+          "steps": [
+            "La palabra incompleta es eli_o.",
+            "Se escribe elijo, con J.",
+            "Elegir cambia G por J delante de O: elijo."
+          ],
+          "title": "G y J",
+          "difficulty": 3,
+          "id": "MO26-K-A-06",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "K"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "La dibu_ante terminó su ilustración.",
+          "masked": "dibu_ante",
+          "expected": "dibujante",
+          "letter": "j",
+          "skill": "LEN-GJ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Dibujante conserva la J de dibujar."
+          ],
+          "steps": [
+            "La palabra incompleta es dibu_ante.",
+            "Se escribe dibujante, con J.",
+            "Dibujante conserva la J de dibujar."
+          ],
+          "title": "G y J",
+          "difficulty": 3,
+          "id": "MO26-K-A-07",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "K"
+        }
+      ]
+    },
+    "L": {
+      "label": "B y V",
+      "A": [
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "El mantel era _lanco.",
+          "masked": "_lanco",
+          "expected": "blanco",
+          "letter": "b",
+          "skill": "LEN-BV",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Antes de L se escribe B en blanco."
+          ],
+          "steps": [
+            "La palabra incompleta es _lanco.",
+            "Se escribe blanco, con B.",
+            "Antes de L se escribe B en blanco."
+          ],
+          "title": "B y V",
+          "difficulty": 2,
+          "id": "MO26-L-A-01",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "L"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "En in_ierno usamos abrigo.",
+          "masked": "in_ierno",
+          "expected": "invierno",
+          "letter": "v",
+          "skill": "LEN-BV",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Invierno se escribe con V después de N."
+          ],
+          "steps": [
+            "La palabra incompleta es in_ierno.",
+            "Se escribe invierno, con V.",
+            "Invierno se escribe con V después de N."
+          ],
+          "title": "B y V",
+          "difficulty": 2,
+          "id": "MO26-L-A-02",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "L"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "El músico tocó el tam_or.",
+          "masked": "tam_or",
+          "expected": "tambor",
+          "letter": "b",
+          "skill": "LEN-BV",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Antes de B se escribe M."
+          ],
+          "steps": [
+            "La palabra incompleta es tam_or.",
+            "Se escribe tambor, con B.",
+            "Antes de B se escribe M."
+          ],
+          "title": "B y V",
+          "difficulty": 2,
+          "id": "MO26-L-A-03",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "L"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Compré un cuaderno nue_o.",
+          "masked": "nue_o",
+          "expected": "nuevo",
+          "letter": "v",
+          "skill": "LEN-BV",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Nuevo se escribe con V."
+          ],
+          "steps": [
+            "La palabra incompleta es nue_o.",
+            "Se escribe nuevo, con V.",
+            "Nuevo se escribe con V."
+          ],
+          "title": "B y V",
+          "difficulty": 2,
+          "id": "MO26-L-A-04",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "L"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "El perro salta_a muy alto.",
+          "masked": "salta_a",
+          "expected": "saltaba",
+          "letter": "b",
+          "skill": "LEN-BV",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Las formas del pretérito imperfecto de saltar terminan en -aba."
+          ],
+          "steps": [
+            "La palabra incompleta es salta_a.",
+            "Se escribe saltaba, con B.",
+            "Las formas del pretérito imperfecto de saltar terminan en -aba."
+          ],
+          "title": "B y V",
+          "difficulty": 3,
+          "id": "MO26-L-A-05",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "L"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Ella estu_o en la biblioteca.",
+          "masked": "estu_o",
+          "expected": "estuvo",
+          "letter": "v",
+          "skill": "LEN-BV",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Estuvo, del verbo estar, se escribe con V."
+          ],
+          "steps": [
+            "La palabra incompleta es estu_o.",
+            "Se escribe estuvo, con V.",
+            "Estuvo, del verbo estar, se escribe con V."
+          ],
+          "title": "B y V",
+          "difficulty": 3,
+          "id": "MO26-L-A-06",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "L"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Agradecimos su ama_ilidad.",
+          "masked": "ama_ilidad",
+          "expected": "amabilidad",
+          "letter": "b",
+          "skill": "LEN-BV",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Amabilidad se escribe con B en la terminación -bilidad."
+          ],
+          "steps": [
+            "La palabra incompleta es ama_ilidad.",
+            "Se escribe amabilidad, con B.",
+            "Amabilidad se escribe con B en la terminación -bilidad."
+          ],
+          "title": "B y V",
+          "difficulty": 3,
+          "id": "MO26-L-A-07",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "L"
+        }
+      ]
+    },
+    "M": {
+      "label": "C, S y Z",
+      "A": [
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Guardó los lapi_es en la cartuchera.",
+          "masked": "lapi_es",
+          "expected": "lápices",
+          "letter": "c",
+          "skill": "LEN-CSZ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Lápiz cambia Z por C al formar el plural: lápices."
+          ],
+          "steps": [
+            "La palabra incompleta es lapi_es.",
+            "Se escribe lápices, con C.",
+            "Lápiz cambia Z por C al formar el plural: lápices."
+          ],
+          "title": "C, S y Z",
+          "difficulty": 2,
+          "id": "MO26-M-A-01",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "M"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Le dio un abra_o a su amigo.",
+          "masked": "abra_o",
+          "expected": "abrazo",
+          "letter": "z",
+          "skill": "LEN-CSZ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Abrazo se escribe con Z."
+          ],
+          "steps": [
+            "La palabra incompleta es abra_o.",
+            "Se escribe abrazo, con Z.",
+            "Abrazo se escribe con Z."
+          ],
+          "title": "C, S y Z",
+          "difficulty": 2,
+          "id": "MO26-M-A-02",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "M"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Era un lugar hermo_o.",
+          "masked": "hermo_o",
+          "expected": "hermoso",
+          "letter": "s",
+          "skill": "LEN-CSZ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "El sufijo -oso se escribe con S."
+          ],
+          "steps": [
+            "La palabra incompleta es hermo_o.",
+            "Se escribe hermoso, con S.",
+            "El sufijo -oso se escribe con S."
+          ],
+          "title": "C, S y Z",
+          "difficulty": 2,
+          "id": "MO26-M-A-03",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "M"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "La bandera representa a una na_ión.",
+          "masked": "na_ión",
+          "expected": "nación",
+          "letter": "c",
+          "skill": "LEN-CSZ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Nación se escribe con C."
+          ],
+          "steps": [
+            "La palabra incompleta es na_ión.",
+            "Se escribe nación, con C.",
+            "Nación se escribe con C."
+          ],
+          "title": "C, S y Z",
+          "difficulty": 2,
+          "id": "MO26-M-A-04",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "M"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "Los pe_es nadaban cerca de las piedras.",
+          "masked": "pe_es",
+          "expected": "peces",
+          "letter": "c",
+          "skill": "LEN-CSZ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Pez cambia Z por C en el plural: peces."
+          ],
+          "steps": [
+            "La palabra incompleta es pe_es.",
+            "Se escribe peces, con C.",
+            "Pez cambia Z por C en el plural: peces."
+          ],
+          "title": "C, S y Z",
+          "difficulty": 3,
+          "id": "MO26-M-A-05",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "M"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "El bosque tiene una gran rique_a natural.",
+          "masked": "rique_a",
+          "expected": "riqueza",
+          "letter": "z",
+          "skill": "LEN-CSZ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "El sufijo -eza de riqueza se escribe con Z."
+          ],
+          "steps": [
+            "La palabra incompleta es rique_a.",
+            "Se escribe riqueza, con Z.",
+            "El sufijo -eza de riqueza se escribe con Z."
+          ],
+          "title": "C, S y Z",
+          "difficulty": 3,
+          "id": "MO26-M-A-06",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "M"
+        },
+        {
+          "kind": "orth-fill",
+          "prompt": "Leé la oración y escribí la palabra completa.",
+          "sentence": "El pan estaba deli_ioso.",
+          "masked": "deli_ioso",
+          "expected": "delicioso",
+          "letter": "c",
+          "skill": "LEN-CSZ",
+          "hints": [
+            "Leé la palabra en voz alta y pensá en su familia.",
+            "Delicioso se escribe con C en deli- y S en la terminación -oso."
+          ],
+          "steps": [
+            "La palabra incompleta es deli_ioso.",
+            "Se escribe delicioso, con C.",
+            "Delicioso se escribe con C en deli- y S en la terminación -oso."
+          ],
+          "title": "C, S y Z",
+          "difficulty": 3,
+          "id": "MO26-M-A-07",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "M"
+        }
+      ]
+    },
+    "N": {
+      "label": "Acentuación general",
+      "A": [
+        {
+          "kind": "orth-accent-write",
+          "prompt": "Escribí la palabra correctamente, con tilde si corresponde.",
+          "word": "cancion",
+          "expected": "canción",
+          "context": "Escuchamos una cancion.",
+          "skill": "LEN-ACENT",
+          "hints": [
+            "Pronunciá la palabra y localizá su sílaba tónica.",
+            "Es aguda terminada en N: lleva tilde."
+          ],
+          "steps": [
+            "La palabra es canción.",
+            "Es aguda terminada en N: lleva tilde.",
+            "La forma correcta es canción."
+          ],
+          "title": "Acentuación general",
+          "difficulty": 2,
+          "id": "MO26-N-A-01",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "N"
+        },
+        {
+          "kind": "orth-accent-write",
+          "prompt": "Escribí la palabra correctamente, con tilde si corresponde.",
+          "word": "lapiz",
+          "expected": "lápiz",
+          "context": "Usó un lapiz de color.",
+          "skill": "LEN-ACENT",
+          "hints": [
+            "Pronunciá la palabra y localizá su sílaba tónica.",
+            "Es grave terminada en Z: lleva tilde."
+          ],
+          "steps": [
+            "La palabra es lápiz.",
+            "Es grave terminada en Z: lleva tilde.",
+            "La forma correcta es lápiz."
+          ],
+          "title": "Acentuación general",
+          "difficulty": 2,
+          "id": "MO26-N-A-02",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "N"
+        },
+        {
+          "kind": "orth-accent-write",
+          "prompt": "Escribí la palabra correctamente, con tilde si corresponde.",
+          "word": "brujula",
+          "expected": "brújula",
+          "context": "La brujula indica el norte.",
+          "skill": "LEN-ACENT",
+          "hints": [
+            "Pronunciá la palabra y localizá su sílaba tónica.",
+            "Es esdrújula: siempre lleva tilde."
+          ],
+          "steps": [
+            "La palabra es brújula.",
+            "Es esdrújula: siempre lleva tilde.",
+            "La forma correcta es brújula."
+          ],
+          "title": "Acentuación general",
+          "difficulty": 2,
+          "id": "MO26-N-A-03",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "N"
+        },
+        {
+          "kind": "orth-accent-write",
+          "prompt": "Escribí la palabra correctamente, con tilde si corresponde.",
+          "word": "ventana",
+          "expected": "ventana",
+          "context": "Abrió la ventana.",
+          "skill": "LEN-ACENT",
+          "hints": [
+            "Pronunciá la palabra y localizá su sílaba tónica.",
+            "Es grave terminada en vocal: no lleva tilde."
+          ],
+          "steps": [
+            "La palabra es ventana.",
+            "Es grave terminada en vocal: no lleva tilde.",
+            "La forma correcta es ventana."
+          ],
+          "title": "Acentuación general",
+          "difficulty": 2,
+          "id": "MO26-N-A-04",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "N"
+        },
+        {
+          "kind": "orth-accent-write",
+          "prompt": "Escribí la palabra correctamente, con tilde si corresponde.",
+          "word": "reloj",
+          "expected": "reloj",
+          "context": "Miró el reloj.",
+          "skill": "LEN-ACENT",
+          "hints": [
+            "Pronunciá la palabra y localizá su sílaba tónica.",
+            "Es aguda terminada en J: no lleva tilde."
+          ],
+          "steps": [
+            "La palabra es reloj.",
+            "Es aguda terminada en J: no lleva tilde.",
+            "La forma correcta es reloj."
+          ],
+          "title": "Acentuación general",
+          "difficulty": 3,
+          "id": "MO26-N-A-05",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "N"
+        },
+        {
+          "kind": "orth-accent-write",
+          "prompt": "Escribí la palabra correctamente, con tilde si corresponde.",
+          "word": "telefono",
+          "expected": "teléfono",
+          "context": "Sonó el telefono.",
+          "skill": "LEN-ACENT",
+          "hints": [
+            "Pronunciá la palabra y localizá su sílaba tónica.",
+            "Es esdrújula: lleva tilde."
+          ],
+          "steps": [
+            "La palabra es teléfono.",
+            "Es esdrújula: lleva tilde.",
+            "La forma correcta es teléfono."
+          ],
+          "title": "Acentuación general",
+          "difficulty": 3,
+          "id": "MO26-N-A-06",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "N"
+        },
+        {
+          "kind": "orth-accent-write",
+          "prompt": "Escribí la palabra correctamente, con tilde si corresponde.",
+          "word": "pais",
+          "expected": "país",
+          "context": "Conoció otro pais.",
+          "skill": "LEN-ACENT",
+          "hints": [
+            "Pronunciá la palabra y localizá su sílaba tónica.",
+            "La Í tónica junto a la A forma hiato y lleva tilde."
+          ],
+          "steps": [
+            "La palabra es país.",
+            "La Í tónica junto a la A forma hiato y lleva tilde.",
+            "La forma correcta es país."
+          ],
+          "title": "Acentuación general",
+          "difficulty": 3,
+          "id": "MO26-N-A-07",
+          "round": "A",
+          "area": "lengua",
+          "school": "monserrat",
+          "challengePurpose": "repaso_opcional",
+          "orthographyBlock": "N"
+        }
+      ]
+    }
+  }
+}

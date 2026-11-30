@@ -38,10 +38,10 @@ test('140 ejercicios de Lengua: puntuación, concordancia, tilde diacrítica y G
 });
 
 test('los accesos nuevos están en Desafíos y versionados para la PWA',()=>{
-  assert.equal((html.match(/data-start-ortho=/g)||[]).length,7);
-  assert.equal((html.match(/data-ortho-status=/g)||[]).length,7);
+  assert.equal((html.match(/data-start-ortho=/g)||[]).length,11);
+  assert.equal((html.match(/data-ortho-status=/g)||[]).length,11);
   assert.equal((html.match(/data-start-fractions(?=[ >])/g)||[]).length,1);
-  assert.equal((html.match(/data-start-model=/g)||[]).length,6);
+  assert.equal((html.match(/data-start-model=/g)||[]).length,8);
   assert.ok(version,'no app version');
   assert.ok(read('sw.js').includes('desafios-ortografia.json?v='+version));
   new vm.Script(engine);

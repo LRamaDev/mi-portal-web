@@ -12,7 +12,7 @@ const css=read('desafios-fracciones.css');
 const sw=read('sw.js');
 
 test('13 tarjetas muestran badge textual y colores contrastados para todos los estados',()=>{
-  assert.equal((html.match(/class="challenge-status-label"/g)||[]).length,18);
+  assert.equal((html.match(/class="challenge-status-label"/g)||[]).length,24);
   assert.ok(html.includes('id="challenge-overview"'));
   for(const name of ['Nuevos desafíos','En curso','Por hacer','Completado'])
     assert.ok(html.includes(name),name);
