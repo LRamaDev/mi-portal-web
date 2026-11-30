@@ -400,7 +400,7 @@
       "grupo": "Geometría",
       "nombre": "Sistema sexagesimal en grados",
       "colegios": [
-        "belgrano"
+        "comun"
       ],
       "prioridad": 3,
       "videos": [
@@ -411,6 +411,11 @@
             "p2"
           ]
         }
+      ],
+      "terminos_busqueda": [
+        "grados",
+        "medida de angulos",
+        "sistema sexagesimal"
       ]
     },
     {
@@ -431,7 +436,15 @@
       "colegios": [
         "comun"
       ],
-      "prioridad": 4
+      "prioridad": 4,
+      "terminos_busqueda": [
+        "triangulo",
+        "triangulos",
+        "equilatero",
+        "isosceles",
+        "escaleno",
+        "figuras geometricas"
+      ]
     },
     {
       "id": "MAT-CUAD",
@@ -441,7 +454,18 @@
       "colegios": [
         "comun"
       ],
-      "prioridad": 4
+      "prioridad": 4,
+      "terminos_busqueda": [
+        "cuadrilatero",
+        "cuadrilateros",
+        "rectangulo",
+        "rectangulos",
+        "cuadrado",
+        "cuadrados",
+        "rombo",
+        "rombos",
+        "figuras geometricas"
+      ]
     },
     {
       "id": "MAT-POL",
@@ -449,9 +473,21 @@
       "grupo": "Geometría",
       "nombre": "Polígonos según cantidad de lados",
       "colegios": [
-        "belgrano"
+        "comun"
       ],
-      "prioridad": 3
+      "prioridad": 3,
+      "descripcion": "Polígonos convexos: identificá triángulos (3 lados), cuadriláteros (4), pentágonos (5), hexágonos (6) y otras figuras por sus lados.",
+      "terminos_busqueda": [
+        "pentagono",
+        "pentagonos",
+        "poligono",
+        "poligonos",
+        "figuras geometricas",
+        "cantidad de lados",
+        "cinco lados",
+        "hexagono",
+        "hexagonos"
+      ]
     },
     {
       "id": "MAT-PER",

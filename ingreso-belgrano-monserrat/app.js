@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.48.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.49.0').catch(() => {});
   }
 
   function bindUI() {
@@ -97,11 +97,19 @@
     $('#start-diagnostic').addEventListener('click', () => startSession({ type: 'diagnostico', area: 'all', origin: 'manual' }));
     $$('[data-practice]').forEach(btn => btn.addEventListener('click', () => startSession({ type: 'practica', area: btn.dataset.practice, origin: 'manual' })));
     $$('[data-sim-school]').forEach(btn => btn.addEventListener('click', () => startSession({ type: 'simulacro', area: btn.dataset.simArea, school: btn.dataset.simSchool, origin: 'simulacro' })));
-    $$('[data-skill-filter]').forEach(btn => btn.addEventListener('click', () => {
-      $$('[data-skill-filter]').forEach(x => x.classList.remove('active'));
+    $('[data-skill-filter]').forEach(btn => btn.addEventListener('click', () => {
+      $('[data-skill-filter]').forEach(x => x.classList.remove('active'));
       btn.classList.add('active');
       renderSkills(btn.dataset.skillFilter);
     }));
+    $('#skill-search-input')?.addEventListener('input',()=>renderSkills());
+    $('#skill-search-clear')?.addEventListener('click',()=>{
+      const input=$('#skill-search-input');
+      if(!input)return;
+      input.value='';
+      renderSkills();
+      input.focus();
+    });
     $('#save-profile-names').addEventListener('click', saveProfileNames);
     $('#close-exercise').addEventListener('click', () => closeExercise(true));
     $('#hint-button').addEventListener('click', showHint);
@@ -365,7 +373,7 @@
 
   function renderAll({ preserveVideoPlayer = false } = {}) {
     renderDashboard();
-    renderSkills('all');
+    renderSkills();
     renderProgress();
     if (!preserveVideoPlayer || !$('#video-library iframe')) renderVideos();
     renderFamily();
@@ -520,25 +528,52 @@
       </div>`).join('');
   }
 
-  function renderSkills(filter = 'all') {
-    const container = $('#skills-container');
-    if (!container) return;
-    container.innerHTML = ['matematica', 'lengua'].map(area => {
-      const rows = skills.filter(s => s.area === area && skillMatchesFilter(s, filter));
-      if (!rows.length) return '';
-      const groups = groupBy(rows, 'grupo');
-      const groupHtml = Object.entries(groups).map(([group, list]) => `
-        <div class="skill-section"><h3>${escapeHtml(group)}</h3><div class="skill-grid">${list.map(skillCardHtml).join('')}</div></div>`).join('');
-      return `<section><div class="page-heading"><p class="eyebrow">${area === 'matematica' ? 'Matemática' : 'Lengua'}</p></div>${groupHtml}</section>`;
+  // Consulta local sobre los temas, sin alterar datos ni progreso.
+  function normalizeSkillSearch(value){
+    return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  }
+  function skillMatchesQuery(skill,rawQuery){
+    const q=normalizeSkillSearch(rawQuery);
+    if(!q)return true;
+    const geometry=normalizeSkillSearch(skill.grupo)==='geometria';
+    const pieces=[skill.nombre,skill.grupo,skill.area,skill.id,skill.descripcion||'',
+      ...(skill.terminos_busqueda||[]),
+      ...(geometry?['figura','figuras','figuras geometricas','geometria','geometrico','geometricas']:[])];
+    const terms=normalizeSkillSearch(pieces.join(' ')).split(/\s+/).filter(Boolean);
+    return q.split(/\s+/).every(token=>terms.some(term=>
+      term===token||term.startsWith(token)||
+      (token.length>=4&&term.length>=4&&token.startsWith(term))));
+  }
+  function renderSkills(filter=$('.chip.active')?.dataset.skillFilter||'all'){
+    const container=$('#skills-container');
+    if(!container)return;
+    const query=$('#skill-search-input')?.value||'';
+    const matching=skills.filter(skill=>skillMatchesFilter(skill,filter)&&skillMatchesQuery(skill,query));
+    const panels=['matematica','lengua'].map(area=>{
+      const rows=matching.filter(s=>s.area===area);
+      if(!rows.length)return '';
+      const groups=groupBy(rows,'grupo');
+      const groupHtml=Object.entries(groups).map(([group,list])=>
+        '<div class="skill-section"><h3>'+escapeHtml(group)+'</h3><div class="skill-grid">'+
+        list.map(skillCardHtml).join('')+'</div></div>').join('');
+      return '<section><div class="page-heading"><p class="eyebrow">'+
+        (area==='matematica'?'Matemática':'Lengua')+'</p></div>'+groupHtml+'</section>';
     }).join('');
+    container.innerHTML=panels||'<p class="skill-empty">No encontramos ese tema con los filtros actuales. Probá con «geometría», «pentágono», «fracciones» o elegí «Todos».</p>';
+    const summary=$('#skill-search-summary');
+    if(summary)summary.textContent=matching.length+' '+(matching.length===1?'tema encontrado':'temas encontrados')+
+      (filter==='monserrat'?' · Incluye los temas comunes al Monserrat':
+       filter==='belgrano'?' · Incluye los temas comunes al Belgrano':'');
+    const clear=$('#skill-search-clear');
+    if(clear)clear.hidden=!query;
   }
-
-  function skillMatchesFilter(skill, filter) {
-    if (filter === 'all') return true;
-    if (filter === 'comun') return skill.colegios.includes('comun');
-    return skill.colegios.includes(filter);
+  function skillMatchesFilter(skill,filter){
+    if(filter==='all')return true;
+    if(filter==='comun')return skill.colegios.includes('comun');
+    // Seleccionar un colegio muestra también el tronco común.
+    return skill.colegios.includes(filter)||skill.colegios.includes('comun');
   }
-
   function validSkillVideos(skill) {
     return (skill?.videos || []).filter(video => /^[\w-]{11}$/.test(video.id));
   }
@@ -555,10 +590,11 @@
       : '';
     const practiceButton = `<button class="text-button skill-practice-link" data-skill-practice="${escapeHtml(skill.id)}" type="button">Practicar este tema →</button>`;
     const stage = videos.length ? '<div class="skill-video-stage" data-skill-video-stage hidden></div>' : '';
+    const description = skill.descripcion ? '<p class="skill-description">'+escapeHtml(skill.descripcion)+'</p>' : '';
     const status = activeMode === 'together'
       ? '<span class="level unseen">Disponible</span>'
       : `<span class="level ${analysisLevelClass(summary.pedagogy)}">${escapeHtml(learnerStatusShort(summary.pedagogy))}</span>`;
-    return `<article class="skill-card" data-skill-card="${escapeHtml(skill.id)}"><div class="skill-card-top"><strong>${escapeHtml(skill.nombre)}</strong>${status}</div><div class="school-badges">${badges}</div><div class="skill-resource-actions">${videoButton}${practiceButton}</div>${stage}</article>`;
+    return `<article class="skill-card" data-skill-card="${escapeHtml(skill.id)}"><div class="skill-card-top"><strong>${escapeHtml(skill.nombre)}</strong>${status}</div>${description}<div class="school-badges">${badges}</div><div class="skill-resource-actions">${videoButton}${practiceButton}</div>${stage}</article>`;
   }
 
   function handleSkillResourceAction(event) {
