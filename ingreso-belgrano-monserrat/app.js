@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.47.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.48.0').catch(() => {});
   }
 
   function bindUI() {
@@ -1565,6 +1565,72 @@
     ]
   };
   // Refuerzo de Lengua tras los simulacros del domingo: exclusivamente individual, sin nota.
+  // Repaso del lunes: las frases originales son citas literales de los escritos
+  // entregados. Las revisiones son ejemplos posibles, no respuestas a otro examen.
+  // Convención única para los diálogos del repaso: dos puntos y comillas dobles " ".
+  const MONDAY_TIPS={
+    p1:[
+      {id:'dialogo',title:'Diálogos con dos puntos y comillas',
+       lead:'Este es el diálogo que escribiste en el simulacro, tal como lo entregaste.',
+       original:'Mora dijo, vamos a abrir la biblioteca, TOmás repondió, entonces busquemos ayuda.',
+       corrected:'Mora dijo: "Vamos a abrir la biblioteca". Tomás respondió: "Entonces busquemos ayuda".',
+       explanation:'Para este repaso, usá una sola forma: quién habla + dos puntos (:) + comillas dobles ("). Empezá con mayúscula lo que dice cada personaje. Al terminar la oración, colocá el punto después de las comillas.',
+       note:'Fijate también en la escritura de Tomás y respondió.'},
+      {id:'admiracion',title:'Admiración e interrogación en un relato',
+       lead:'En tu historia de Julia y Nani ya usaste signos de admiración.',
+       original:'¡no estaba por nundún lado!',
+       corrected:'¡No estaba por ningún lado!',
+       explanation:'En español, una exclamación se abre con ¡ y se cierra con !. Una pregunta se abre con ¿ y se cierra con ?. Si esos signos pertenecen a las palabras de un personaje, se escriben dentro de las comillas.',
+       note:'No hace falta sumar otro punto inmediatamente después del signo de admiración si la exclamación es una oración independiente.'},
+      {id:'puntos',title:'Separar las acciones para que se entienda',
+       lead:'Este fragmento también es de tu narración original.',
+       original:'Lo único que lograron ver fue su peluche Olaf pero en la vereda de la calle, ahi se dieron cuenta de lo quehabía pasado',
+       corrected:'Lo único que lograron ver fue su peluche Olaf, pero estaba en la vereda de la calle. Ahí se dieron cuenta de lo que había pasado.',
+       explanation:'Cuando cambia la acción, podés poner un punto y empezar otra oración. También revisá las tildes y los espacios entre palabras.',
+       note:'El ejemplo propone una forma de ordenar tus ideas: la historia sigue siendo tuya.'},
+      {id:'ortografia',title:'G y J: la regla que te ayuda',
+       lead:'En los desafíos ya corregiste varias formas de los mismos verbos.',
+       original:'exijió',
+       corrected:'exigió',
+       explanation:'Muchos verbos terminados en -ger y -gir se escriben con G: proteger, recoger, dirigir, exigir (hay excepciones como tejer). En algunas formas usan J para conservar el sonido: yo protejo, yo dirijo. Pero: ella dirige, él exigió, ellos recogieron.',
+       note:'Atajo: exigió se escribe con G, aunque pueda confundirse por su sonido.'},
+      {id:'revisar',title:'Cinco preguntas antes de entregar',
+       lead:'Ya terminaste el entrenamiento. Esta última tarjeta es una lista para recordar, no otro ejercicio.',
+       explanation:'¿Respondí lo que me preguntan? ¿Usé dos puntos y comillas en los diálogos? ¿Abrí y cerré los signos de pregunta y admiración? ¿Separé las oraciones largas? ¿Revisé las tildes y las palabras con G/J?',
+       note:'Reservá unos minutos para releer. Ahora sí: descansá y confiá en lo que aprendiste.'}
+    ],
+    p2:[
+      {id:'dialogo',title:'Diálogos con dos puntos y comillas',
+       lead:'Este es el diálogo que escribiste en el simulacro, tal como lo entregaste.',
+       original:'Mora dijó - vamos a abror la biblioteca -. Tomás respondió - entonces busquemos ayuda-.',
+       corrected:'Mora dijo: "Vamos a abrir la biblioteca". Tomás respondió: "Entonces busquemos ayuda".',
+       explanation:'Para este repaso, usá una sola forma: quién habla + dos puntos (:) + comillas dobles ("). Empezá con mayúscula lo que dice cada personaje. El punto de la oración va después de las comillas.',
+       note:'Revisá dijo (sin tilde), abrir y las mayúsculas.'},
+      {id:'admiracion',title:'Admiración e interrogación en un relato',
+       lead:'Al final de tu historia de Maxi escribiste esta frase.',
+       original:'Qué alivio.',
+       corrected:'¡Qué alivio!',
+       explanation:'Si querés expresar con más fuerza el alivio del personaje, podés usar ¡ al comienzo y ! al final. Tu versión con punto también puede ser válida; aquí practicamos una opción expresiva. Las preguntas llevan ¿ y ?.',
+       note:'Si el personaje lo dijera dentro de un diálogo, los signos irían dentro de las comillas.'},
+      {id:'puntos',title:'Separar las acciones para que se entienda',
+       lead:'Este fragmento también es de tu narración original.',
+       original:'Maxi se desesperó, además el no tenía otro medio de transporte más que el colectivo, así que se puso a caminar',
+       corrected:'Maxi se desesperó. Además, él no tenía otro medio de transporte más que el colectivo. Así que se puso a caminar.',
+       explanation:'Cuando hay muchas acciones seguidas, separalas con puntos para que el texto sea más claro. Él lleva tilde cuando es pronombre; además también lleva tilde.',
+       note:'Podés usar otra puntuación correcta si las ideas quedan claras.'},
+      {id:'inferencia',title:'Al leer: ¿antes o después?',
+       lead:'En tu simulacro contestaste pensando en lo que sentía Tomás antes de que llegara la primera visitante.',
+       original:'Que no se iba a poder hacer el evento',
+       corrected:'Cuando llegó la primera visitante, Tomás pudo pensar que la biblioteca sí recibiría personas, porque alguien se acercó a pesar de la lluvia.',
+       explanation:'Buscá la palabra que marca el momento de la pregunta: antes, cuando, después. Si el personaje estaba preocupado pero sonrió al ver llegar a alguien, la pregunta puede estar pidiendo interpretar ese cambio.',
+       note:'No memorices la respuesta: recordá leer qué momento te están preguntando.'},
+      {id:'revisar',title:'Cinco preguntas antes de entregar',
+       lead:'Ya terminaste el entrenamiento. Esta última tarjeta es una lista para recordar, no otro ejercicio.',
+       explanation:'¿Respondí sobre el momento que pregunta la consigna? ¿Usé dos puntos y comillas en los diálogos? ¿Abrí y cerré los signos de pregunta y admiración? ¿Separé las oraciones largas? ¿Revisé las tildes y la escritura de las palabras?',
+       note:'Reservá unos minutos para releer. Ahora sí: descansá y confiá en lo que aprendiste.'}
+    ]
+  };
+
   const SUNDAY_LANGUAGE_REVIEW={
     p1:[
       {id:'SUN26-LA-01',title:'G y J en formas verbales',
@@ -1762,10 +1828,10 @@
           {id:'revision-l',label:'Tres desafíos de Lengua para cerrar',detail:'15–20 minutos · inferencias, puntuación y forma verbal, corrección de un fragmento narrativo. Primero respondé; después revisá el ejemplo.',action:'language-review:p2'}]}
     },
     '2026-11-30':{
-      p1:{heading:'Cierre liviano',intro:'15–20 minutos. Repasá lo que ya sabés; no hace falta empezar actividades nuevas.',
-        tasks:[{id:'cierre',label:'Revisar dos procedimientos y descansar',detail:'Recordá dos procedimientos conocidos. Si ya estás lista, descansá. Terminá temprano.',action:'note:cierre'}]},
-      p2:{heading:'Cierre liviano',intro:'15–20 minutos. Repasá lo que ya sabés; no hace falta empezar actividades nuevas.',
-        tasks:[{id:'cierre',label:'Revisar dos procedimientos y descansar',detail:'Recordá dos procedimientos conocidos. Si ya estás lista, descansá. Terminá temprano.',action:'note:cierre'}]}
+      p1:{heading:'Últimos consejos para Lengua',intro:'10–15 minutos. Tarjetas para leer con ejemplos de TU propia escritura. No hay notas ni ejercicios para entregar.',
+        tasks:[{id:'tips-l',label:'Mis cinco tarjetas de repaso final',detail:'Diálogos, admiración, puntos, G/J y lista de revisión. Al terminar, descansá.',action:'monday-tips:p1'}]},
+      p2:{heading:'Últimos consejos para Lengua',intro:'10–15 minutos. Tarjetas para leer con ejemplos de TU propia escritura. No hay notas ni ejercicios para entregar.',
+        tasks:[{id:'tips-l',label:'Mis cinco tarjetas de repaso final',detail:'Diálogos, admiración, puntos, comprensión inferencial y lista de revisión. Al terminar, descansá.',action:'monday-tips:p2'}]}
     }
   };
   let selectedWeekDate=null;
@@ -1809,6 +1875,11 @@
       return (profile.evidence||[]).some(e=>String(e.exerciseId||'').startsWith('MO26-'+block+'-'+round+'-'))
         ?'active':'pending';
     }
+    if(parts[0]==='monday-tips'){
+      if(task.id!=='tips-l'||date!=='2026-11-30'||!MONDAY_TIPS[parts[1]])return 'locked';
+      const progress=profile.weekTipProgress?.[date]?.[task.id];
+      return progress?.doneAt?'completed':Number(progress?.page)>0?'active':'pending';
+    }
     if(parts[0]==='language-review'){
       const questions=SUNDAY_LANGUAGE_REVIEW[parts[1]];
       if(!questions||task.id!=='revision-l'||date!=='2026-11-29')return 'locked';
@@ -1827,7 +1898,8 @@
     return profile.weekLog?.[date]?.[task.id]?'completed':'pending';
   }
   function weekStatusLabel(status,task){
-    if(status==='completed')return task.action.startsWith('language-review:')?'Desafíos realizados · modelos revisados':
+    if(status==='completed')return task.action.startsWith('monday-tips:')?'Consejos leídos · cierre listo':
+      task.action.startsWith('language-review:')?'Desafíos realizados · modelos revisados':
       task.action==='paper:simulacro-m2'?'Entregado · revisión adulta pendiente':
       task.action.startsWith('remedial:')?'Repaso terminado · explicaciones leídas':
       task.action.startsWith('paper:')?'Realizado en papel · sin corregir':
@@ -1841,6 +1913,7 @@
     const action=task.action;
     if(action.startsWith('remedial:'))return renderSaturdayRemedial(profile,task,date,status);
     if(action.startsWith('language-review:'))return renderSundayLanguageReview(profile,task,date,status);
+    if(action.startsWith('monday-tips:'))return renderMondayTips(profile,task,date);
     if(action==='writing'){
       const draft=profile.weekWriting?.[date]?.text||'';
       return '<label class="week-write-label" for="week-writing-input">Tu narración (no se califica automáticamente)</label>'+
@@ -2367,6 +2440,70 @@
       else window.requestAnimationFrame(()=>$('#week-lang-answer')?.focus());
     }
   }
+
+  function renderMondayTips(profile,task,date){
+    const pid=primaryProfileId(),cards=MONDAY_TIPS[pid]||[];
+    if(date!=='2026-11-30'||task.id!=='tips-l'||task.action!=='monday-tips:'+pid)return '';
+    const record=profile.weekTipProgress?.[date]?.[task.id]||{};
+    const completed=Boolean(record.doneAt),page=Math.min(Math.max(Number(record.page)||0,0),cards.length-1);
+    const one=(card,index)=>'<section class="week-tip-card" aria-label="Consejo '+(index+1)+' de '+cards.length+'">'+
+      '<p class="week-remedial-step">Consejo '+(index+1)+' de '+cards.length+'</p>'+
+      '<h5>'+escapeHtml(card.title)+'</h5>'+
+      '<p>'+escapeHtml(card.lead)+'</p>'+
+      (card.original?'<div class="week-tip-example"><strong>Como lo escribiste</strong><p>'+escapeHtml(card.original)+'</p></div>':'')+
+      (card.corrected?'<div class="week-tip-example week-tip-example-good"><strong>Una forma de revisarlo</strong><p>'+escapeHtml(card.corrected)+'</p></div>':'')+
+      '<p class="week-tip-explanation">'+escapeHtml(card.explanation)+'</p>'+
+      (card.note?'<p class="week-tip-note">'+escapeHtml(card.note)+'</p>':'')+
+      '</section>';
+    const note=profile.weekNotes?.[date]?.['cierre']||'';
+    const previousNote='<details class="week-tip-previous-note"><summary>Mi nota del lunes (opcional)</summary>'+
+      '<p>Si querés, podés conservar tus propias palabras de cierre. No es obligatorio.</p>'+
+      '<label class="week-write-label" for="week-note-input">Mi nota personal</label>'+
+      '<textarea id="week-note-input" rows="3" maxlength="750" placeholder="Lo que quiero recordar mañana">'+escapeHtml(note)+'</textarea>'+
+      '<button class="secondary-button" type="button" data-week-action="save-note:cierre" data-week-date="'+date+'">Guardar nota opcional</button></details>';
+    if(completed)return '<section class="week-tips"><h5>¡Terminaste tus consejos!</h5>'+
+      '<p>Ya tenés tus herramientas. No hace falta hacer más actividades hoy.</p>'+
+      '<details><summary>Volver a leer mis cinco tarjetas</summary><div class="week-tips-all">'+cards.map(one).join('')+'</div></details>'+
+      previousNote+'</section>';
+    return '<div class="week-tips"><p>Leé a tu ritmo. Son consejos, no una prueba: no hay puntajes ni respuestas que entregar.</p>'+
+      one(cards[page],page)+
+      '<div class="week-tip-navigation">'+
+      (page>0?'<button class="secondary-button" type="button" data-week-action="tips-prev" data-week-date="'+date+'">Consejo anterior</button>':'')+
+      '<button class="primary-button" type="button" data-week-action="'+(page===cards.length-1?'tips-finish':'tips-next')+
+      '" data-week-date="'+date+'">'+(page===cards.length-1?'Terminar y descansar':'Siguiente consejo')+'</button></div>'+
+      (note?previousNote:'')+
+      '</div>';
+  }
+  function handleMondayTipsAction(action,date,pid,profile){
+    if(date!=='2026-11-30'||!['p1','p2'].includes(pid))return;
+    const task=weekItems(pid,date).find(t=>t.id==='tips-l'&&t.action==='monday-tips:'+pid);
+    if(!task)return;
+    profile.weekTipProgress||={};
+    profile.weekTipProgress[date]||={};
+    const record=profile.weekTipProgress[date][task.id]||{page:0};
+    if(record.doneAt)return;
+    const max=MONDAY_TIPS[pid].length-1;
+    const page=Math.min(Math.max(Number(record.page)||0,0),max);
+    if(action==='tips-prev'){
+      if(page===0)return;
+      record.page=page-1;
+    }else if(action==='tips-next'){
+      if(page===max)return;
+      record.page=page+1;
+    }else if(action==='tips-finish'){
+      if(page!==max)return;
+      record.page=page;
+      record.doneAt=Date.now();
+      profile.weekLog||={};
+      profile.weekLog[date]||={};
+      profile.weekLog[date][task.id]={at:record.doneAt,kind:'tips_lengua',total:MONDAY_TIPS[pid].length};
+    }else return;
+    record.updatedAt=Date.now();
+    profile.weekTipProgress[date][task.id]=record;
+    saveState();renderWeekPlan();renderWeekFamily();
+    if(record.doneAt)toast('¡Repaso final terminado! Ahora toca descansar.');
+  }
+
   function renderWeekPlan(){
     const container=$('#week-plan-content'),picker=$('#week-day-select');
     if(!container||!picker)return;
@@ -2423,6 +2560,8 @@
     if(parts[0]==='final-extra')return startFinalChallenges(parts[1],true);
     if(parts[0]==='model')return startModelChallenges(parts[1],parts[2]);
     if(parts[0]==='ortho')return startOrthographyChallenges(parts[1],parts[2]);
+    if(['tips-prev','tips-next','tips-finish'].includes(action))
+      return handleMondayTipsAction(action,date,pid,profile);
     if(['language-toggle','language-answer','language-read'].includes(action))
       return handleSundayLanguageAction(action,date,pid,profile);
     if(['extra-toggle','extra-answer','extra-read'].includes(action))
