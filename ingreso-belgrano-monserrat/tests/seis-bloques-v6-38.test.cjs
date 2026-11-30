@@ -228,7 +228,8 @@ test('selección de jueves graduada, opcionales no bloquean el cierre ni sobresc
   assert.equal(t.status(p,block,true),'completed');
  }
  assert.match(node('#week-plan-content').innerHTML,/¿Por qué estaba cerrada la biblioteca/);
- for(const p of ['p1','p2'])assert.equal(t.plan['2026-11-28'][p].tasks.length,1);
+ // Desde las actualizaciones posteriores al 26/11, el sábado incluye refuerzo y segundo simulacro.
+ for(const p of ['p1','p2'])assert.deepEqual(Array.from(t.plan['2026-11-28'][p].tasks.map(task=>task.action)),['remedial:'+p,'paper:simulacro-m2']);
 });
 test('simulacro conserva 16 consignas y 100 puntos, con gráfico y figura de perímetro',()=>{
  const m=read('simulacro-final-matematica.html');
