@@ -1,0 +1,67 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),rb=require('../rumbo-belgrano.js'),app=read('app.js'),html=read('index.html');
+const math=rb.tasks.filter(t=>['geo','frac','dec','sex','mix'].includes(t.group));
+const byGroup=Object.fromEntries(['geo','frac','dec','sex','mix'].map(g=>[g,math.filter(t=>t.group===g)]));
+test('41 problemas nuevos; distribución 12 guiados, 12 parciales, 17 autónomos y 7 variantes de retención',()=>{
+ assert.equal(math.length,41);
+ assert.deepEqual(Object.values(byGroup).map(x=>x.length),[8,8,8,7,10]);
+ assert.deepEqual(['guiada','parcial','autonoma'].map(m=>math.filter(t=>t.mode===m).length),[12,12,17]);
+ assert.equal(rb.tasks.filter(t=>t.group==='ret').length,7);
+ assert.equal(rb.tasks.filter(t=>t.group==='lang').length,4);
+ assert.equal(new Set(rb.tasks.map(t=>t.id)).size,52);
+ for(const t of rb.tasks.filter(t=>t.anchor))assert.ok(rb.byId.has(t.anchor));
+});
+test('corrector numérico y de dos magnitudes, coma decimal, respuestas erróneas y textos sin calificación automática',()=>{
+ for(const t of rb.tasks){
+  if(t.format==='open'){assert.equal(rb.evaluate(t,'Mi texto').correct,null);continue;}
+  const answer=t.format==='pair'?t.expected.map(String):t.format==='number'?String(t.expected).replace('.',','):t.expected;
+  assert.deepEqual(rb.evaluate(t,answer),{valid:true,correct:true},t.id);
+  const wrong=t.format==='pair'?[String(t.expected[0]+1),String(t.expected[1])]:t.format==='number'?String(t.expected+1):t.options.find(v=>v!==t.expected);
+  assert.equal(rb.evaluate(t,wrong).correct,false,t.id);
+ }
+ assert.equal(rb.evaluate(math.find(t=>t.format==='number'),'').valid,false);
+ assert.equal(rb.evaluate(math.find(t=>t.format==='pair'),['24','']).valid,false);
+ // Independently calculated expected results, not just equality to the stored key.
+ assert.deepEqual(byGroup.geo.map(t=>t.expected),[180,60,65,55,120,[24,60],54,[9,120]]);
+ assert.deepEqual(byGroup.frac.map(t=>t.expected),[24,63,18,48,69,36,15,78]);
+ assert.deepEqual(byGroup.dec.map(t=>t.expected),[5,2.3,1.5,43.5,1.7,1.45,2.5,887]);
+ assert.deepEqual(byGroup.sex.map(t=>t.expected),[5130,200,[43,20],[37,35],[11,20],[59,15],[33,50]]);
+ assert.deepEqual(byGroup.mix.map(t=>t.expected),[66,20,369,21,[10,15],23,98,3.25,36,32]);
+});
+test('acompañamiento, autonomía, recomendaciones, retención y fusión por ID sin sobreescribir intentos',()=>{
+ const p1={belgranoPath:{answers:{},reviews:{}}},p2={};
+ assert.equal(rb.recommend('p1',p1),'frac');assert.equal(rb.recommend('p2',p2),'geo');
+ const g=byGroup.frac[1],now=1000000;
+ assert.equal(rb.makeRecord(g,{answer:'63'},now),null);
+ const rec=rb.makeRecord(g,{data:'72, 1/3, 15',goal:'total final',plan:'dividir, restar y sumar',answer:'63',hintUsed:true},now);
+ assert.equal(rec.autonomous,false);assert.equal(rec.correct,true);assert.equal(rec.hintUsed,true);
+ p1.belgranoPath.answers[g.id]=rec;
+ assert.equal(rb.retDue(rb.tasks.find(t=>t.anchor===g.id),p1,now+3*86400000-1),false);
+ assert.equal(rb.recommend('p1',p1,now+3*86400000),'ret');assert.equal(rb.recommend('p2',p2,now+3*86400000),'geo');
+ const auto=byGroup.geo[5],r2=rb.makeRecord(auto,{answer:'24',answer2:'60'},now+1);assert.equal(r2.autonomous,true);
+ const merged=rb.mergePaths(p1.belgranoPath,{answers:{[g.id]:{...rec,at:now+10,answer:'0'},[auto.id]:r2},reviews:{[g.id]:{at:now+20,comprehension:'logrado'}}});
+ assert.equal(merged.answers[g.id].answer,'63');assert.equal(merged.answers[auto.id].correct,true);assert.equal(merged.reviews[g.id].comprehension,'logrado');
+});
+test('navegación, guardado, privacidad de modo conjunto, simulacros y versión',()=>{
+ assert.match(html,/data-view="belgrano"/);assert.equal((html.match(/data-nav="belgrano"/g)||[]).length,3);
+ assert.match(html,/id="belgrano-family-report"/);assert.match(html,/id="week-plan-content"/);
+ assert.match(app,/activeMode!==pid\|\|!\['p1','p2'\]/);
+ assert.match(app,/profile\.belgranoPath\|\|=/);assert.match(read('ui-v6-4.js'),/IngresoBelgrano\.mergePaths/);
+ assert.match(html,/rumbo-belgrano\.js\?v=6\.53\.0/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.53\.0/);
+ new vm.Script(app);new vm.Script(read('rumbo-belgrano.js'));new vm.Script(read('ui-v6-4.js'));
+ const root={innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_where,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
+ const p={belgranoPath:{answers:{},reviews:{}}};
+ const save=(kind,id,value)=>{if(kind==='answer'){p.belgranoPath.answers[id]=value;return true;}return false;};
+ rb.reset(root);rb.render(root,'p1',p,save);
+ const click=(action,value='')=>root.onclick({target:{closest:()=>({dataset:{rbAction:action,rbValue:value},disabled:false})}});
+ const input=(key,value)=>root.oninput({target:{dataset:{rbField:key},value}});
+ assert.match(root.innerHTML,/Naturales y fracciones/);click('start','frac');
+ assert.match(root.innerHTML,/Paso 1 de 4/);input('data','60 figuritas y 2/5');click('step');
+ assert.match(root.innerHTML,/Paso 2 de 4/);input('goal','cuántas regalo');click('step');input('plan','60 dividido 5 por 2');click('step');
+ assert.match(root.innerHTML,/Paso 4 de 4/);input('answer','24');click('submit');
+ assert.equal(p.belgranoPath.answers['RB26-FRAC-01'].correct,true);assert.match(root.innerHTML,/Bien resuelto/);
+ click('next','frac');assert.match(root.innerHTML,/72 stickers/);
+ rb.render(root,'together',null,save);assert.match(root.innerHTML,/Elegí un perfil individual/);assert.doesNotMatch(root.innerHTML,/72 stickers/);
+ rb.render(root,'p2',{},()=>false);assert.match(root.innerHTML,/Geometría y propiedades/);
+});

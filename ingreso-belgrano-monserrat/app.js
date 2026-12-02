@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.52.1';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.53.0';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.52.1').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.53.0').catch(() => {});
   }
 
   function bindUI() {
@@ -250,6 +250,7 @@
 
   function enterProfile(mode, { restore = false } = {}) {
     if (!['p1', 'p2', 'together'].includes(mode) || (window.INGRESO_ACCESS_MODE === 'visitor' && mode !== 'p1')) return;
+    if(activeMode!==mode)window.IngresoBelgrano?.reset($('#belgrano-path-content'));
     activeMode = mode;
     writeSessionValue(ACTIVE_MODE_KEY, mode);
     $('#profile-gate').hidden = true;
@@ -267,6 +268,7 @@
     if (session) closeExercise(false);
     window.IngresoFractionChallenges?.close();
     $('#video-library').querySelectorAll('iframe').forEach(frame => frame.remove());
+    window.IngresoBelgrano?.reset($('#belgrano-path-content'));
     activeMode = null;
     writeSessionValue(ACTIVE_MODE_KEY, null);
     writeSessionValue(ACTIVE_VIEW_KEY, null);
@@ -373,6 +375,7 @@
     if (view !== 'contenidos') $('#skills-container').querySelectorAll('iframe').forEach(frame => frame.remove());
     $$('.view').forEach(v => v.classList.toggle('active', v.dataset.view === view));
     $$('.nav-button, .mobile-nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === view));
+    if (view === 'belgrano') renderBelgrano();
     if (view === 'contenidos') renderSkills($('.chip.active')?.dataset.skillFilter || 'all');
     if (view === 'desafios' && activeMode) refreshChallengeIndicators();
     if (view === 'progreso') renderProgress();
@@ -384,6 +387,7 @@
   function renderAll({ preserveVideoPlayer = false } = {}) {
     renderDashboard();
     renderSkills();
+    if($('.view[data-view="belgrano"]')?.classList.contains('active'))renderBelgrano();
     renderProgress();
     if (!preserveVideoPlayer || !$('#video-library iframe')) renderVideos();
     renderFamily();
@@ -804,8 +808,42 @@
     return validSkillVideos(skillsById.get(skillId)).find(video => !videoId || video.id === videoId);
   }
 
+  // Rumbo al Belgrano: evidencia de integración separada de progress y evidence históricos.
+  function saveBelgranoEntry(pid,kind,id,value){
+    if(activeMode!==pid||!['p1','p2'].includes(pid)||!window.IngresoBelgrano?.byId.has(id))return false;
+    const profile=state.profiles[pid];
+    if(!profile)return false;
+    if(kind==='review'&&window.INGRESO_ACCESS_MODE==='visitor')return false;
+    profile.belgranoPath||={answers:{},reviews:{}};
+    const path=profile.belgranoPath;
+    path.answers||={};path.reviews||={};
+    if(kind==='answer'){
+      if(path.answers[id]||value?.id!==id)return false;
+      path.answers[id]=value;
+    }else if(kind==='review'){
+      if(!path.answers[id])return false;
+      path.reviews[id]=value;
+    }else return false;
+    saveState();
+    return true;
+  }
+  function renderBelgrano(){
+    const host=$('#belgrano-path-content');
+    if(!host||!window.IngresoBelgrano)return;
+    const pid=activeMode,profile=state.profiles[pid];
+    window.IngresoBelgrano.render(host,pid,profile,(kind,id,value)=>saveBelgranoEntry(pid,kind,id,value));
+  }
+  function renderBelgranoFamily(){
+    const host=$('#belgrano-family-report');
+    if(!host||!window.IngresoBelgrano)return;
+    const pid=activeMode,profile=state.profiles[pid];
+    if(window.INGRESO_ACCESS_MODE==='visitor'){host.hidden=true;host.innerHTML='';return;}
+    window.IngresoBelgrano.report(host,pid,profile,(kind,id,value)=>saveBelgranoEntry(pid,kind,id,value));
+  }
+
   function renderFamily() {
     refreshGateNames();
+    renderBelgranoFamily();
     renderFamilyActivity();
     renderWeekFamily();
     renderFinalFamily();

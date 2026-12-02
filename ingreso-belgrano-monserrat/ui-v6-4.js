@@ -83,6 +83,9 @@
       merged.evidence = mergeEvidenceRows(localProfile?.evidence || [], remoteProfile?.evidence || []);
       merged.pendingEvidence = mergeEvidenceRows(localProfile?.pendingEvidence || [], remoteProfile?.pendingEvidence || []);
       merged.videoLearning = mergeVideoLearning(localProfile?.videoLearning || {}, remoteProfile?.videoLearning || {});
+      if((localProfile?.belgranoPath||remoteProfile?.belgranoPath)&&window.IngresoBelgrano?.mergePaths){
+        merged.belgranoPath=window.IngresoBelgrano.mergePaths(localProfile?.belgranoPath,remoteProfile?.belgranoPath);
+      }
       // Un perfil remoto con nombre familiar explícito prevalece sobre un rótulo
       // local predeterminado (Perfil 1/2 o Invitado), independientemente del timestamp.
       // El resto del payload se combina como antes, conservando la evidencia.

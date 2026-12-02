@@ -17,7 +17,7 @@ test('todos los módulos interactivos conservan sintaxis JavaScript válida', ()
   const files = [
     'app.js','simulacros.js','ui-v6.js','ui-v6-4.js','adaptive-v6-8.js',
     'badges-v6-9.js','choice-order-v6-8-2.js','testeo.js','seguridad.js','config.js',
-    'pedagogy-v6-18.js'
+    'pedagogy-v6-18.js','rumbo-belgrano.js'
   ];
   for (const file of files) {
     const result = spawnSync(process.execPath, ['--check', path.join(APP, file)], { encoding: 'utf8' });
@@ -63,8 +63,13 @@ test('los botones principales de entrenamiento y simulacro están completos', ()
     .map(match => match.slice(1,3).join(':'))
     .sort();
   assert.deepEqual(simulations, [
-    'belgrano:lengua','belgrano:matematica','monserrat:lengua','monserrat:matematica'
+    'belgrano:lengua','belgrano:lengua','belgrano:matematica','belgrano:matematica','monserrat:lengua','monserrat:matematica'
   ]);
+  const rumbo=index.slice(index.indexOf('data-view="belgrano"'),index.indexOf('data-view="entrenar"'));
+  const training=index.slice(index.indexOf('data-view="entrenar"'),index.indexOf('data-view="contenidos"'));
+  const pairs=section=>[...section.matchAll(/<button[^>]+data-sim-school="([^"]+)"[^>]+data-sim-area="([^"]+)"[^>]*>/g)].map(m=>m.slice(1,3).join(':')).sort();
+  assert.deepEqual(pairs(rumbo),['belgrano:lengua','belgrano:matematica']);
+  assert.deepEqual(pairs(training),['belgrano:lengua','belgrano:matematica','monserrat:lengua','monserrat:matematica']);
 });
 
 test('los contenedores con delegación de clicks existen y sus manejadores siguen enlazados', () => {
