@@ -9,7 +9,7 @@ test('41 problemas nuevos; distribución 12 guiados, 12 parciales, 17 autónomos
  assert.deepEqual(['guiada','parcial','autonoma'].map(m=>math.filter(t=>t.mode===m).length),[12,12,17]);
  assert.equal(rb.tasks.filter(t=>t.group==='ret').length,7);
  assert.equal(rb.tasks.filter(t=>t.group==='lang').length,4);
- assert.equal(new Set(rb.tasks.map(t=>t.id)).size,65);
+ assert.equal(new Set(rb.tasks.map(t=>t.id)).size,66);
  for(const t of rb.tasks.filter(t=>t.anchor))assert.ok(rb.byId.has(t.anchor));
 });
 test('corrector numérico y de dos magnitudes, coma decimal, respuestas erróneas y textos sin calificación automática',()=>{
@@ -48,7 +48,7 @@ test('navegación, guardado, privacidad de modo conjunto, simulacros y versión'
  assert.match(html,/id="belgrano-family-report"/);assert.match(html,/id="week-plan-content"/);
  assert.match(app,/activeMode!==pid\|\|!\['p1','p2'\]/);
  assert.match(app,/profile\.belgranoPath\|\|=/);assert.match(read('ui-v6-4.js'),/IngresoBelgrano\.mergePaths/);
- assert.match(html,/rumbo-belgrano\.js\?v=6\.54\.0/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.54\.0/);
+ assert.match(html,/rumbo-belgrano\.js\?v=6\.54\.1/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.54\.1/);
  new vm.Script(app);new vm.Script(read('rumbo-belgrano.js'));new vm.Script(read('ui-v6-4.js'));
  const root={innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_where,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
  const p={belgranoPath:{answers:{},reviews:{}}};
@@ -97,4 +97,16 @@ test('taller y simulacros abiertos sin nota automática, con respuesta íntegra 
  click('written',exam.id);assert.match(root.innerHTML,/textarea/);assert.doesNotMatch(root.innerHTML,/type="radio"/);
  root.oninput({target:{dataset:{rbField:'q0'},value:'Respuesta libre'}});click('submit',exam.id);
  assert.equal(p.belgranoPath.answers[exam.id].correct,null);assert.match(root.innerHTML,/espera una devolución/);
+});
+
+test('recta final Belgrano: solo modelos activos del Belgrano y archivo previo conservado',()=>{
+ const p={belgranoPath:{answers:{},reviews:{}}},root={dataset:{},innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_w,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
+ rb.reset(root);rb.render(root,'p1',p,()=>false);
+ assert.match(root.innerHTML,/Repaso del programa Belgrano/);
+ const click=(action,value='')=>root.onclick({target:{closest:()=>({dataset:{rbAction:action,rbValue:value},disabled:false})}});
+ click('exams');assert.match(root.innerHTML,/integración de contenidos/);assert.doesNotMatch(root.innerHTML,/Monserrat · Lengua/);
+ click('written','SA26-ML-01');assert.match(root.innerHTML,/Simulacros abiertos/);
+ assert.ok(rb.byId.has('SA26-ML-01'));
+ assert.equal(rb.byId.get('SA26-BM-02').questions.reduce((s,q)=>s+q.points,0),100);
+ assert.doesNotMatch(html,/data-sim-school="monserrat"/);
 });

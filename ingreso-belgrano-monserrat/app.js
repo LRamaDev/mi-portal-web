@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.54.0';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.54.1';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.54.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.54.1').catch(() => {});
   }
 
   function bindUI() {
@@ -97,6 +97,7 @@
     $('#start-diagnostic').addEventListener('click', () => startSession({ type: 'diagnostico', area: 'all', origin: 'manual' }));
     $$('[data-practice]').forEach(btn => btn.addEventListener('click', () => startSession({ type: 'practica', area: btn.dataset.practice, origin: 'manual' })));
     function openWrittenExam(school,area){
+      if(school!=='belgrano'){toast('La etapa Monserrat quedó cerrada. Elegí un simulacro del Belgrano.');return;}
       if(!['p1','p2'].includes(activeMode)){toast('Elegí un perfil individual para realizar el simulacro.');return;}
       const host=$('#belgrano-path-content');if(!host)return;
       host.dataset.openExam=school+'-'+area;navigate('belgrano');
@@ -263,7 +264,7 @@
     $('#app-shell').hidden = false;
     updateActiveProfilePill();
     const savedView = restore ? readSessionValue(ACTIVE_VIEW_KEY) : null;
-    navigate(savedView && document.querySelector(`.view[data-view="${savedView}"]`) ? savedView : 'inicio');
+    navigate(savedView && document.querySelector(`.view[data-view="${savedView}"]`) ? savedView : (mode==='together'?'inicio':'belgrano'));
     renderAll();
     window.dispatchEvent(new CustomEvent('ingreso:profile-changed', { detail: { mode: activeMode, restored: restore } }));
   }
@@ -615,7 +616,7 @@
       'El filtro de avance solo está disponible en un perfil individual.';
   }
   function skillMatchesFilter(skill,filter){
-    if(filter==='all')return true;
+    if(filter==='all')return skill.colegios.includes('comun')||skill.colegios.includes('belgrano');
     if(filter==='comun')return skill.colegios.includes('comun');
     // Seleccionar un colegio muestra también el tronco común.
     return skill.colegios.includes(filter)||skill.colegios.includes('comun');
@@ -2922,7 +2923,7 @@
   function buildSessionPool(type, area, school, skillId = null, origin = 'manual') {
     let pool = exercises.filter(e => area === 'all' || e.area === area);
     if (skillId) pool = pool.filter(e => e.habilidad === skillId);
-    if (school) pool = pool.filter(e => e.colegios.includes('comun') || e.colegios.includes(school));
+    pool = pool.filter(e => e.colegios.includes('comun') || e.colegios.includes('belgrano'));
     pool = dedupeExercises(pool);
     const usedRecently = usedExerciseIdsRecently(activeProfileIds());
     const fingerprintsRecently = usedExerciseFingerprintsRecently(activeProfileIds());

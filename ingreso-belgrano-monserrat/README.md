@@ -501,3 +501,7 @@ Nueva pestaña accesible desde Inicio y navegación móvil. 41 problemas matemá
 ## v6.54.0 — Taller de escritores y simulacros abiertos
 
 Ocho actividades de escritura (tres historias, tres reescrituras y dos microprácticas). Cinco modelos abiertos originales por colegio/materia, con alternativa de entrevista en Belgrano. Guardan las consignas, respuestas íntegras y blancos por perfil en belgranoPath; no generan nota automática ni alteran evidencia histórica. Las reescrituras se habilitan tras la revisión de la primera versión. Se mantiene la revisión adulta y la devolución individual. Distribuciones de puntos orientativas, no oficiales.
+
+## v6.54.1 — Recta final Belgrano
+
+Prioriza el recorrido del Belgrano al ingresar, filtra práctica adaptativa y temas al contenido común/Belgrano y oculta accesos activos a Monserrat sin eliminar registros ni modelos históricos. Agrega repaso curricular orientativo y segundo simulacro abierto de Matemática con representación fraccionaria, reconstrucción del entero, divisibilidad, proporcionalidad y geometría compuesta. No cambia resultados ni progreso.

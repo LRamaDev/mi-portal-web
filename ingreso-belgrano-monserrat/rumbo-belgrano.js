@@ -1132,6 +1132,69 @@
     ]
   }
 ];
+  openExams.push({
+  "id": "SA26-BM-02",
+  "group": "exam",
+  "mode": "autonoma",
+  "format": "open",
+  "expected": null,
+  "school": "belgrano",
+  "area": "matematica",
+  "title": "Belgrano · Matemática · integración de contenidos",
+  "prompt": "Resolvé las consignas en papel y transcribí tus cuentas y respuestas. No uses calculadora. Si no sabés una respuesta, podés dejarla en blanco.",
+  "solution": "Simulacro entregado para revisión pedagógica. Puntajes orientativos, no oficiales.",
+  "hint": "",
+  "questions": [
+    {
+      "prompt": "Planteá y calculá: a) la suma de 315 y el menor número compuesto; b) el producto entre la cantidad de lados de un pentágono y un octógono.",
+      "points": 8
+    },
+    {
+      "prompt": "Resolvé: a) 4,27 × 16; b) 65,32 − 8,7; c) 847 ÷ 24. En c), indicá cociente y resto.",
+      "points": 9
+    },
+    {
+      "prompt": "Calculá 3² + (36 ÷ 4) × 5 − 7. Indicá el orden de las operaciones.",
+      "points": 7
+    },
+    {
+      "prompt": "Escribí todos los divisores de 24, los números primos entre 20 y 35, el MCM de 12 y 18 y el MCD de 24 y 36.",
+      "points": 10
+    },
+    {
+      "prompt": "Completá: a) 18/24 = ?/4; b) 2 3/5 = ?/5; c) escribí 7/8 como decimal.",
+      "points": 9
+    },
+    {
+      "prompt": "Cada símbolo representa una parte igual. En ■■■□□, ¿qué fracción del total está sombreada? Si las tres partes sombreadas representan 27 tarjetas, ¿cuántas tarjetas tiene el entero? Explicá.",
+      "points": 8
+    },
+    {
+      "prompt": "Una caja contiene 72 marcadores. Se entregan 5/12 del total y se compran 9. ¿Cuántos quedan? ¿Cuántos se entregaron?",
+      "points": 10
+    },
+    {
+      "prompt": "Cuatro cuadernos cuestan $3.200. Si todos tienen el mismo precio, ¿cuánto cuestan siete? Mostrá cómo lo calculaste.",
+      "points": 8
+    },
+    {
+      "prompt": "Una cinta mide 3,5 m. Se cortan 85 cm y 1,2 m. ¿Cuántos centímetros quedan?",
+      "points": 7
+    },
+    {
+      "prompt": "Un triángulo isósceles tiene dos lados iguales de 9 cm y una base de 6 cm. El ángulo del vértice mide 48°. Calculá su perímetro y cada ángulo de la base.",
+      "points": 8
+    },
+    {
+      "prompt": "Un cuadrado de lado 8 cm y un triángulo equilátero de lado 8 cm comparten un lado completo, sin superponerse. Dibujá la figura y calculá el perímetro exterior. ¿Por qué no se cuenta el lado común?",
+      "points": 8
+    },
+    {
+      "prompt": "Calculá 34° 45′ + 28° 35′. Expresá en grados y minutos y mostrá la conversión.",
+      "points": 8
+    }
+  ]
+});
   tasks.push(...writerTasks,...openExams);
   const day=86400000,byId=new Map(tasks.map(t=>[t.id,t]));
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1278,7 +1341,7 @@
         return;
       }
       if(w.showExams&&!t){
-        const list=openExams.filter(task=>!w.examFilter||task.school+'-'+task.area===w.examFilter);
+        const list=openExams.filter(task=>task.school==='belgrano'&&(!w.examFilter||task.school+'-'+task.area===w.examFilter));
         root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button('home','← Volver al recorrido')+'</div><h3>Simulacros abiertos</h3><p>Consignas originales de entrenamiento. Escribí las respuestas, resolvé en papel cuando haga falta y entregá para recibir una devolución. Sin opciones ni nota automática.</p>'+
           (w.examFilter?button('all-exams','Ver todos los simulacros'):'')+list.map(task=>'<section class="rb-card"><h4>'+escape(task.title)+'</h4><p>'+task.questions.length+' consignas · revisión posterior</p>'+button('written',records(profile)[task.id]?'Leer mi entrega':'Comenzar',task.id,true)+'</section>').join('')+'</article>';
         return;
@@ -1293,7 +1356,7 @@
         const rec=recommend(pid,profile,now);
         const recGroup=groups.find(g=>g.id===rec);
         root.innerHTML='<div class="rb-recommend"><p class="eyebrow">Tu recorrido de hoy</p><h3>'+(recGroup?'Una propuesta para hoy: '+escape(recGroup.title):'¡Buen trabajo!')+'</h3><p>'+(recGroup?'Elegí uno o dos momentos cortos de práctica. Podés alternar con Lengua y parar cuando lo necesites.':'Ya recorriste las actividades disponibles. Podés consultar Temas o hacer un simulacro.')+'</p>'+(recGroup?button('start','Empezar práctica sugerida',rec,true):'')+'</div>'+
-          '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+button('writer','Taller de escritores')+button('exams','Simulacros abiertos')+'</div><div class="rb-grid">'+groups.map(g=>{
+          '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+button('writer','Taller de escritores')+button('exams','Simulacros abiertos')+'</div><details class="rb-work"><summary><strong>Repaso del programa Belgrano</strong></summary><p>Elegí uno o dos temas por día. No hace falta repetir todo.</p><h4>Matemática</h4><p>Naturales y divisibilidad · fracciones y decimales · proporcionalidad directa · medidas · triángulos, polígonos y perímetros · ángulos y sistema sexagesimal · problemas de varios pasos.</p><h4>Lengua</h4><p>Comprensión literal e inferencial · géneros, tramas y funciones · conectores y referentes · clases de palabras y verbos · oraciones unimembres y bimembres · paratextos · ortografía y puntuación · escritura narrativa y otros géneros.</p><p>Para repasar un tema puntual, entrá a Temas; para practicar una historia, entrá a Taller de escritores.</p></details><div class="rb-grid">'+groups.map(g=>{
             const next=nextTask(g.id,profile,now);
             return '<article class="rb-card"><span class="rb-icon" aria-hidden="true">'+escape(g.icon)+'</span><h3>'+escape(g.title)+'</h3><p>'+escape(g.desc)+'</p>'+
               button('start',next?'Practicar':g.id==='ret'?'Disponible más adelante':'Actividad realizada',g.id,false,!next)+'</article>';
@@ -1349,7 +1412,7 @@
       const action=el.dataset.rbAction,value=el.dataset.rbValue;
       if(action==='start'||action==='next')return start(value);
       if(['reviews','writer','exams','all-exams'].includes(action)){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=action==='reviews';w.showWriter=action==='writer';w.showExams=action==='exams'||action==='all-exams';if(action==='all-exams')w.examFilter=null;draw();return;}
-      if(action==='written'){const task=byId.get(value);if(!task||!['writer','exam'].includes(task.group)||(task.rewriteOf&&(!records(profile)[task.rewriteOf]||!readPath(profile).reviews?.[task.rewriteOf])))return;w.taskId=value;w.group=task.group;w.feedback=null;draw();return;}
+      if(action==='written'){const task=byId.get(value);if(!task||!['writer','exam'].includes(task.group)||(task.group==='exam'&&task.school!=='belgrano'&&!records(profile)[task.id])||(task.rewriteOf&&(!records(profile)[task.rewriteOf]||!readPath(profile).reviews?.[task.rewriteOf])))return;w.taskId=value;w.group=task.group;w.feedback=null;draw();return;}
       if(action==='home'){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=false;w.showWriter=false;w.showExams=false;w.examFilter=null;draw();return;}
       const t=current();if(!t||records(profile)[t.id]||w.feedback)return;
       const d=draft();
