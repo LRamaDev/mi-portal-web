@@ -48,7 +48,7 @@ test('navegación, guardado, privacidad de modo conjunto, simulacros y versión'
  assert.match(html,/id="belgrano-family-report"/);assert.match(html,/id="week-plan-content"/);
  assert.match(app,/activeMode!==pid\|\|!\['p1','p2'\]/);
  assert.match(app,/profile\.belgranoPath\|\|=/);assert.match(read('ui-v6-4.js'),/IngresoBelgrano\.mergePaths/);
- assert.match(html,/rumbo-belgrano\.js\?v=6\.53\.0/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.53\.0/);
+ assert.match(html,/rumbo-belgrano\.js\?v=6\.53\.1/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.53\.1/);
  new vm.Script(app);new vm.Script(read('rumbo-belgrano.js'));new vm.Script(read('ui-v6-4.js'));
  const root={innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_where,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
  const p={belgranoPath:{answers:{},reviews:{}}};
@@ -64,4 +64,17 @@ test('navegación, guardado, privacidad de modo conjunto, simulacros y versión'
  click('next','frac');assert.match(root.innerHTML,/72 stickers/);
  rb.render(root,'together',null,save);assert.match(root.innerHTML,/Elegí un perfil individual/);assert.doesNotMatch(root.innerHTML,/72 stickers/);
  rb.render(root,'p2',{},()=>false);assert.match(root.innerHTML,/Geometría y propiedades/);
+});
+
+test('devoluciones privadas, accesibles sin repetir, con explicaciones visuales y texto escapado',()=>{
+ const id='RB26-FRAC-02',rec={id,at:1,answer:'39',correct:false};
+ const p={belgranoPath:{answers:{[id]:rec},reviews:{[id]:{at:2,comprehension:'revisar',note:'SOLO_ADULTOS',feedback:{good:'Bien <script>',improve:'Restá antes de sumar',steps:['72 − 24 = 48','48 + 15 = 63']}}}}};
+ const root={innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_w,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
+ rb.reset(root);rb.render(root,'p1',p,()=>false);
+ assert.match(root.innerHTML,/Mis devoluciones/);
+ root.onclick({target:{closest:()=>({dataset:{rbAction:'reviews'},disabled:false})}});
+ assert.match(root.innerHTML,/63/);assert.match(root.innerHTML,/rb-explain-visual/);
+ assert.match(root.innerHTML,/Bien &lt;script&gt;/);assert.doesNotMatch(root.innerHTML,/SOLO_ADULTOS/);
+ assert.equal(p.belgranoPath.answers[id].answer,'39');
+ rb.render(root,'p2',{},()=>false);assert.doesNotMatch(root.innerHTML,/Restá antes/);
 });

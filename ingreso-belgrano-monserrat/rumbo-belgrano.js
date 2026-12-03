@@ -802,24 +802,58 @@
     const pos=d.type==='right'?[[47,45],[60,119],[185,119]]:[[125,43],[72,116],[181,116]];
     return '<figure class="rb-diagram"><svg viewBox="0 0 256 152" role="img" aria-label="Esquema de los lados y ángulos indicados en la consigna"><g stroke="currentColor" fill="none" stroke-width="2.5"><polygon points="'+points+'" fill="currentColor" fill-opacity=".07"/>'+marks+line+'</g><g font-size="12" text-anchor="middle" fill="currentColor">'+d.labels.map((label,i)=>'<text x="'+(d.type==='exterior'&&i===2?220:pos[i][0])+'" y="'+(d.type==='exterior'&&i===2?91:pos[i][1])+'">'+escape(label)+'</text>').join('')+'</g></svg><figcaption>Esquema orientativo, no a escala.</figcaption></figure>';
   }
+  // Student-facing feedback contains no adult diagnostic labels or other profile data.
+  function solutionVisual(t){
+    const frac={
+      'RB26-FRAC-01':[60,5,2,0,'regaladas'],
+      'RB26-FRAC-02':[72,3,1,15,'regalados'],
+      'RB26-MIX-01':[90,5,2,12,'prestadas'],
+      'RB26-MIX-04':[45,3,1,6,'amarillas']
+    }[t.id];
+    if(frac){
+      const [total,parts,selected,added,label]=frac,unit=total/parts,keep=total-selected*unit,isYellow=t.id==='RB26-MIX-04',isSimple=t.id==='RB26-FRAC-01';
+      const result=isSimple?selected*unit:isYellow?selected*unit+added:keep+added;
+      const colors=isYellow||isSimple?['#287a58','#d4dbe4']:['#b85c50','#287a58'];
+      const width=260/parts;
+      const blocks=Array.from({length:parts},(_,i)=>'<rect x="'+(10+i*width)+'" y="27" width="'+(width-3)+'" height="38" rx="4" fill="'+colors[i<selected?0:1]+'"/><text x="'+(10+i*width+(width-3)/2)+'" y="51" text-anchor="middle" font-size="13" font-weight="bold" fill="'+((i<selected||!isYellow&&!isSimple)?'#fff':'#263244')+'">'+unit+'</text>').join('');
+      return '<figure class="rb-explain-visual"><svg viewBox="0 0 280 112" role="img" aria-label="'+escape(total+' en '+parts+' partes de '+unit+'. '+selected*unit+' '+label+'. Resultado '+result)+'"><text x="140" y="17" text-anchor="middle" fill="currentColor" font-size="13">Total inicial: '+total+'</text>'+blocks+'<text x="140" y="83" text-anchor="middle" font-size="12" fill="currentColor">'+(isSimple?selected*unit+' regaladas':isYellow?selected*unit+' amarillas + '+added:keep+' conservadas + '+added+' nuevas')+'</text><text x="140" y="103" text-anchor="middle" font-weight="bold" font-size="14" fill="currentColor">Resultado: '+result+'</text></svg><figcaption>Cada bloque representa una parte igual del total. '+escape(selected*unit+' '+label+'.')+'</figcaption></figure>';
+    }
+    const labels={'RB26-GEO-01':['?','?','?'],'RB26-GEO-02':['60°','60°','60°'],'RB26-GEO-03':['50°','65°','65°']}[t.id];
+    if(labels)return diagram({...t,diagram:{...t.diagram,labels}})+'<p class="rb-check">Comprobación: '+(t.id==='RB26-GEO-03'?'50° + 65° + 65° = 180°':t.id==='RB26-GEO-02'?'60° + 60° + 60° = 180°':'Los tres ángulos juntos forman un ángulo llano de 180°.')+'</p>';
+    const flow={'RB26-MIX-02':['21 m de perímetro','− 1 m de entrada','20 m de cerca'],'RB26-MIX-03':['$900 iniciales','− $451 de libros = $449','− $80 de transporte = $369'],'RB26-MIX-05':['8:40','+ 60 min → 9:40','+ 20 min → 10:00','+ 15 min → 10:15']}[t.id];
+    return flow?'<div class="rb-explain-flow" aria-label="Procedimiento visual">'+flow.map(x=>'<span>'+escape(x)+'</span>').join('<span aria-hidden="true" class="rb-arrow">↓</span>')+'</div>':'';
+  }
+  function studentFeedback(t,r,review){
+    const f=review?.feedback;
+    const answer=Array.isArray(r.answer)?r.answer.join(' · '):r.answer;
+    return '<div class="rb-solution"><strong>Tu respuesta</strong><p>'+escape(answer)+'</p></div>'+
+      (f&&typeof f==='object'?'<section class="rb-personal-feedback"><h4>Lo que hiciste bien</h4><p>'+escape(f.good)+'</p><h4>Para seguir aprendiendo</h4><p>'+escape(f.improve)+'</p><h4>Una forma de resolverlo</h4>'+solutionVisual(t)+(Array.isArray(f.steps)?'<ol>'+f.steps.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ol>':'<p>'+escape(t.solution)+'</p>')+'</section>':
+      '<div class="rb-solution"><strong>'+(t.format==='open'?'Qué revisar':'Una forma de resolverlo')+'</strong>'+solutionVisual(t)+'<p>'+escape(t.solution)+'</p></div>');
+  }
   function render(root,pid,profile,commit,now=Date.now()){
     if(!root)return;
     if(!['p1','p2'].includes(pid)||!profile){reset(root);root.innerHTML='<p class="panel">Elegí un perfil individual para trabajar a tu ritmo.</p>';return;}
-    if(!workspace||workspace.pid!==pid)workspace={pid,group:null,taskId:null,step:0,drafts:Object.create(null),feedback:null};
+    if(!workspace||workspace.pid!==pid)workspace={pid,group:null,taskId:null,step:0,drafts:Object.create(null),feedback:null,showReviews:false};
     const w=workspace;
     const current=()=>byId.get(w.taskId);
     const draft=()=>w.drafts[w.taskId]||(w.drafts[w.taskId]={startedAt:Date.now()});
     function start(group){
       if(!groups.some(g=>g.id===group))return;
-      const t=nextTask(group,profile,now);w.group=group;w.taskId=t?.id||null;w.step=0;w.feedback=null;draw();
+      const t=nextTask(group,profile,now);w.group=group;w.taskId=t?.id||null;w.step=0;w.feedback=null;w.showReviews=false;draw();
     }
     function draw(){
       const t=current();
+      if(w.showReviews&&!t){
+        const rows=Object.values(records(profile)).filter(r=>byId.has(r.id)).sort((a,b)=>b.at-a.at);
+        root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button('home','← Volver al recorrido')+'</div><h3>Mis devoluciones</h3><p>Volvé a leer lo que resolviste, sin repetir actividades.</p>'+
+          (rows.length?rows.map(r=>{const task=byId.get(r.id),review=readPath(profile).reviews?.[r.id];return '<details class="rb-report-row"><summary>'+escape(task.prompt)+'</summary>'+studentFeedback(task,r,review)+'</details>';}).join(''):'<p>Tus devoluciones aparecerán después de guardar una actividad.</p>')+'</article>';
+        return;
+      }
       if(!t){
         const rec=recommend(pid,profile,now);
         const recGroup=groups.find(g=>g.id===rec);
         root.innerHTML='<div class="rb-recommend"><p class="eyebrow">Tu recorrido de hoy</p><h3>'+(recGroup?'Una propuesta para hoy: '+escape(recGroup.title):'¡Buen trabajo!')+'</h3><p>'+(recGroup?'Elegí uno o dos momentos cortos de práctica. Podés alternar con Lengua y parar cuando lo necesites.':'Ya recorriste las actividades disponibles. Podés consultar Temas o hacer un simulacro.')+'</p>'+(recGroup?button('start','Empezar práctica sugerida',rec,true):'')+'</div>'+
-          '<div class="rb-grid">'+groups.map(g=>{
+          '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+'</div><div class="rb-grid">'+groups.map(g=>{
             const next=nextTask(g.id,profile,now);
             return '<article class="rb-card"><span class="rb-icon" aria-hidden="true">'+escape(g.icon)+'</span><h3>'+escape(g.title)+'</h3><p>'+escape(g.desc)+'</p>'+
               button('start',next?'Practicar':g.id==='ret'?'Disponible más adelante':'Actividad realizada',g.id,false,!next)+'</article>';
@@ -831,7 +865,7 @@
       if(rec){
         const msg=rec.correct===null?'Texto guardado para leer en familia.':rec.correct?'¡Bien resuelto!':'Guardaste tu intento. Revisá el procedimiento y comparalo con tu forma de resolver.';
         root.innerHTML='<article class="rb-work"><p class="eyebrow">Devolución</p><h3>'+escape(msg)+'</h3><p>'+escape(t.prompt)+'</p>'+diagram(t)+
-          '<div class="rb-solution"><strong>'+ (t.format==='open'?'Qué revisar':'Una forma de resolverlo')+'</strong><p>'+escape(t.solution)+'</p></div><p>Tu respuesta quedó guardada. No necesitás volver a hacer este ejercicio.</p><div class="rb-actions">'+button('home','Volver al recorrido')+button('next','Otro problema',t.group,true,!nextTask(t.group,profile,now))+'</div></article>';
+          studentFeedback(t,rec,readPath(profile).reviews?.[t.id])+'<p>Tu respuesta quedó guardada. No necesitás volver a hacer este ejercicio.</p><div class="rb-actions">'+button('home','Volver al recorrido')+button('next','Otro problema',t.group,true,!nextTask(t.group,profile,now))+'</div></article>';
         return;
       }
       const d=draft(),guided=t.mode==='guiada'&&t.group!=='lang',pre=guided&&w.step<3;
@@ -861,7 +895,8 @@
       const el=e.target?.closest?.('[data-rb-action]');if(!el||el.disabled)return;
       const action=el.dataset.rbAction,value=el.dataset.rbValue;
       if(action==='start'||action==='next')return start(value);
-      if(action==='home'){w.taskId=null;w.group=null;w.feedback=null;draw();return;}
+      if(action==='reviews'){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=true;draw();return;}
+      if(action==='home'){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=false;draw();return;}
       const t=current();if(!t||records(profile)[t.id]||w.feedback)return;
       const d=draft();
       if(action==='hint'&&t.mode!=='autonoma'&&t.hint){d.hintUsed=true;draw();return;}
@@ -907,7 +942,7 @@
     root.onclick=e=>{
       const button=e.target?.closest?.('[data-rb-save-review]');if(!button)return;
       const id=button.dataset.rbSaveReview,row=button.closest('[data-rb-review-row]');if(!row||!records(profile)[id])return;
-      const review={at:Date.now()};for(const key of ['comprehension','strategy','calculation']){const v=row.querySelector('[data-rb-review="'+key+'"]')?.value;review[key]=reviewValues.includes(v)?v:'sin_evidencia';}
+      const previous=path.reviews?.[id];const review={at:Date.now(),...(previous?.feedback?{feedback:previous.feedback}:{})};for(const key of ['comprehension','strategy','calculation']){const v=row.querySelector('[data-rb-review="'+key+'"]')?.value;review[key]=reviewValues.includes(v)?v:'sin_evidencia';}
       review.note=String(row.querySelector('[data-rb-review="note"]')?.value||'').slice(0,1000);
       const status=row.querySelector('[data-rb-review-status]');
       if(commit('review',id,review)===true){if(status)status.textContent=' Revisión guardada.';}else if(status)status.textContent=' No se pudo guardar.';
