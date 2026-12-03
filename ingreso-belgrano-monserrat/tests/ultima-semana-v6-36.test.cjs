@@ -12,7 +12,7 @@ const bank=JSON.parse(read('data/desafios-modelo.json'));
 const html=read('index.html');
 
 test('calendario 24–30, dos perfiles, materiales imprimibles y versión coherente',()=>{
-  assert.match(html,/app-version" content="6\.54\.1"/);
+  assert.match(html,/app-version" content="6\.55\.0"/);
   for(const date of ['2026-11-24','2026-11-25','2026-11-26','2026-11-27','2026-11-28','2026-11-29','2026-11-30'])
     assert.ok(html.includes('value="'+date+'"'),date);
   assert.match(html,/id="week-plan-content"/);
@@ -24,7 +24,7 @@ test('calendario 24–30, dos perfiles, materiales imprimibles y versión cohere
   const sw=read('sw.js');
   for(const file of ['simulacro-final-matematica.html','simulacro-final-lengua.html'])
     assert.ok(sw.includes("'./"+file+"'"),file);
-  assert.ok(sw.includes("const VERSION='6.54.1'"));
+  assert.ok(sw.includes("const VERSION='6.55.0'"));
   for(const file of ['simulacro-final-matematica.html','simulacro-final-lengua.html']){
     const body=read(file);
     assert.match(body,/60 minutos/);
@@ -158,7 +158,7 @@ function engineHarness(){
   const document={
     getElementById:id=>id==='fraction-challenge-dialog'?dialog:
       id==='fraction-challenge-content'?surface:node(id),
-    querySelector:sel=>sel==='meta[name="app-version"]'?{content:'6.54.1'}:null
+    querySelector:sel=>sel==='meta[name="app-version"]'?{content:'6.55.0'}:null
   };
   const window={};
   const fetch=async()=>({ok:true,json:async()=>bank});
