@@ -9,7 +9,7 @@ test('41 problemas nuevos; distribución 12 guiados, 12 parciales, 17 autónomos
  assert.deepEqual(['guiada','parcial','autonoma'].map(m=>math.filter(t=>t.mode===m).length),[12,12,17]);
  assert.equal(rb.tasks.filter(t=>t.group==='ret').length,7);
  assert.equal(rb.tasks.filter(t=>t.group==='lang').length,4);
- assert.equal(new Set(rb.tasks.map(t=>t.id)).size,52);
+ assert.equal(new Set(rb.tasks.map(t=>t.id)).size,65);
  for(const t of rb.tasks.filter(t=>t.anchor))assert.ok(rb.byId.has(t.anchor));
 });
 test('corrector numérico y de dos magnitudes, coma decimal, respuestas erróneas y textos sin calificación automática',()=>{
@@ -48,7 +48,7 @@ test('navegación, guardado, privacidad de modo conjunto, simulacros y versión'
  assert.match(html,/id="belgrano-family-report"/);assert.match(html,/id="week-plan-content"/);
  assert.match(app,/activeMode!==pid\|\|!\['p1','p2'\]/);
  assert.match(app,/profile\.belgranoPath\|\|=/);assert.match(read('ui-v6-4.js'),/IngresoBelgrano\.mergePaths/);
- assert.match(html,/rumbo-belgrano\.js\?v=6\.53\.1/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.53\.1/);
+ assert.match(html,/rumbo-belgrano\.js\?v=6\.54\.0/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.54\.0/);
  new vm.Script(app);new vm.Script(read('rumbo-belgrano.js'));new vm.Script(read('ui-v6-4.js'));
  const root={innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_where,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
  const p={belgranoPath:{answers:{},reviews:{}}};
@@ -77,4 +77,24 @@ test('devoluciones privadas, accesibles sin repetir, con explicaciones visuales 
  assert.match(root.innerHTML,/Bien &lt;script&gt;/);assert.doesNotMatch(root.innerHTML,/SOLO_ADULTOS/);
  assert.equal(p.belgranoPath.answers[id].answer,'39');
  rb.render(root,'p2',{},()=>false);assert.doesNotMatch(root.innerHTML,/Restá antes/);
+});
+
+test('taller y simulacros abiertos sin nota automática, con respuesta íntegra y reescritura separada',()=>{
+ const exam=rb.byId.get('SA26-BL-01'),story=rb.byId.get('TE26-03');
+ for(const t of rb.tasks.filter(t=>t.group==='exam')){
+  assert.equal(t.format,'open');assert.equal(t.questions.reduce((s,q)=>s+q.points,0),100);
+  assert.ok(t.questions.every(q=>!q.options&&!q.expected));
+ }
+ const r=rb.makeRecord(exam,{q0:'Mi respuesta escrita',startedAt:1},20);
+ assert.equal(r.correct,null);assert.equal(r.responses[0].answer,'Mi respuesta escrita');assert.equal(r.responses[1].answer,'');
+ assert.match(r.answer,/Sin responder/);assert.equal(rb.makeRecord(exam,{},20),null);
+ assert.equal(rb.makeRecord(story,{answer:'Mi historia completa'},20).correct,null);
+ const p={belgranoPath:{answers:{},reviews:{}}};
+ const root={dataset:{openExam:'belgrano-lengua'},innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_w,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
+ rb.reset(root);rb.render(root,'p1',p,(kind,id,v)=>{p.belgranoPath.answers[id]=v;return true;});
+ assert.match(root.innerHTML,/Belgrano · Lengua · narración/);assert.doesNotMatch(root.innerHTML,/Monserrat · Lengua/);
+ const click=(action,value='')=>root.onclick({target:{closest:()=>({dataset:{rbAction:action,rbValue:value},disabled:false})}});
+ click('written',exam.id);assert.match(root.innerHTML,/textarea/);assert.doesNotMatch(root.innerHTML,/type="radio"/);
+ root.oninput({target:{dataset:{rbField:'q0'},value:'Respuesta libre'}});click('submit',exam.id);
+ assert.equal(p.belgranoPath.answers[exam.id].correct,null);assert.match(root.innerHTML,/espera una devolución/);
 });

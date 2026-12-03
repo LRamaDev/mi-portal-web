@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.53.1';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.54.0';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.53.1').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.54.0').catch(() => {});
   }
 
   function bindUI() {
@@ -96,7 +96,13 @@
     // no dependen de la ubicación de las tarjetas ni de que bindUI llegue hasta aquí.
     $('#start-diagnostic').addEventListener('click', () => startSession({ type: 'diagnostico', area: 'all', origin: 'manual' }));
     $$('[data-practice]').forEach(btn => btn.addEventListener('click', () => startSession({ type: 'practica', area: btn.dataset.practice, origin: 'manual' })));
-    $$('[data-sim-school]').forEach(btn => btn.addEventListener('click', () => startSession({ type: 'simulacro', area: btn.dataset.simArea, school: btn.dataset.simSchool, origin: 'simulacro' })));
+    function openWrittenExam(school,area){
+      if(!['p1','p2'].includes(activeMode)){toast('Elegí un perfil individual para realizar el simulacro.');return;}
+      const host=$('#belgrano-path-content');if(!host)return;
+      host.dataset.openExam=school+'-'+area;navigate('belgrano');
+    }
+    document.addEventListener('ingreso:open-written-exam',event=>openWrittenExam(event.detail?.school,event.detail?.area));
+    $('[data-sim-school]').forEach(btn=>btn.addEventListener('click',()=>openWrittenExam(btn.dataset.simSchool,btn.dataset.simArea)));
     $$('[data-skill-filter]').forEach(btn => btn.addEventListener('click', () => {
       $$('[data-skill-filter]').forEach(x => x.classList.remove('active'));
       btn.classList.add('active');

@@ -21,3 +21,5 @@
 
 /* Devoluciones: explicación visual y lectura de resoluciones guardadas. */
 .rb-review-entry{margin:12px 0 18px}.rb-personal-feedback{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.rb-personal-feedback h4{margin:12px 0 6px}.rb-personal-feedback p{margin:6px 0 12px}.rb-personal-feedback li{margin:8px 0}.rb-explain-visual{max-width:420px;margin:16px auto;color:var(--ink);text-align:center}.rb-explain-visual svg{display:block;width:100%;height:auto}.rb-explain-visual figcaption{font-size:.85rem;color:var(--muted)}.rb-explain-flow{display:grid;justify-items:center;gap:6px;margin:12px 0}.rb-explain-flow span:not(.rb-arrow){padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:9px;font-weight:700}.rb-arrow{color:var(--muted)}.rb-check{text-align:center;font-weight:650}
+
+.rb-review-entry{display:flex;flex-wrap:wrap;gap:10px}.rb-written{white-space:pre-wrap;overflow-wrap:anywhere}.rb-exam-question{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.rb-work .rb-card{margin:12px 0}.rb-open-responses h4{margin:14px 0 4px}.rb-work textarea{line-height:1.55}
