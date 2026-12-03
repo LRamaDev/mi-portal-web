@@ -1166,11 +1166,12 @@
   }
   function makeRecord(t,draft,now=Date.now()){
     if(t.questions){
-      const responses=t.questions.map((q,i)=>({prompt:q.prompt,source:q.source||'',points:q.points,answer:String(draft['q'+i]||'').trim().slice(0,12000)}));
-      if(!responses.some(r=>r.answer))return null;
-      return {id:t.id,group:t.group,at:now,mode:'autonoma',school:t.school,area:t.area,answer:responses.map((r,i)=>(i+1)+'. '+r.prompt+'\n'+(r.answer||'[Sin responder]')).join('\n\n'),responses,correct:null,autonomous:true,hintUsed:false,reasoning:{},durationMs:Math.max(0,now-Number(draft.startedAt||now)),reviewPending:true};
+      const responses=t.questions.map((q,i)=>({prompt:q.prompt,source:q.source||'',points:q.points,answer:String(draft['q'+i]||'').slice(0,12000)}));
+      if(!responses.some(r=>r.answer.trim()))return null;
+      return {id:t.id,group:t.group,at:now,mode:'autonoma',school:t.school,area:t.area,answer:responses.map((r,i)=>(i+1)+'. '+r.prompt+'\n'+(r.answer.trim()?r.answer:'[Sin responder]')).join('\n\n'),responses,correct:null,autonomous:true,hintUsed:false,reasoning:{},durationMs:Math.max(0,now-Number(draft.startedAt||now)),reviewPending:true};
     }
-    const answer=t.format==='pair'?[draft.answer||'',draft.answer2||'']:String(draft.answer??'').trim().slice(0,12000);
+    const raw=String(draft.answer??'').slice(0,12000);
+    const answer=t.format==='pair'?[draft.answer||'',draft.answer2||'']:t.group==='writer'?raw:raw.trim();
     const result=evaluate(t,answer);
     if(!result.valid)return null;
     const text=k=>String(draft[k]??'').trim().slice(0,1200);
@@ -1236,10 +1237,12 @@
     ['Conectores y verbos','Alterná luego, mientras, sin embargo, porque, por eso. Mantené el narrador y los tiempos verbales.'],
     ['Revisá','Leé en voz baja, buscá repeticiones, tildes, mayúsculas y signos. En papel, comprobá sangría, letra y renglones.']
   ];
+  const writingChecks=['Volví a leer la consigna y cumplí los pedidos.','El título, si lo piden, se relaciona con la historia.','El conflicto y el desenlace tienen sentido.','Mantuve el narrador y los tiempos verbales.','Usé conectores y recursos expresivos pertinentes.','Revisé diálogos y signos según la consigna.','Busqué repeticiones, tildes y errores ortográficos.','Comprobé los renglones y la presentación en el cuaderno.'];
+  function checklistHtml(d){return '<details class="rb-report-row"><summary>Antes de entregar: revisá tu texto</summary><div class="rb-options">'+writingChecks.map((label,i)=>'<label><input type="checkbox" data-rb-field="check'+i+'"'+(d['check'+i]?' checked':'')+'> '+escape(label)+'</label>').join('')+'</div><p><small>Es una guía de revisión; no suma ni resta puntos.</small></p></details>';}
   function tipsHtml(){return '<div class="rb-personal-feedback">'+writingTips.map(([title,body])=>'<h4>'+escape(title)+'</h4><p>'+escape(body)+'</p>').join('')+'</div>';}
   function openAnswerHtml(t,r){
     if(!t.questions)return '<p class="rb-written">'+escape(r.answer)+'</p>';
-    return r.responses?.length?'<div class="rb-open-responses">'+r.responses.map((q,i)=>'<h4>'+escape((i+1)+'. '+q.prompt)+'</h4><p class="rb-written">'+escape(q.answer||'Sin responder')+'</p>').join('')+'</div>':'<p class="rb-written">'+escape(r.answer)+'</p>';
+    return r.responses?.length?'<div class="rb-open-responses">'+r.responses.map((q,i)=>'<h4>'+escape((i+1)+'. '+q.prompt)+'</h4><p class="rb-written">'+escape(q.answer?.trim()?q.answer:'Sin responder')+'</p>').join('')+'</div>':'<p class="rb-written">'+escape(r.answer)+'</p>';
   }
   function studentWritten(t,r,review){
     const f=review?.feedback;
@@ -1315,8 +1318,8 @@
         const fields=t.questions?t.questions.map((q,i)=>'<section class="rb-exam-question"><h4>'+escape((i+1)+'. '+q.prompt)+'</h4>'+(q.source?'<blockquote class="rb-reading">'+escape(q.source)+'</blockquote>':'')+'<label class="rb-field">Tu respuesta<textarea rows="'+(q.points>=30?'14':'4')+'" maxlength="12000" data-rb-field="q'+i+'">'+escape(d['q'+i]||'')+'</textarea></label></section>').join(''):'<label class="rb-field">Tu texto (incluí el título si se pide)<textarea rows="16" maxlength="12000" data-rb-field="answer">'+escape(d.answer||'')+'</textarea></label>';
         root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button(t.group==='writer'?'writer':'exams','← Volver a las actividades')+'</div><h3>'+escape(t.title)+'</h3><p>'+escape(t.prompt)+'</p>'+(t.source?'<blockquote class="rb-reading">'+escape(t.source)+'</blockquote>':'')+
           (t.guided?'<details class="rb-report-row"><summary>Antes de escribir: organizá las ideas</summary><p>¿Quién protagoniza la historia? ¿Qué problema aparece? ¿Qué hace para resolverlo? ¿Cómo termina?</p>'+tipsHtml()+'</details>':'')+
-          (prior?'<details class="rb-report-row"><summary>Mi primera versión y devolución</summary>'+studentWritten(byId.get(t.rewriteOf),prior,readPath(profile).reviews?.[t.rewriteOf])+'</details>':'')+
-          fields+'<p class="rb-error" role="status"></p>'+button('submit',t.group==='exam'?'Entregar simulacro':'Guardar texto',t.id,true)+'<p><small>'+ (t.questions?'Las respuestas en blanco quedarán registradas como tales.':'La cantidad de renglones se comprueba en el cuaderno; el ancho de pantalla puede variar.')+' Tu texto queda guardado al entregar. Si volvés sin entregar, se conserva mientras sigas en este perfil y sesión.</small></p></article>';
+          (prior?'<details class="rb-report-row"><summary>Consigna original, primera versión y devolución</summary><p>'+escape(byId.get(t.rewriteOf).prompt)+'</p>'+(byId.get(t.rewriteOf).source?'<blockquote class="rb-reading">'+escape(byId.get(t.rewriteOf).source)+'</blockquote>':'')+studentWritten(byId.get(t.rewriteOf),prior,readPath(profile).reviews?.[t.rewriteOf])+'</details>':'')+
+          fields+(t.group==='writer'?checklistHtml(d):'')+'<p class="rb-error" role="status"></p>'+button('submit',t.group==='exam'?'Entregar simulacro':'Guardar texto',t.id,true)+'<p><small>'+ (t.questions?'Las respuestas en blanco quedarán registradas como tales.':'La cantidad de renglones se comprueba en el cuaderno; el ancho de pantalla puede variar.')+' Tu texto queda guardado al entregar. Si volvés sin entregar, se conserva mientras sigas en este perfil y sesión.</small></p></article>';
         return;
       }
       const field=(key,label,large=false)=>'<label class="rb-field">'+escape(label)+(large?'<textarea data-rb-field="'+key+'" rows="4" maxlength="1200" placeholder="Escribí con tus palabras">'+escape(d[key]||'')+'</textarea>':'<input data-rb-field="'+key+'" inputmode="decimal" type="text" autocomplete="off" maxlength="40" value="'+escape(d[key]||'')+'">')+'</label>';
@@ -1339,7 +1342,7 @@
         (t.mode!=='autonoma'&&t.hint&&!d.hintUsed?button('hint','Dame una pista'):'')+
         button(pre?'step':'submit',pre?'Siguiente':t.format==='open'?'Guardar texto':'Comprobar',t.id,true)+'</div><small>Podés parar cuando quieras. El trabajo guardado se conserva.</small></article>';
     }
-    function input(e){const el=e.target;if(!el?.dataset?.rbField||!current()||records(profile)[w.taskId])return;draft()[el.dataset.rbField]=el.value;}
+    function input(e){const el=e.target;if(!el?.dataset?.rbField||!current()||records(profile)[w.taskId])return;draft()[el.dataset.rbField]=el.type==='checkbox'?el.checked:el.value;}
     root.oninput=input;root.onchange=input;
     root.onclick=e=>{
       const el=e.target?.closest?.('[data-rb-action]');if(!el||el.disabled)return;
