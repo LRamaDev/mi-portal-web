@@ -43,16 +43,16 @@
     const panel = $('.exam-panel');
     if (!panel) return;
     const heading = panel.querySelector('h3');
-    if (heading) heading.textContent = 'Simulacros completos · 100 puntos';
+    if (heading) heading.textContent = 'Simulacros escritos · revisión posterior';
     const top = panel.querySelector('.panel-heading > div');
     if (top && !top.querySelector('.full-sim-note')) {
       const p = document.createElement('p');
       p.className = 'full-sim-note';
-      p.textContent = 'Sin pistas · corrección al final · estructura diferenciada por colegio y materia.';
+      p.textContent = 'Sin opciones ni pistas · respuestas escritas · revisión pedagógica posterior.';
       top.appendChild(p);
     }
     $$('.exam-button', panel).forEach(button => {
-      button.title = 'Simulacro completo sobre 100 puntos';
+      button.title = 'Simulacro escrito con consignas abiertas';
     });
   }
 
@@ -67,8 +67,7 @@
     if (activeMode === 'together') return toast('El simulacro completo es individual. Entrá con uno de los dos perfiles.');
 
     try {
-      await ensureBank();
-      openIntro(button.dataset.simSchool, button.dataset.simArea);
+      document.dispatchEvent(new CustomEvent('ingreso:open-written-exam',{detail:{school:button.dataset.simSchool,area:button.dataset.simArea}}));
     } catch (error) {
       console.error('[Simulacros] No se pudo preparar el examen', error);
       toast('No se pudo preparar el simulacro. Recargá la página.');

@@ -67,7 +67,7 @@ function engineHarness(){
   const surface={innerHTML:'',querySelector:node,querySelectorAll(){return [];}};
   const document={
     getElementById:key=>key==='fraction-challenge-dialog'?dialog:key==='fraction-challenge-content'?surface:node(key),
-    querySelector:key=>key==='meta[name="app-version"]'?{content:'6.53.1'}:null
+    querySelector:key=>key==='meta[name="app-version"]'?{content:'6.54.0'}:null
   };
   const source={
     './data/desafios-finales.json':bank,
@@ -198,10 +198,10 @@ test('las respuestas se conservan por perfil y no se califican automáticamente 
   assert.equal(t.profiles().p2.finalResponses,undefined,'no cross-profile writes');
 });
 test('versión publicada y caché contienen el nuevo banco sin reiniciar los datos',()=>{
-  assert.match(read('index.html'),/app-version" content="6\.53\.1"/);
+  assert.match(read('index.html'),/app-version" content="6\.54\.0"/);
   assert.match(read('index.html'),/id="final-family-work"/);
-  assert.ok(read('sw.js').includes('desafios-finales.json?v=6.53.1'));
-  assert.ok(read('sw.js').includes("const VERSION='6.53.1'"));
+  assert.ok(read('sw.js').includes('desafios-finales.json?v=6.54.0'));
+  assert.ok(read('sw.js').includes("const VERSION='6.54.0'"));
   new vm.Script(app);
   new vm.Script(engine);
 });

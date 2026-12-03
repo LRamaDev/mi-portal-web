@@ -734,6 +734,405 @@
     "anchor": "RB26-MIX-06"
   }
 ];
+  // Consignas originales de entrenamiento: respuestas abiertas, sin calificación automática.
+  const writerTasks=[
+  {
+    "id": "TE26-01",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Reescribí este fragmento en 4 a 6 oraciones. Evitá repetir «la niña» y «después», agregá una comparación y una imagen sensorial. Conservá los hechos.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "source": "La niña llegó a la plaza. Después la niña vio una caja. Después la niña abrió la caja. La niña escuchó un ruido y se asustó.",
+    "title": "Mejorá una historia"
+  },
+  {
+    "id": "TE26-02",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Escribí un diálogo breve de dos intervenciones entre dos personajes que encuentran una llave. Usá dos puntos y comillas dobles rectas, signos de interrogación o admiración y verbos de habla. Agregá una oración del narrador.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "title": "Diálogos que cuentan"
+  },
+  {
+    "id": "TE26-03",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Continuá el inicio con un conflicto y una resolución. Escribí un título, 12 a 15 renglones de cuaderno, al menos una comparación y una imagen sensorial. No incluyas diálogo. Mantené la tercera persona y el tiempo pasado.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "source": "Al terminar las clases, Emilia encontró un pequeño sobre debajo de un banco. No tenía nombre, pero adentro había un dibujo del patio y una cruz roja junto al árbol más antiguo. La escuela estaba a punto de cerrar.",
+    "title": "Historia 1 · con orientación",
+    "guided": true
+  },
+  {
+    "id": "TE26-04",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Reescribí la Historia 1 después de leer la devolución. Conservá lo que funciona, mejorá los aspectos señalados y revisá todos los requisitos de la consigna original.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "title": "Historia 1 · segunda versión",
+    "rewriteOf": "TE26-03"
+  },
+  {
+    "id": "TE26-05",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Inventá una historia a partir de esta situación. Incluí título, inicio, nudo y desenlace; 12 a 15 renglones de cuaderno; un diálogo con dos puntos y comillas dobles; una personificación y una comparación. Conservá el narrador y los tiempos verbales.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "source": "Dos amigos llegan a una biblioteca justo cuando todas las luces se apagan. Desde un estante se escucha un sonido inesperado.",
+    "title": "Historia 2 · recursos y diálogo"
+  },
+  {
+    "id": "TE26-06",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Reescribí la Historia 2 después de leer la devolución. Mejorá los aspectos señalados sin perder tu propia voz. Conservá los requisitos originales.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "title": "Historia 2 · segunda versión",
+    "rewriteOf": "TE26-05"
+  },
+  {
+    "id": "TE26-07",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Escribí una historia completa en 12 a 15 renglones de cuaderno a partir de la situación dada. Incluí título, un conflicto que se resuelva, dos recursos expresivos diferentes y un diálogo breve. Mantené la coherencia. Hacelo sin consultar los consejos durante la escritura.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "source": "En el colectivo de regreso a casa, una chica descubre que alguien dejó una mochila. En un bolsillo sobresale una fotografía de un lugar que ella conoce.",
+    "title": "Historia 3 · por tu cuenta",
+    "examLike": true
+  },
+  {
+    "id": "TE26-08",
+    "group": "writer",
+    "mode": "autonoma",
+    "prompt": "Reescribí la Historia 3 aplicando la devolución. Revisá el título, el conflicto, el desenlace, los recursos expresivos, la puntuación y la ortografía.",
+    "expected": null,
+    "format": "open",
+    "solution": "Tu texto será leído y revisado. No existe una única respuesta válida.",
+    "hint": "",
+    "title": "Historia 3 · segunda versión",
+    "rewriteOf": "TE26-07"
+  }
+];
+  const openExams=[
+  {
+    "id": "SA26-BL-01",
+    "group": "exam",
+    "mode": "autonoma",
+    "format": "open",
+    "expected": null,
+    "prompt": "Resolvé todas las consignas con tus propias palabras y cuentas. Podés dejar una respuesta en blanco si no la sabés. No recibirás pistas ni una nota automática.",
+    "solution": "Simulacro entregado para revisión pedagógica. La distribución de puntos es orientativa, no oficial.",
+    "hint": "",
+    "school": "belgrano",
+    "area": "lengua",
+    "title": "Belgrano · Lengua · narración",
+    "questions": [
+      {
+        "prompt": "Explicá qué problema encontraron Bruno y Mora y cómo actuaron.",
+        "points": 8,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "¿Por qué volvieron orgullosos? Justificá tu respuesta con una acción del relato.",
+        "points": 8,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Indicá el tipo de texto, la trama predominante y la función del lenguaje. Justificá una de tus respuestas.",
+        "points": 6,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Transcribí la comparación del relato y explicá qué elementos relaciona.",
+        "points": 6,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Identificá a quiénes se refiere «juntos» y qué relación expresa «aunque».",
+        "points": 6,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Transcribí un verbo en pretérito perfecto simple y otro en imperfecto. Explicá la diferencia de uso en el relato.",
+        "points": 6,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Corregí y reescribí: «El sabado bruno recojio las macetas y las acomodo con su amiga». Explicá dos correcciones.",
+        "points": 10
+      },
+      {
+        "prompt": "Clasificá por acentuación: árbol, encontró, sábado, ciudad. Explicá dos tildes.",
+        "points": 6
+      },
+      {
+        "prompt": "Escribí una oración bimembre y una unimembre relacionadas con el relato. Identificá el sujeto y predicado de la bimembre.",
+        "points": 6
+      },
+      {
+        "prompt": "Reescribí sin repetir innecesariamente: «Bruno cuidó el huerto. Bruno regó el huerto. Bruno volvió al huerto al día siguiente».",
+        "points": 8
+      },
+      {
+        "prompt": "Continuá el relato con un nuevo conflicto y una resolución coherente. Escribí un título, entre 12 y 15 renglones en papel (transcribilos completos), un diálogo con dos puntos y comillas dobles rectas, una personificación y una imagen sensorial. Conservá el narrador y el tiempo verbal. Revisá ortografía y puntuación.",
+        "points": 30,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      }
+    ]
+  },
+  {
+    "id": "SA26-BL-02",
+    "group": "exam",
+    "mode": "autonoma",
+    "format": "open",
+    "expected": null,
+    "prompt": "Resolvé todas las consignas con tus propias palabras y cuentas. Podés dejar una respuesta en blanco si no la sabés. No recibirás pistas ni una nota automática.",
+    "solution": "Simulacro entregado para revisión pedagógica. La distribución de puntos es orientativa, no oficial.",
+    "hint": "",
+    "school": "belgrano",
+    "area": "lengua",
+    "title": "Belgrano · Lengua · texto informativo y entrevista",
+    "questions": [
+      {
+        "prompt": "Explicá el tema central y la finalidad del texto.",
+        "points": 10,
+        "source": "En una escuela de Córdoba, un grupo de estudiantes instaló un sistema de recolección de agua de lluvia para regar el patio. La iniciativa comenzó en abril, después de observar que algunas plantas se secaban. Según la docente, el proyecto permitió aprovechar el agua y organizar turnos de cuidado. El próximo mes, las familias participarán de una jornada para ampliar el huerto."
+      },
+      {
+        "prompt": "¿Qué motivó el proyecto? ¿Qué consecuencia tuvo?",
+        "points": 10,
+        "source": "En una escuela de Córdoba, un grupo de estudiantes instaló un sistema de recolección de agua de lluvia para regar el patio. La iniciativa comenzó en abril, después de observar que algunas plantas se secaban. Según la docente, el proyecto permitió aprovechar el agua y organizar turnos de cuidado. El próximo mes, las familias participarán de una jornada para ampliar el huerto."
+      },
+      {
+        "prompt": "Identificá la clase de texto y su función predominante. Justificá.",
+        "points": 8,
+        "source": "En una escuela de Córdoba, un grupo de estudiantes instaló un sistema de recolección de agua de lluvia para regar el patio. La iniciativa comenzó en abril, después de observar que algunas plantas se secaban. Según la docente, el proyecto permitió aprovechar el agua y organizar turnos de cuidado. El próximo mes, las familias participarán de una jornada para ampliar el huerto."
+      },
+      {
+        "prompt": "Escribí un título y una bajada adecuados para el texto.",
+        "points": 8,
+        "source": "En una escuela de Córdoba, un grupo de estudiantes instaló un sistema de recolección de agua de lluvia para regar el patio. La iniciativa comenzó en abril, después de observar que algunas plantas se secaban. Según la docente, el proyecto permitió aprovechar el agua y organizar turnos de cuidado. El próximo mes, las familias participarán de una jornada para ampliar el huerto."
+      },
+      {
+        "prompt": "Transcribí un sustantivo común, un colectivo si lo encontrás (si no, proponé uno) y dos adjetivos. Clasificá los adjetivos.",
+        "points": 8,
+        "source": "En una escuela de Córdoba, un grupo de estudiantes instaló un sistema de recolección de agua de lluvia para regar el patio. La iniciativa comenzó en abril, después de observar que algunas plantas se secaban. Según la docente, el proyecto permitió aprovechar el agua y organizar turnos de cuidado. El próximo mes, las familias participarán de una jornada para ampliar el huerto."
+      },
+      {
+        "prompt": "Identificá dos verbos en pasado y uno en futuro. Escribí sus infinitivos.",
+        "points": 8,
+        "source": "En una escuela de Córdoba, un grupo de estudiantes instaló un sistema de recolección de agua de lluvia para regar el patio. La iniciativa comenzó en abril, después de observar que algunas plantas se secaban. Según la docente, el proyecto permitió aprovechar el agua y organizar turnos de cuidado. El próximo mes, las familias participarán de una jornada para ampliar el huerto."
+      },
+      {
+        "prompt": "Corregí: «Los chicos recojieron agua y despues regaron las plantas del jardin». Explicá dos correcciones.",
+        "points": 8
+      },
+      {
+        "prompt": "Escribí dos oraciones sobre el proyecto, una bimembre y una unimembre.",
+        "points": 10
+      },
+      {
+        "prompt": "Redactá una entrevista breve a la docente: título, presentación y tres preguntas con sus respuestas. Utilizá solo la información del texto, sin inventar datos. Marcá claramente cada intervención.",
+        "points": 30,
+        "source": "En una escuela de Córdoba, un grupo de estudiantes instaló un sistema de recolección de agua de lluvia para regar el patio. La iniciativa comenzó en abril, después de observar que algunas plantas se secaban. Según la docente, el proyecto permitió aprovechar el agua y organizar turnos de cuidado. El próximo mes, las familias participarán de una jornada para ampliar el huerto."
+      }
+    ]
+  },
+  {
+    "id": "SA26-BM-01",
+    "group": "exam",
+    "mode": "autonoma",
+    "format": "open",
+    "expected": null,
+    "prompt": "Resolvé todas las consignas con tus propias palabras y cuentas. Podés dejar una respuesta en blanco si no la sabés. No recibirás pistas ni una nota automática.",
+    "solution": "Simulacro entregado para revisión pedagógica. La distribución de puntos es orientativa, no oficial.",
+    "hint": "",
+    "school": "belgrano",
+    "area": "matematica",
+    "title": "Belgrano · Matemática · problemas abiertos",
+    "questions": [
+      {
+        "prompt": "Una biblioteca tenía 96 libros. Prestó 3/8 y recibió 14 nuevos. ¿Cuántos tiene disponibles? Mostrá las cuentas y qué significa cada resultado.",
+        "points": 12
+      },
+      {
+        "prompt": "Una familia compra 3 paquetes de 1,25 kg de arroz; tenía 2 kg y usa 0,75 kg. ¿Cuánto queda?",
+        "points": 10
+      },
+      {
+        "prompt": "Calculá (48 ÷ 6 + 7) × 4 − 18. Indicá el orden de las operaciones.",
+        "points": 8
+      },
+      {
+        "prompt": "Dos colectivos salen cada 12 y 18 minutos. Si coinciden a las 8:00, ¿a qué hora vuelven a coincidir? Justificá.",
+        "points": 10
+      },
+      {
+        "prompt": "Una caja tiene 24 lápices rojos y 36 azules. Formá la mayor cantidad de paquetes iguales sin sobrantes. ¿Cuántos paquetes y cuántos de cada color?",
+        "points": 10
+      },
+      {
+        "prompt": "Ordená de menor a mayor: 3/4, 0,6, 5/8 y 0,8. Explicá cómo comparaste.",
+        "points": 10
+      },
+      {
+        "prompt": "En un triángulo isósceles el ángulo desigual mide 46°. ¿Cuánto mide cada uno de los otros dos? Explicá.",
+        "points": 10
+      },
+      {
+        "prompt": "Un patio rectangular de 8,5 m por 4 m se cerca dejando 1,5 m de entrada. ¿Cuántos metros de cerca se necesitan?",
+        "points": 10
+      },
+      {
+        "prompt": "Calculá 54° 15′ − 28° 40′. Expresá el resultado en grados y minutos y mostrá el procedimiento.",
+        "points": 10
+      },
+      {
+        "prompt": "Una actividad empieza a las 9:35 y dura 1 hora y 48 minutos. ¿A qué hora termina? Mostrá cómo lo calculaste.",
+        "points": 10
+      }
+    ]
+  },
+  {
+    "id": "SA26-ML-01",
+    "group": "exam",
+    "mode": "autonoma",
+    "format": "open",
+    "expected": null,
+    "prompt": "Resolvé todas las consignas con tus propias palabras y cuentas. Podés dejar una respuesta en blanco si no la sabés. No recibirás pistas ni una nota automática.",
+    "solution": "Simulacro entregado para revisión pedagógica. La distribución de puntos es orientativa, no oficial.",
+    "hint": "",
+    "school": "monserrat",
+    "area": "lengua",
+    "title": "Monserrat · Lengua · narración",
+    "questions": [
+      {
+        "prompt": "Explicá qué problema encontraron Bruno y Mora y cómo actuaron.",
+        "points": 14,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "¿Por qué volvieron orgullosos? Justificá tu respuesta con una acción del relato.",
+        "points": 7,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Indicá el tipo de texto, la trama predominante y la función del lenguaje. Justificá una de tus respuestas.",
+        "points": 5,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Transcribí la comparación del relato y explicá qué elementos relaciona.",
+        "points": 6,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Identificá a quiénes se refiere «juntos» y qué relación expresa «aunque».",
+        "points": 6,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Transcribí un verbo en pretérito perfecto simple y otro en imperfecto. Explicá la diferencia de uso en el relato.",
+        "points": 6,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      },
+      {
+        "prompt": "Corregí y reescribí: «El sabado bruno recojio las macetas y las acomodo con su amiga». Explicá dos correcciones.",
+        "points": 9
+      },
+      {
+        "prompt": "Clasificá por acentuación: árbol, encontró, sábado, ciudad. Explicá dos tildes.",
+        "points": 6
+      },
+      {
+        "prompt": "Escribí una oración bimembre y una unimembre relacionadas con el relato. Identificá el sujeto y predicado de la bimembre.",
+        "points": 6
+      },
+      {
+        "prompt": "Continuá el relato con una complicación y una resolución. Escribí título y 12 a 15 renglones de cuaderno; no uses diálogo; incorporá dos recursos expresivos y transcribí aparte la comparación del texto inicial. Conservá narrador y tiempos verbales.",
+        "points": 35,
+        "source": "El sábado, Bruno llevó al club una caja de semillas para el huerto. Cuando llegó, descubrió que el viento había derribado varias macetas. Aunque tenía poco tiempo, llamó a su amiga Mora y juntos acomodaron las plantas. El sol se escondía detrás de los techos como una moneda de cobre. Al terminar, encontraron un brote intacto y decidieron protegerlo con una botella cortada. Volvieron a casa cansados, pero orgullosos."
+      }
+    ]
+  },
+  {
+    "id": "SA26-MM-01",
+    "group": "exam",
+    "mode": "autonoma",
+    "format": "open",
+    "expected": null,
+    "prompt": "Resolvé todas las consignas con tus propias palabras y cuentas. Podés dejar una respuesta en blanco si no la sabés. No recibirás pistas ni una nota automática.",
+    "solution": "Simulacro entregado para revisión pedagógica. La distribución de puntos es orientativa, no oficial.",
+    "hint": "",
+    "school": "monserrat",
+    "area": "matematica",
+    "title": "Monserrat · Matemática · problemas abiertos",
+    "questions": [
+      {
+        "prompt": "Un álbum contiene 84 figuritas. Se regalan 2/7 y se agregan 9. ¿Cuántas quedan? Explicá.",
+        "points": 12
+      },
+      {
+        "prompt": "Calculá 13/16 en decimal y sumale 0,25. Mostrá las operaciones.",
+        "points": 10
+      },
+      {
+        "prompt": "Una jarra tiene 3,5 L. Se llenan 6 vasos de 0,25 L. ¿Cuántos mililitros quedan?",
+        "points": 10
+      },
+      {
+        "prompt": "Calculá 145,6 ÷ 100 y 12,75 ÷ 5. Explicá cómo ubicás la coma.",
+        "points": 10
+      },
+      {
+        "prompt": "¿Cuáles de estos números son primos? 21, 23, 29, 35. Justificá.",
+        "points": 8
+      },
+      {
+        "prompt": "Calculá 3/4 + 5/8 − 1/2. Simplificá.",
+        "points": 10
+      },
+      {
+        "prompt": "Un triángulo equilátero tiene lados de 7 cm. Calculá su perímetro y cada ángulo interior. Diferenciá las unidades.",
+        "points": 10
+      },
+      {
+        "prompt": "Una circunferencia tiene radio de 4 cm. Calculá su diámetro y longitud usando π = 3,14.",
+        "points": 10
+      },
+      {
+        "prompt": "Sumá 26° 48′ + 17° 35′. Mostrá cómo convertís los minutos.",
+        "points": 10
+      },
+      {
+        "prompt": "Un viaje comienza a las 10:50 y termina a las 13:15. ¿Cuánto dura?",
+        "points": 10
+      }
+    ]
+  }
+];
+  tasks.push(...writerTasks,...openExams);
   const day=86400000,byId=new Map(tasks.map(t=>[t.id,t]));
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const modes={guiada:'Paso a paso',parcial:'Una orientación',autonoma:'Por tu cuenta'};
@@ -742,7 +1141,7 @@
   const records=p=>readPath(p).answers||{};
   const retDue=(t,p,now=Date.now())=>Boolean(t.anchor&&records(p)[t.anchor]&&now-Number(records(p)[t.anchor].at)>=3*day);
   function nextTask(group,p,now=Date.now()){
-    return tasks.find(t=>t.group===group&&!records(p)[t.id]&&(group!=='ret'||retDue(t,p,now)))||null;
+    return tasks.find(t=>t.group===group&&!records(p)[t.id]&&(group!=='ret'||retDue(t,p,now))&&(!t.rewriteOf||(records(p)[t.rewriteOf]&&readPath(p).reviews?.[t.rewriteOf])))||null;
   }
   function recommend(pid,p,now=Date.now()){
     if(nextTask('ret',p,now))return 'ret';
@@ -766,14 +1165,20 @@
     const n=number(answer);return {valid:n!==null,correct:n!==null&&Math.abs(n-t.expected)<1e-8};
   }
   function makeRecord(t,draft,now=Date.now()){
-    const answer=t.format==='pair'?[draft.answer||'',draft.answer2||'']:String(draft.answer??'').trim();
+    if(t.questions){
+      const responses=t.questions.map((q,i)=>({prompt:q.prompt,source:q.source||'',points:q.points,answer:String(draft['q'+i]||'').slice(0,12000)}));
+      if(!responses.some(r=>r.answer.trim()))return null;
+      return {id:t.id,group:t.group,at:now,mode:'autonoma',school:t.school,area:t.area,answer:responses.map((r,i)=>(i+1)+'. '+r.prompt+'\n'+(r.answer.trim()?r.answer:'[Sin responder]')).join('\n\n'),responses,correct:null,autonomous:true,hintUsed:false,reasoning:{},durationMs:Math.max(0,now-Number(draft.startedAt||now)),reviewPending:true};
+    }
+    const raw=String(draft.answer??'').slice(0,12000);
+    const answer=t.format==='pair'?[draft.answer||'',draft.answer2||'']:t.group==='writer'?raw:raw.trim();
     const result=evaluate(t,answer);
     if(!result.valid)return null;
     const text=k=>String(draft[k]??'').trim().slice(0,1200);
-    if(t.mode==='guiada'&&t.group!=='lang'&&(!text('data')||!text('goal')||!text('plan')))return null;
+    if(t.mode==='guiada'&&t.group!=='lang'&&t.group!=='writer'&&(!text('data')||!text('goal')||!text('plan')))return null;
     return {id:t.id,group:t.group,at:now,mode:t.mode,hintUsed:Boolean(draft.hintUsed),answer,
       correct:result.correct,autonomous:t.mode==='autonoma'&&!draft.hintUsed,reasoning:{data:text('data'),goal:text('goal'),plan:text('plan')},
-      durationMs:Math.max(0,now-Number(draft.startedAt||now)),reviewPending:true};
+      durationMs:Math.max(0,now-Number(draft.startedAt||now)),reviewPending:true,...(t.rewriteOf?{rewriteOf:t.rewriteOf}:{} )};
   }
   function mergePaths(local,remote){
     const answers={},reviews={};
@@ -823,7 +1228,29 @@
     const flow={'RB26-MIX-02':['21 m de perímetro','− 1 m de entrada','20 m de cerca'],'RB26-MIX-03':['$900 iniciales','− $451 de libros = $449','− $80 de transporte = $369'],'RB26-MIX-05':['8:40','+ 60 min → 9:40','+ 20 min → 10:00','+ 15 min → 10:15']}[t.id];
     return flow?'<div class="rb-explain-flow" aria-label="Procedimiento visual">'+flow.map(x=>'<span>'+escape(x)+'</span>').join('<span aria-hidden="true" class="rb-arrow">↓</span>')+'</div>':'';
   }
+  const writingTips=[
+    ['Cumplí la consigna','Antes de escribir, marcá extensión, género, recursos, título y si pide o prohíbe diálogo.'],
+    ['Inicio → nudo → desenlace','Quién, dónde y cuándo → qué problema aparece y qué hace el personaje → cómo se resuelve.'],
+    ['Mostrá lo que pasa','En vez de «tenía miedo»: «Su corazón latía como un tambor». Comparación: como un tambor.'],
+    ['Personificación e imágenes sensoriales','«La luna espiaba por la ventana» da una acción humana a la luna. «Olía a tierra mojada» es una imagen olfativa.'],
+    ['Diálogo','Martina preguntó: "¿Quién dejó la llave?". Usá dos puntos y comillas dobles cuando corresponda.'],
+    ['Conectores y verbos','Alterná luego, mientras, sin embargo, porque, por eso. Mantené el narrador y los tiempos verbales.'],
+    ['Revisá','Leé en voz baja, buscá repeticiones, tildes, mayúsculas y signos. En papel, comprobá sangría, letra y renglones.']
+  ];
+  const writingChecks=['Volví a leer la consigna y cumplí los pedidos.','El título, si lo piden, se relaciona con la historia.','El conflicto y el desenlace tienen sentido.','Mantuve el narrador y los tiempos verbales.','Usé conectores y recursos expresivos pertinentes.','Revisé diálogos y signos según la consigna.','Busqué repeticiones, tildes y errores ortográficos.','Comprobé los renglones y la presentación en el cuaderno.'];
+  function checklistHtml(d){return '<details class="rb-report-row"><summary>Antes de entregar: revisá tu texto</summary><div class="rb-options">'+writingChecks.map((label,i)=>'<label><input type="checkbox" data-rb-field="check'+i+'"'+(d['check'+i]?' checked':'')+'> '+escape(label)+'</label>').join('')+'</div><p><small>Es una guía de revisión; no suma ni resta puntos.</small></p></details>';}
+  function tipsHtml(){return '<div class="rb-personal-feedback">'+writingTips.map(([title,body])=>'<h4>'+escape(title)+'</h4><p>'+escape(body)+'</p>').join('')+'</div>';}
+  function openAnswerHtml(t,r){
+    if(!t.questions)return '<p class="rb-written">'+escape(r.answer)+'</p>';
+    return r.responses?.length?'<div class="rb-open-responses">'+r.responses.map((q,i)=>'<h4>'+escape((i+1)+'. '+q.prompt)+'</h4><p class="rb-written">'+escape(q.answer?.trim()?q.answer:'Sin responder')+'</p>').join('')+'</div>':'<p class="rb-written">'+escape(r.answer)+'</p>';
+  }
+  function studentWritten(t,r,review){
+    const f=review?.feedback;
+    return '<div class="rb-solution"><strong>Tu entrega</strong>'+openAnswerHtml(t,r)+'</div>'+
+      (f&&typeof f==='object'?'<section class="rb-personal-feedback"><h4>Lo que hiciste bien</h4><p>'+escape(f.good)+'</p><h4>Para seguir aprendiendo</h4><p>'+escape(f.improve)+'</p>'+(Array.isArray(f.steps)?'<ol>'+f.steps.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ol>':'')+'</section>':'<p>Tu entrega está guardada y espera una devolución. No tiene una nota automática.</p>');
+  }
   function studentFeedback(t,r,review){
+    if(t.group==='writer'||t.group==='exam')return studentWritten(t,r,review);
     const f=review?.feedback;
     const answer=Array.isArray(r.answer)?r.answer.join(' · '):r.answer;
     return '<div class="rb-solution"><strong>Tu respuesta</strong><p>'+escape(answer)+'</p></div>'+
@@ -833,27 +1260,40 @@
   function render(root,pid,profile,commit,now=Date.now()){
     if(!root)return;
     if(!['p1','p2'].includes(pid)||!profile){reset(root);root.innerHTML='<p class="panel">Elegí un perfil individual para trabajar a tu ritmo.</p>';return;}
-    if(!workspace||workspace.pid!==pid)workspace={pid,group:null,taskId:null,step:0,drafts:Object.create(null),feedback:null,showReviews:false};
+    if(!workspace||workspace.pid!==pid)workspace={pid,group:null,taskId:null,step:0,drafts:Object.create(null),feedback:null,showReviews:false,showWriter:false,showExams:false};
     const w=workspace;
+    const requested=root.dataset?.openExam;
+    if(requested){delete root.dataset.openExam;w.taskId=null;w.group=null;w.showReviews=false;w.showWriter=false;w.showExams=true;w.examFilter=requested;}
     const current=()=>byId.get(w.taskId);
     const draft=()=>w.drafts[w.taskId]||(w.drafts[w.taskId]={startedAt:Date.now()});
     function start(group){
       if(!groups.some(g=>g.id===group))return;
-      const t=nextTask(group,profile,now);w.group=group;w.taskId=t?.id||null;w.step=0;w.feedback=null;w.showReviews=false;draw();
+      const t=nextTask(group,profile,now);w.group=group;w.taskId=t?.id||null;w.step=0;w.feedback=null;w.showReviews=false;w.showWriter=false;w.showExams=false;draw();
     }
     function draw(){
       const t=current();
+      if(w.showWriter&&!t){
+        root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button('home','← Volver al recorrido')+'</div><h3>Taller de escritores</h3><p>Aprendé, imaginá, escribí y mejorá. Una historia por vez.</p><details class="rb-report-row"><summary>Secretos de escritura y lista de revisión</summary>'+tipsHtml()+'</details>'+
+          writerTasks.map(task=>{const existing=records(profile)[task.id],locked=task.rewriteOf&&(!records(profile)[task.rewriteOf]||!readPath(profile).reviews?.[task.rewriteOf]);return '<section class="rb-card"><h4>'+escape(task.title)+'</h4><p>'+escape(locked?'Disponible después de la devolución de tu primera versión.':existing?'Tu texto está guardado.':'Prepará tu texto con tus propias palabras.')+'</p>'+button('written',existing?'Leer mi entrega':locked?'Esperando devolución':'Abrir actividad',task.id,false,Boolean(locked))+'</section>';}).join('')+'</article>';
+        return;
+      }
+      if(w.showExams&&!t){
+        const list=openExams.filter(task=>!w.examFilter||task.school+'-'+task.area===w.examFilter);
+        root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button('home','← Volver al recorrido')+'</div><h3>Simulacros abiertos</h3><p>Consignas originales de entrenamiento. Escribí las respuestas, resolvé en papel cuando haga falta y entregá para recibir una devolución. Sin opciones ni nota automática.</p>'+
+          (w.examFilter?button('all-exams','Ver todos los simulacros'):'')+list.map(task=>'<section class="rb-card"><h4>'+escape(task.title)+'</h4><p>'+task.questions.length+' consignas · revisión posterior</p>'+button('written',records(profile)[task.id]?'Leer mi entrega':'Comenzar',task.id,true)+'</section>').join('')+'</article>';
+        return;
+      }
       if(w.showReviews&&!t){
         const rows=Object.values(records(profile)).filter(r=>byId.has(r.id)).sort((a,b)=>b.at-a.at);
         root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button('home','← Volver al recorrido')+'</div><h3>Mis devoluciones</h3><p>Volvé a leer lo que resolviste, sin repetir actividades.</p>'+
-          (rows.length?rows.map(r=>{const task=byId.get(r.id),review=readPath(profile).reviews?.[r.id];return '<details class="rb-report-row"><summary>'+escape(task.prompt)+'</summary>'+studentFeedback(task,r,review)+'</details>';}).join(''):'<p>Tus devoluciones aparecerán después de guardar una actividad.</p>')+'</article>';
+          (rows.length?rows.map(r=>{const task=byId.get(r.id),review=readPath(profile).reviews?.[r.id];return '<details class="rb-report-row"><summary>'+escape(task.title||task.prompt)+'</summary>'+studentFeedback(task,r,review)+'</details>';}).join(''):'<p>Tus devoluciones aparecerán después de guardar una actividad.</p>')+'</article>';
         return;
       }
       if(!t){
         const rec=recommend(pid,profile,now);
         const recGroup=groups.find(g=>g.id===rec);
         root.innerHTML='<div class="rb-recommend"><p class="eyebrow">Tu recorrido de hoy</p><h3>'+(recGroup?'Una propuesta para hoy: '+escape(recGroup.title):'¡Buen trabajo!')+'</h3><p>'+(recGroup?'Elegí uno o dos momentos cortos de práctica. Podés alternar con Lengua y parar cuando lo necesites.':'Ya recorriste las actividades disponibles. Podés consultar Temas o hacer un simulacro.')+'</p>'+(recGroup?button('start','Empezar práctica sugerida',rec,true):'')+'</div>'+
-          '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+'</div><div class="rb-grid">'+groups.map(g=>{
+          '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+button('writer','Taller de escritores')+button('exams','Simulacros abiertos')+'</div><div class="rb-grid">'+groups.map(g=>{
             const next=nextTask(g.id,profile,now);
             return '<article class="rb-card"><span class="rb-icon" aria-hidden="true">'+escape(g.icon)+'</span><h3>'+escape(g.title)+'</h3><p>'+escape(g.desc)+'</p>'+
               button('start',next?'Practicar':g.id==='ret'?'Disponible más adelante':'Actividad realizada',g.id,false,!next)+'</article>';
@@ -862,13 +1302,26 @@
         return;
       }
       const rec=records(profile)[t.id]||w.feedback;
+      if(rec&&(t.group==='writer'||t.group==='exam')){
+        root.innerHTML='<article class="rb-work"><p class="eyebrow">Entrega guardada</p><h3>'+escape(t.title)+'</h3>'+studentWritten(t,rec,readPath(profile).reviews?.[t.id])+button(t.group==='writer'?'writer':'exams','Volver a las actividades')+'</article>';
+        return;
+      }
       if(rec){
         const msg=rec.correct===null?'Texto guardado para leer en familia.':rec.correct?'¡Bien resuelto!':'Guardaste tu intento. Revisá el procedimiento y comparalo con tu forma de resolver.';
         root.innerHTML='<article class="rb-work"><p class="eyebrow">Devolución</p><h3>'+escape(msg)+'</h3><p>'+escape(t.prompt)+'</p>'+diagram(t)+
           studentFeedback(t,rec,readPath(profile).reviews?.[t.id])+'<p>Tu respuesta quedó guardada. No necesitás volver a hacer este ejercicio.</p><div class="rb-actions">'+button('home','Volver al recorrido')+button('next','Otro problema',t.group,true,!nextTask(t.group,profile,now))+'</div></article>';
         return;
       }
-      const d=draft(),guided=t.mode==='guiada'&&t.group!=='lang',pre=guided&&w.step<3;
+      const d=draft(),guided=t.mode==='guiada'&&t.group!=='lang'&&t.group!=='writer',pre=guided&&w.step<3;
+      if(t.group==='writer'||t.group==='exam'){
+        const prior=t.rewriteOf?records(profile)[t.rewriteOf]:null;
+        const fields=t.questions?t.questions.map((q,i)=>'<section class="rb-exam-question"><h4>'+escape((i+1)+'. '+q.prompt)+'</h4>'+(q.source?'<blockquote class="rb-reading">'+escape(q.source)+'</blockquote>':'')+'<label class="rb-field">Tu respuesta<textarea rows="'+(q.points>=30?'14':'4')+'" maxlength="12000" data-rb-field="q'+i+'">'+escape(d['q'+i]||'')+'</textarea></label></section>').join(''):'<label class="rb-field">Tu texto (incluí el título si se pide)<textarea rows="16" maxlength="12000" data-rb-field="answer">'+escape(d.answer||'')+'</textarea></label>';
+        root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button(t.group==='writer'?'writer':'exams','← Volver a las actividades')+'</div><h3>'+escape(t.title)+'</h3><p>'+escape(t.prompt)+'</p>'+(t.source?'<blockquote class="rb-reading">'+escape(t.source)+'</blockquote>':'')+
+          (t.guided?'<details class="rb-report-row"><summary>Antes de escribir: organizá las ideas</summary><p>¿Quién protagoniza la historia? ¿Qué problema aparece? ¿Qué hace para resolverlo? ¿Cómo termina?</p>'+tipsHtml()+'</details>':'')+
+          (prior?'<details class="rb-report-row"><summary>Consigna original, primera versión y devolución</summary><p>'+escape(byId.get(t.rewriteOf).prompt)+'</p>'+(byId.get(t.rewriteOf).source?'<blockquote class="rb-reading">'+escape(byId.get(t.rewriteOf).source)+'</blockquote>':'')+studentWritten(byId.get(t.rewriteOf),prior,readPath(profile).reviews?.[t.rewriteOf])+'</details>':'')+
+          fields+(t.group==='writer'?checklistHtml(d):'')+'<p class="rb-error" role="status"></p>'+button('submit',t.group==='exam'?'Entregar simulacro':'Guardar texto',t.id,true)+'<p><small>'+ (t.questions?'Las respuestas en blanco quedarán registradas como tales.':'La cantidad de renglones se comprueba en el cuaderno; el ancho de pantalla puede variar.')+' Tu texto queda guardado al entregar. Si volvés sin entregar, se conserva mientras sigas en este perfil y sesión.</small></p></article>';
+        return;
+      }
       const field=(key,label,large=false)=>'<label class="rb-field">'+escape(label)+(large?'<textarea data-rb-field="'+key+'" rows="4" maxlength="1200" placeholder="Escribí con tus palabras">'+escape(d[key]||'')+'</textarea>':'<input data-rb-field="'+key+'" inputmode="decimal" type="text" autocomplete="off" maxlength="40" value="'+escape(d[key]||'')+'">')+'</label>';
       let form='';
       if(pre)form=field(['data','goal','plan'][w.step],stageLabels[w.step],true)+'<small>Podés hacer un esquema en papel y anotar acá lo esencial.</small>';
@@ -889,14 +1342,15 @@
         (t.mode!=='autonoma'&&t.hint&&!d.hintUsed?button('hint','Dame una pista'):'')+
         button(pre?'step':'submit',pre?'Siguiente':t.format==='open'?'Guardar texto':'Comprobar',t.id,true)+'</div><small>Podés parar cuando quieras. El trabajo guardado se conserva.</small></article>';
     }
-    function input(e){const el=e.target;if(!el?.dataset?.rbField||!current()||records(profile)[w.taskId])return;draft()[el.dataset.rbField]=el.value;}
+    function input(e){const el=e.target;if(!el?.dataset?.rbField||!current()||records(profile)[w.taskId])return;draft()[el.dataset.rbField]=el.type==='checkbox'?el.checked:el.value;}
     root.oninput=input;root.onchange=input;
     root.onclick=e=>{
       const el=e.target?.closest?.('[data-rb-action]');if(!el||el.disabled)return;
       const action=el.dataset.rbAction,value=el.dataset.rbValue;
       if(action==='start'||action==='next')return start(value);
-      if(action==='reviews'){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=true;draw();return;}
-      if(action==='home'){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=false;draw();return;}
+      if(['reviews','writer','exams','all-exams'].includes(action)){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=action==='reviews';w.showWriter=action==='writer';w.showExams=action==='exams'||action==='all-exams';if(action==='all-exams')w.examFilter=null;draw();return;}
+      if(action==='written'){const task=byId.get(value);if(!task||!['writer','exam'].includes(task.group)||(task.rewriteOf&&(!records(profile)[task.rewriteOf]||!readPath(profile).reviews?.[task.rewriteOf])))return;w.taskId=value;w.group=task.group;w.feedback=null;draw();return;}
+      if(action==='home'){w.taskId=null;w.group=null;w.feedback=null;w.showReviews=false;w.showWriter=false;w.showExams=false;w.examFilter=null;draw();return;}
       const t=current();if(!t||records(profile)[t.id]||w.feedback)return;
       const d=draft();
       if(action==='hint'&&t.mode!=='autonoma'&&t.hint){d.hintUsed=true;draw();return;}
@@ -932,7 +1386,7 @@
         const t=byId.get(r.id),old=path.reviews?.[r.id];
         const display=Array.isArray(r.answer)?r.answer.join(' · '):r.answer;
         return '<details class="rb-report-row" data-rb-review-row="'+escape(r.id)+'"><summary>'+escape(t.id)+' · '+escape(modes[r.mode])+' · '+(r.correct===null?'Texto entregado':r.correct?'Resultado correcto':'Resultado para revisar')+(old?' · Revisión guardada':'')+'</summary>'+
-          '<p>'+escape(t.prompt)+'</p><p><strong>Respuesta:</strong> '+escape(display)+'</p>'+
+          '<p>'+escape(t.title||t.prompt)+'</p><p><strong>Respuesta:</strong></p>'+((t.group==='writer'||t.group==='exam')?openAnswerHtml(t,r):'<p>'+escape(display)+'</p>')+
           Object.entries(r.reasoning||{}).filter(([,v])=>v).map(([k,v])=>'<p><strong>'+escape({data:'Datos',goal:'Pregunta',plan:'Procedimiento'}[k]||k)+':</strong> '+escape(v)+'</p>').join('')+
           '<p><strong>Modelo:</strong> '+escape(t.solution)+'</p><p><strong>Acompañamiento:</strong> '+escape(modes[r.mode])+(r.hintUsed?' · pidió pista':'')+'</p>'+
           select('comprehension','Comprensión de la consigna',old)+select('strategy','Elección de operaciones / estrategia',old)+select('calculation','Ejecución / producción',old)+
