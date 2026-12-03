@@ -505,3 +505,8 @@ Ocho actividades de escritura (tres historias, tres reescrituras y dos microprá
 ## v6.54.1 — Recta final Belgrano
 
 Prioriza el recorrido del Belgrano al ingresar, filtra práctica adaptativa y temas al contenido común/Belgrano y oculta accesos activos a Monserrat sin eliminar registros ni modelos históricos. Agrega repaso curricular orientativo y segundo simulacro abierto de Matemática con representación fraccionaria, reconstrucción del entero, divisibilidad, proporcionalidad y geometría compuesta. No cambia resultados ni progreso.
+
+
+## v6.55.0 — Pensá el problema: diversidad de razonamientos
+
+16 actividades originales en cuatro bloques de cuatro, sin sustituir las existentes. 10 resultados numéricos o pares con procedimiento obligatorio y 6 respuestas abiertas sin nota automática; todas con modelo posterior, representación visual, comprobación, error frecuente y transferencia. Se reutilizan los registros por perfil en belgranoPath, sin migración. La revisión adulta permanece separada. Corrección del selector de simulacros y adaptación de la prueba al recorrido exclusivo Belgrano. Contenidos alineados al banco actual; no se certifica contraste íntegro del programa oficial 2027.
