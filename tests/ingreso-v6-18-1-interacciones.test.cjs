@@ -63,13 +63,13 @@ test('los botones principales de entrenamiento y simulacro están completos', ()
     .map(match => match.slice(1,3).join(':'))
     .sort();
   assert.deepEqual(simulations, [
-    'belgrano:lengua','belgrano:lengua','belgrano:matematica','belgrano:matematica','monserrat:lengua','monserrat:matematica'
+    'belgrano:lengua','belgrano:lengua','belgrano:matematica','belgrano:matematica'
   ]);
   const rumbo=index.slice(index.indexOf('data-view="belgrano"'),index.indexOf('data-view="entrenar"'));
   const training=index.slice(index.indexOf('data-view="entrenar"'),index.indexOf('data-view="contenidos"'));
   const pairs=section=>[...section.matchAll(/<button[^>]+data-sim-school="([^"]+)"[^>]+data-sim-area="([^"]+)"[^>]*>/g)].map(m=>m.slice(1,3).join(':')).sort();
   assert.deepEqual(pairs(rumbo),['belgrano:lengua','belgrano:matematica']);
-  assert.deepEqual(pairs(training),['belgrano:lengua','belgrano:matematica','monserrat:lengua','monserrat:matematica']);
+  assert.deepEqual(pairs(training),['belgrano:lengua','belgrano:matematica']);
 });
 
 test('los contenedores con delegación de clicks existen y sus manejadores siguen enlazados', () => {
