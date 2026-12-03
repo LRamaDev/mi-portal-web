@@ -742,7 +742,7 @@
     dialog.showModal();
     app.innerHTML='<p role="status">Cargando los desafíos…</p>';
     try{
-      const version=document.querySelector('meta[name="app-version"]')?.content || '6.53.0';
+      const version=document.querySelector('meta[name="app-version"]')?.content || '6.53.1';
       const optionalReview=['G','H'].includes(block)||['K','L','M','N'].includes(orthographyBlock);
       const source=optionalReview?'./data/desafios-repaso-opcional.json':finalBlock?'./data/desafios-finales.json':checkArea?'./data/desafios-comprobacion.json':orthographyBlock?'./data/desafios-ortografia.json':block?'./data/desafios-modelo.json':'./data/desafios-fracciones.json';
       const response=await fetch(source+'?v='+encodeURIComponent(version));
