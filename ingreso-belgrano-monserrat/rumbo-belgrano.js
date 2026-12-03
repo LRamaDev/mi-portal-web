@@ -1195,7 +1195,564 @@
     }
   ]
 });
-  tasks.push(...writerTasks,...openExams);
+  const thinkingTasks=[
+  {
+    "id": "RB26-THINK-01",
+    "group": "think1",
+    "mode": "autonoma",
+    "prompt": "36 libros representan los 3/5 de una colección. ¿Cuántos libros tiene la colección completa?",
+    "expected": 60,
+    "format": "number",
+    "hint": "",
+    "solution": "36 ÷ 3 = 12 libros por cada quinto. 12 × 5 = 60 libros en total.",
+    "pedagogy": {
+      "steps": [
+        "36 ÷ 3 = 12 libros por cada quinto.",
+        "12 × 5 = 60 libros en total."
+      ],
+      "check": "3/5 de 60 = 36.",
+      "trap": "36 no es el entero; son tres partes.",
+      "transfer": "Si conocés varias partes iguales, hallá una y reconstruí el entero.",
+      "visual": {
+        "type": "bar",
+        "parts": 5,
+        "selected": 3,
+        "unit": "12",
+        "label": "36 libros conocidos · 60 en total"
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-02",
+    "group": "think1",
+    "mode": "autonoma",
+    "prompt": "Una película termina a las 18:15 y dura 1 hora y 48 minutos. ¿A qué hora comenzó?",
+    "expected": [
+      16,
+      27
+    ],
+    "format": "pair",
+    "hint": "",
+    "solution": "Restá una hora: 18:15 → 17:15. Restá 48 minutos: retrocedé 15 hasta las 17:00 y otros 33 hasta las 16:27.",
+    "pedagogy": {
+      "steps": [
+        "Restá una hora: 18:15 → 17:15.",
+        "Restá 48 minutos: retrocedé 15 hasta las 17:00 y otros 33 hasta las 16:27."
+      ],
+      "check": "16:27 + 1 h 48 min = 18:15.",
+      "trap": "No restes los minutos como si una hora tuviera 100.",
+      "transfer": "Al buscar el inicio, retrocedé en la línea de tiempo.",
+      "visual": {
+        "type": "timeline",
+        "labels": [
+          "16:27",
+          "17:00",
+          "17:15",
+          "18:15"
+        ],
+        "caption": "33 min + 15 min + 60 min = 108 min"
+      }
+    },
+    "labels": [
+      "Hora (24 h)",
+      "Minutos"
+    ]
+  },
+  {
+    "id": "RB26-THINK-03",
+    "group": "think1",
+    "mode": "autonoma",
+    "prompt": "Una caja tenía cierta cantidad de lápices. Se sacaron 18 y se agregaron 7. Ahora tiene 41. ¿Cuántos tenía al comienzo?",
+    "expected": 52,
+    "format": "number",
+    "hint": "",
+    "solution": "Deshacé lo último: 41 − 7 = 34. Deshacé la primera acción: 34 + 18 = 52.",
+    "pedagogy": {
+      "steps": [
+        "Deshacé lo último: 41 − 7 = 34.",
+        "Deshacé la primera acción: 34 + 18 = 52."
+      ],
+      "check": "52 − 18 + 7 = 41.",
+      "trap": "Para volver al inicio, invertí las operaciones y el orden.",
+      "transfer": "Representá los cambios con flechas y recorré el camino al revés.",
+      "visual": {
+        "type": "timeline",
+        "labels": [
+          "52",
+          "34",
+          "41"
+        ],
+        "caption": "−18, luego +7; al revés: −7, luego +18"
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-04",
+    "group": "think1",
+    "mode": "autonoma",
+    "prompt": "Dos ángulos forman un ángulo recto. El mayor mide 24° más que el menor. ¿Cuánto mide cada uno?",
+    "expected": [
+      33,
+      57
+    ],
+    "format": "pair",
+    "hint": "",
+    "solution": "El total es 90°. Quitá la diferencia: 90 − 24 = 66. Repartí 66 en dos partes iguales: 33°. Sumá la diferencia al mayor: 33 + 24 = 57°.",
+    "pedagogy": {
+      "steps": [
+        "El total es 90°. Quitá la diferencia: 90 − 24 = 66.",
+        "Repartí 66 en dos partes iguales: 33°.",
+        "Sumá la diferencia al mayor: 33 + 24 = 57°."
+      ],
+      "check": "33 + 57 = 90 y 57 − 33 = 24.",
+      "trap": "No dividas 90 por 2 sin tener en cuenta la diferencia.",
+      "transfer": "Cuando dos cantidades suman un total y conocés su diferencia, igualalas antes de repartir.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Menor",
+            "33°"
+          ],
+          [
+            "Mayor",
+            "33° + 24°"
+          ],
+          [
+            "Total",
+            "90°"
+          ]
+        ]
+      }
+    },
+    "labels": [
+      "Ángulo menor (°)",
+      "Ángulo mayor (°)"
+    ]
+  },
+  {
+    "id": "RB26-THINK-05",
+    "group": "think2",
+    "mode": "autonoma",
+    "prompt": "Un negocio vende 500 g de galletitas a $1.500. Otro vende 750 g a $2.100. ¿En cuál conviene comprar si comparás el precio por kilogramo? Explicá y anotá ambos precios.",
+    "expected": null,
+    "format": "open",
+    "hint": "",
+    "solution": "Primer negocio: $1.500 × 2 = $3.000 por kg. Segundo: $2.100 ÷ 0,75 = $2.800 por kg. Conviene el segundo: cuesta $200 menos por kg.",
+    "pedagogy": {
+      "steps": [
+        "Primer negocio: $1.500 × 2 = $3.000 por kg.",
+        "Segundo: $2.100 ÷ 0,75 = $2.800 por kg.",
+        "Conviene el segundo: cuesta $200 menos por kg."
+      ],
+      "check": "Para 1,5 kg, el primero cuesta $4.500 y el segundo $4.200.",
+      "trap": "El paquete más barato no siempre tiene el mejor precio por cantidad.",
+      "transfer": "Compará cantidades equivalentes antes de elegir.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Negocio",
+            "Precio por kg"
+          ],
+          [
+            "Primero",
+            "$3.000"
+          ],
+          [
+            "Segundo",
+            "$2.800"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-06",
+    "group": "think2",
+    "mode": "autonoma",
+    "prompt": "Hay 98 estudiantes para una excursión. Cada vehículo lleva hasta 24 estudiantes. ¿Cuántos vehículos necesitan contratar?",
+    "expected": 5,
+    "format": "number",
+    "hint": "",
+    "solution": "98 ÷ 24 = 4 y sobran 2. Cuatro vehículos llevan 96 estudiantes; quedan dos sin lugar. Se necesita un quinto vehículo.",
+    "pedagogy": {
+      "steps": [
+        "98 ÷ 24 = 4 y sobran 2.",
+        "Cuatro vehículos llevan 96 estudiantes; quedan dos sin lugar.",
+        "Se necesita un quinto vehículo."
+      ],
+      "check": "4 × 24 = 96 < 98; 5 × 24 = 120 ≥ 98.",
+      "trap": "El cociente 4 no alcanza: hay que interpretar el resto.",
+      "transfer": "Según la situación, el resto puede obligar a sumar una unidad.",
+      "visual": {
+        "type": "seats",
+        "counts": [
+          24,
+          24,
+          24,
+          24,
+          2
+        ],
+        "capacity": 24
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-07",
+    "group": "think2",
+    "mode": "autonoma",
+    "prompt": "Para preparar 4 porciones se necesitan 300 g de harina. ¿Cuántos gramos se necesitan para 10 porciones?",
+    "expected": 750,
+    "format": "number",
+    "hint": "",
+    "solution": "300 ÷ 4 = 75 g por porción. 75 × 10 = 750 g.",
+    "pedagogy": {
+      "steps": [
+        "300 ÷ 4 = 75 g por porción.",
+        "75 × 10 = 750 g."
+      ],
+      "check": "Para 8 porciones serían 600 g y para 2, 150 g; juntas son 750 g.",
+      "trap": "No sumes 6 a los gramos porque hay 6 porciones más.",
+      "transfer": "Buscá el valor de una unidad o armá una tabla proporcional.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Porciones",
+            "Harina"
+          ],
+          [
+            "1",
+            "75 g"
+          ],
+          [
+            "4",
+            "300 g"
+          ],
+          [
+            "10",
+            "750 g"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-08",
+    "group": "think2",
+    "mode": "autonoma",
+    "prompt": "Hay 24 lápices y 36 marcadores. Se quiere preparar la mayor cantidad posible de bolsitas idénticas sin sobrantes. ¿Cuántas bolsitas se pueden armar? ¿Cuántos lápices y marcadores lleva cada una? Justificá.",
+    "expected": null,
+    "format": "open",
+    "hint": "",
+    "solution": "Buscá divisores comunes de 24 y 36: 1, 2, 3, 4, 6 y 12. El mayor es 12: armamos 12 bolsitas. 24 ÷ 12 = 2 lápices; 36 ÷ 12 = 3 marcadores.",
+    "pedagogy": {
+      "steps": [
+        "Buscá divisores comunes de 24 y 36: 1, 2, 3, 4, 6 y 12.",
+        "El mayor es 12: armamos 12 bolsitas.",
+        "24 ÷ 12 = 2 lápices; 36 ÷ 12 = 3 marcadores."
+      ],
+      "check": "12 × 2 = 24 y 12 × 3 = 36.",
+      "trap": "No busques un múltiplo común: necesitamos dividir ambas cantidades sin resto.",
+      "transfer": "Para maximizar grupos idénticos sin sobrantes, buscá el mayor divisor común.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Bolsitas",
+            "Lápices por bolsa",
+            "Marcadores por bolsa"
+          ],
+          [
+            "6",
+            "4",
+            "6"
+          ],
+          [
+            "12",
+            "2",
+            "3"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-09",
+    "group": "think3",
+    "mode": "autonoma",
+    "prompt": "Un patio rectangular mide 8 m por 6 m. En una esquina hay un cantero rectangular de 3 m por 2 m. ¿Qué superficie queda libre y cuál es el perímetro exterior del patio completo?",
+    "expected": [
+      42,
+      28
+    ],
+    "format": "pair",
+    "hint": "",
+    "solution": "Área total: 8 × 6 = 48 m². Área del cantero: 3 × 2 = 6 m²; libre: 48 − 6 = 42 m². Perímetro del patio completo: 2 × (8 + 6) = 28 m.",
+    "pedagogy": {
+      "steps": [
+        "Área total: 8 × 6 = 48 m².",
+        "Área del cantero: 3 × 2 = 6 m²; libre: 48 − 6 = 42 m².",
+        "Perímetro del patio completo: 2 × (8 + 6) = 28 m."
+      ],
+      "check": "42 + 6 = 48 m²; los cuatro lados suman 28 m.",
+      "trap": "No confundas superficie con borde ni m² con m.",
+      "transfer": "Dibujá el contorno y distinguí qué parte se resta y qué medida se pide.",
+      "visual": {
+        "type": "patio"
+      }
+    },
+    "labels": [
+      "Superficie libre (m²)",
+      "Perímetro (m)"
+    ]
+  },
+  {
+    "id": "RB26-THINK-10",
+    "group": "think3",
+    "mode": "autonoma",
+    "prompt": "Una cinta de 2,4 m se corta en trozos de 35 cm. ¿Cuántos trozos completos salen y cuántos centímetros sobran?",
+    "expected": [
+      6,
+      30
+    ],
+    "format": "pair",
+    "hint": "",
+    "solution": "Pasá todo a centímetros: 2,4 m = 240 cm. 240 ÷ 35 = 6 con resto 30. Salen 6 trozos completos y sobran 30 cm.",
+    "pedagogy": {
+      "steps": [
+        "Pasá todo a centímetros: 2,4 m = 240 cm.",
+        "240 ÷ 35 = 6 con resto 30.",
+        "Salen 6 trozos completos y sobran 30 cm."
+      ],
+      "check": "6 × 35 + 30 = 240 cm; 30 es menor que 35.",
+      "trap": "No dividas 2,4 por 35 sin igualar unidades.",
+      "transfer": "Unificá unidades antes de operar e interpretá el resto.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Cinta",
+            "240 cm"
+          ],
+          [
+            "6 trozos",
+            "210 cm"
+          ],
+          [
+            "Resto",
+            "30 cm"
+          ]
+        ]
+      }
+    },
+    "labels": [
+      "Trozos completos",
+      "Resto (cm)"
+    ]
+  },
+  {
+    "id": "RB26-THINK-11",
+    "group": "think3",
+    "mode": "autonoma",
+    "prompt": "Un cuadrado de lado 6 cm y un triángulo equilátero de lado 6 cm comparten exactamente un lado, sin superponerse. ¿Cuánto mide el perímetro exterior de la figura?",
+    "expected": 30,
+    "format": "number",
+    "hint": "",
+    "solution": "El cuadrado tiene 4 lados de 6 y el triángulo tiene 3. El lado compartido no forma parte del borde exterior: quedan 5 lados. 5 × 6 = 30 cm.",
+    "pedagogy": {
+      "steps": [
+        "El cuadrado tiene 4 lados de 6 y el triángulo tiene 3.",
+        "El lado compartido no forma parte del borde exterior: quedan 5 lados.",
+        "5 × 6 = 30 cm."
+      ],
+      "check": "24 + 18 − 12 = 30 cm.",
+      "trap": "No sumes ambos perímetros sin descontar dos veces el lado común.",
+      "transfer": "Recorré con el dedo solo el contorno exterior.",
+      "visual": {
+        "type": "joined"
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-12",
+    "group": "think3",
+    "mode": "autonoma",
+    "prompt": "Una actividad dura 2 minutos y 45 segundos y otra dura 1 minuto y 50 segundos. Entre las dos hay una pausa de 35 segundos. ¿Cuánto dura todo en minutos y segundos?",
+    "expected": [
+      5,
+      10
+    ],
+    "format": "pair",
+    "hint": "",
+    "solution": "Sumá minutos: 2 + 1 = 3 min. Sumá segundos: 45 + 50 + 35 = 130 s. 130 s = 2 min 10 s; total 5 min 10 s.",
+    "pedagogy": {
+      "steps": [
+        "Sumá minutos: 2 + 1 = 3 min.",
+        "Sumá segundos: 45 + 50 + 35 = 130 s.",
+        "130 s = 2 min 10 s; total 5 min 10 s."
+      ],
+      "check": "165 + 110 + 35 = 310 s = 5 min 10 s.",
+      "trap": "No escribas 3 min 130 s como resultado final.",
+      "transfer": "Cada grupo de 60 segundos se transforma en un minuto.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Actividad 1",
+            "165 s"
+          ],
+          [
+            "Pausa",
+            "35 s"
+          ],
+          [
+            "Actividad 2",
+            "110 s"
+          ],
+          [
+            "Total",
+            "310 s"
+          ]
+        ]
+      }
+    },
+    "labels": [
+      "Minutos",
+      "Segundos"
+    ]
+  },
+  {
+    "id": "RB26-THINK-13",
+    "group": "think4",
+    "mode": "autonoma",
+    "prompt": "Un estudiante afirma que, si gasta 3/8 de $800, le quedan $300. ¿Es correcto? Explicá qué confundió y resolvé el problema.",
+    "expected": null,
+    "format": "open",
+    "hint": "",
+    "solution": "800 ÷ 8 = 100 por parte. 3 × 100 = 300 gastados. 800 − 300 = 500 que quedan.",
+    "pedagogy": {
+      "steps": [
+        "800 ÷ 8 = 100 por parte.",
+        "3 × 100 = 300 gastados.",
+        "800 − 300 = 500 que quedan."
+      ],
+      "check": "300 + 500 = 800.",
+      "trap": "Confundió lo gastado con lo conservado.",
+      "transfer": "Volvé a leer qué cantidad pide la pregunta.",
+      "visual": {
+        "type": "bar",
+        "parts": 8,
+        "selected": 3,
+        "unit": "100",
+        "label": "3 partes gastadas ($300) · 5 conservadas ($500)"
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-14",
+    "group": "think4",
+    "mode": "autonoma",
+    "prompt": "Un club compró 5 pelotas de $2.400 cada una. Tiene 38 socios y abre a las 8:00. Pagó con $15.000. ¿Cuánto recibió de vuelto? Señalá qué datos no necesitás.",
+    "expected": null,
+    "format": "open",
+    "hint": "",
+    "solution": "5 × 2.400 = 12.000. 15.000 − 12.000 = 3.000. No hacen falta los 38 socios ni la hora de apertura.",
+    "pedagogy": {
+      "steps": [
+        "5 × 2.400 = 12.000.",
+        "15.000 − 12.000 = 3.000.",
+        "No hacen falta los 38 socios ni la hora de apertura."
+      ],
+      "check": "12.000 + 3.000 = 15.000.",
+      "trap": "No todos los números de la consigna son necesarios.",
+      "transfer": "Identificá la pregunta antes de elegir los datos.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Necesarios",
+            "5, $2.400, $15.000"
+          ],
+          [
+            "No necesarios",
+            "38 socios, 8:00"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-15",
+    "group": "think4",
+    "mode": "autonoma",
+    "prompt": "Un rectángulo tiene 30 cm de perímetro. ¿Podés saber cuánto mide cada lado? Si no hay una única solución, escribí dos ejemplos diferentes y justificá.",
+    "expected": null,
+    "format": "open",
+    "hint": "",
+    "solution": "Los lados distintos suman 30 ÷ 2 = 15 cm. Por ejemplo, 5 cm y 10 cm; o 6 cm y 9 cm. Hay otras parejas posibles. Falta otro dato para una única respuesta.",
+    "pedagogy": {
+      "steps": [
+        "Los lados distintos suman 30 ÷ 2 = 15 cm.",
+        "Por ejemplo, 5 cm y 10 cm; o 6 cm y 9 cm.",
+        "Hay otras parejas posibles. Falta otro dato para una única respuesta."
+      ],
+      "check": "2 × (5 + 10) = 30; 2 × (6 + 9) = 30.",
+      "trap": "El perímetro por sí solo no fija las dos medidas.",
+      "transfer": "Buscá ejemplos y contraejemplos antes de afirmar que hay una única solución.",
+      "visual": {
+        "type": "table",
+        "rows": [
+          [
+            "Largo",
+            "Ancho",
+            "Perímetro"
+          ],
+          [
+            "10 cm",
+            "5 cm",
+            "30 cm"
+          ],
+          [
+            "9 cm",
+            "6 cm",
+            "30 cm"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "RB26-THINK-16",
+    "group": "think4",
+    "mode": "autonoma",
+    "prompt": "Una jarra contiene 1,5 L de jugo. Hay seis vasos de 250 mL. ¿Alcanza para llenarlos todos? ¿Sobra algo? Justificá con dos formas de calcular.",
+    "expected": null,
+    "format": "open",
+    "hint": "",
+    "solution": "1,5 L = 1.500 mL. 6 × 250 = 1.500 mL: alcanza justo. Otra forma: 250 mL = 0,25 L; 1,5 ÷ 0,25 = 6. No sobra jugo.",
+    "pedagogy": {
+      "steps": [
+        "1,5 L = 1.500 mL. 6 × 250 = 1.500 mL: alcanza justo.",
+        "Otra forma: 250 mL = 0,25 L; 1,5 ÷ 0,25 = 6.",
+        "No sobra jugo."
+      ],
+      "check": "Seis cuartos de litro equivalen a 1,5 L.",
+      "trap": "No compares litros con mililitros sin convertir.",
+      "transfer": "Comprobá una respuesta usando otra representación o unidad.",
+      "visual": {
+        "type": "bar",
+        "parts": 6,
+        "selected": 6,
+        "unit": "250",
+        "label": "6 vasos de 250 mL = 1.500 mL"
+      }
+    }
+  }
+];
+  groups.splice(groups.findIndex(g=>g.id==='lang'),0,...[1,2,3,4].map(n=>({id:'think'+n,title:'Pensá el problema · bloque '+n,icon:'✦',desc:'4 problemas nuevos · a tu ritmo, con explicación al terminar',math:true})));
+  tasks.push(...thinkingTasks,...writerTasks,...openExams);
   const day=86400000,byId=new Map(tasks.map(t=>[t.id,t]));
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const modes={guiada:'Paso a paso',parcial:'Una orientación',autonoma:'Por tu cuenta'};
@@ -1208,7 +1765,8 @@
   }
   function recommend(pid,p,now=Date.now()){
     if(nextTask('ret',p,now))return 'ret';
-    const priority=pid==='p2'?['geo','sex','frac','dec','mix','lang']:['frac','geo','dec','sex','mix','lang'];
+    if(!nextTask('mix',p,now)){const next=[1,2,3,4].map(n=>'think'+n).find(g=>nextTask(g,p,now));if(next)return next;}
+    const priority=pid==='p2'?['geo','sex','frac','dec','mix','think1','think2','think3','think4','lang']:['frac','geo','dec','sex','mix','think1','think2','think3','think4','lang'];
     // First finish the targeted blocks; retain free choice. Mixed work remains available at any time.
     return priority.find(g=>nextTask(g,p,now))||null;
   }
@@ -1238,6 +1796,7 @@
     const result=evaluate(t,answer);
     if(!result.valid)return null;
     const text=k=>String(draft[k]??'').trim().slice(0,1200);
+    if(t.pedagogy&&t.format!=='open'&&!text('plan'))return null;
     if(t.mode==='guiada'&&t.group!=='lang'&&t.group!=='writer'&&(!text('data')||!text('goal')||!text('plan')))return null;
     return {id:t.id,group:t.group,at:now,mode:t.mode,hintUsed:Boolean(draft.hintUsed),answer,
       correct:result.correct,autonomous:t.mode==='autonoma'&&!draft.hintUsed,reasoning:{data:text('data'),goal:text('goal'),plan:text('plan')},
@@ -1312,10 +1871,29 @@
     return '<div class="rb-solution"><strong>Tu entrega</strong>'+openAnswerHtml(t,r)+'</div>'+
       (f&&typeof f==='object'?'<section class="rb-personal-feedback"><h4>Lo que hiciste bien</h4><p>'+escape(f.good)+'</p><h4>Para seguir aprendiendo</h4><p>'+escape(f.improve)+'</p>'+(Array.isArray(f.steps)?'<ol>'+f.steps.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ol>':'')+'</section>':'<p>Tu entrega está guardada y espera una devolución. No tiene una nota automática.</p>');
   }
+
+  function thinkingVisual(v){
+    if(!v)return '';
+    const fig=(body,caption)=>'<figure class="rb-explain-visual"><svg viewBox="0 0 320 120" role="img" aria-label="'+escape(caption)+'" style="max-width:420px;width:100%;height:auto">'+body+'</svg><figcaption>'+escape(caption)+'</figcaption></figure>';
+    const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="currentColor" font-size="12">'+escape(t)+'</text>';
+    if(v.type==='table')return '<figure class="rb-explain-visual"><table style="width:100%;border-collapse:collapse"><tbody>'+v.rows.map(row=>'<tr>'+row.map(cell=>'<td style="border:1px solid #a6b5c6;padding:7px">'+escape(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table><figcaption>Organizá los datos para comprobar.</figcaption></figure>';
+    if(v.type==='bar'){const w=300/v.parts;return fig(Array.from({length:v.parts},(_,i)=>'<rect x="'+(10+i*w)+'" y="32" width="'+(w-3)+'" height="44" rx="4" fill="'+(i<v.selected?'#3779b9':'#8c9fb4')+'"/><text x="'+(10+i*w+(w-3)/2)+'" y="58" text-anchor="middle" fill="white" font-size="12">'+escape(v.unit)+'</text>').join(''),v.label);}
+    if(v.type==='timeline'){const step=280/(v.labels.length-1);return fig('<path d="M20 58 H300" stroke="currentColor" stroke-width="2"/>'+v.labels.map((l,i)=>'<circle cx="'+(20+i*step)+'" cy="58" r="5" fill="#3779b9"/>'+label(20+i*step,43,l)).join(''),v.caption);}
+    if(v.type==='seats')return fig(v.counts.map((n,i)=>'<g transform="translate('+(10+i*61)+',15)"><rect width="52" height="75" rx="6" fill="none" stroke="currentColor"/>'+Array.from({length:v.capacity},(_,j)=>'<rect x="'+(7+j%4*10)+'" y="'+(10+Math.floor(j/4)*9)+'" width="7" height="6" rx="1" fill="'+(j<n?'#3779b9':'#b7c0ca')+'"/>').join('')+label(26,88,n)+'</g>').join(''),'Cinco vehículos: cuatro completos y uno con dos estudiantes.');
+    if(v.type==='patio')return fig('<rect x="80" y="15" width="160" height="90" fill="#3779b933" stroke="currentColor" stroke-width="2"/><rect x="80" y="15" width="60" height="30" fill="#ca8e45" stroke="currentColor"/>'+label(110,34,'6 m²')+label(184,72,'42 m²')+label(160,12,'8 m')+label(64,64,'6 m'),'Patio de 8 m por 6 m; cantero de 3 m por 2 m en una esquina.');
+    if(v.type==='joined')return fig('<path d="M90 105 V45 H150 L180 5 L210 45 H270 V105 H90 Z" fill="none" opacity="0"/><path d="M100 110 V50 L130 8 L160 50 V110 Z" fill="#3779b933" stroke="currentColor" stroke-width="2.5"/><path d="M100 50 H160" stroke="#ca8e45" stroke-width="2.5" stroke-dasharray="5 3"/>'+label(130,44,'común')+label(130,86,'6 cm'),'Cinco lados exteriores de 6 cm; el lado común no se cuenta.');
+    return '';
+  }
+  function thinkingFeedback(t){
+    const f=t.pedagogy;
+    return '<section class="rb-personal-feedback"><h4>Una forma de resolverlo</h4>'+thinkingVisual(f.visual)+'<ol>'+f.steps.map(x=>'<li>'+escape(x)+'</li>').join('')+'</ol><h4>Comprobación</h4><p>'+escape(f.check)+'</p><h4>Un error frecuente</h4><p>'+escape(f.trap)+'</p><h4>Para otros problemas</h4><p>'+escape(f.transfer)+'</p></section>';
+  }
+
   function studentFeedback(t,r,review){
     if(t.group==='writer'||t.group==='exam')return studentWritten(t,r,review);
     const f=review?.feedback;
     const answer=Array.isArray(r.answer)?r.answer.join(' · '):r.answer;
+    if(t.pedagogy)return '<div class="rb-solution"><strong>Tu respuesta</strong><p class="rb-written">'+escape(answer)+'</p>'+(r.reasoning?.plan?'<strong>Cómo lo pensaste</strong><p class="rb-written">'+escape(r.reasoning.plan)+'</p>':'')+'</div>'+thinkingFeedback(t)+(f&&typeof f==='object'?'<section class="rb-personal-feedback"><h4>Tu devolución personal</h4><p>'+escape(f.good)+'</p><p>'+escape(f.improve)+'</p>'+(Array.isArray(f.steps)?'<ol>'+f.steps.map(x=>'<li>'+escape(x)+'</li>').join('')+'</ol>':'')+'</section>':t.format==='open'?'<p>Compará tu explicación con este modelo. Tu respuesta queda pendiente de revisión individual, sin nota automática.</p>':'');
     return '<div class="rb-solution"><strong>Tu respuesta</strong><p>'+escape(answer)+'</p></div>'+
       (f&&typeof f==='object'?'<section class="rb-personal-feedback"><h4>Lo que hiciste bien</h4><p>'+escape(f.good)+'</p><h4>Para seguir aprendiendo</h4><p>'+escape(f.improve)+'</p><h4>Una forma de resolverlo</h4>'+solutionVisual(t)+(Array.isArray(f.steps)?'<ol>'+f.steps.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ol>':'<p>'+escape(t.solution)+'</p>')+'</section>':
       '<div class="rb-solution"><strong>'+(t.format==='open'?'Qué revisar':'Una forma de resolverlo')+'</strong>'+solutionVisual(t)+'<p>'+escape(t.solution)+'</p></div>');
@@ -1370,7 +1948,7 @@
         return;
       }
       if(rec){
-        const msg=rec.correct===null?'Texto guardado para leer en familia.':rec.correct?'¡Bien resuelto!':'Guardaste tu intento. Revisá el procedimiento y comparalo con tu forma de resolver.';
+        const msg=rec.correct===null?(t.pedagogy?'¡Respuesta guardada! Compará tu razonamiento con el modelo.':'Texto guardado para leer en familia.'):rec.correct?'¡Bien resuelto!':'Guardaste tu intento. Revisá el procedimiento y comparalo con tu forma de resolver.';
         root.innerHTML='<article class="rb-work"><p class="eyebrow">Devolución</p><h3>'+escape(msg)+'</h3><p>'+escape(t.prompt)+'</p>'+diagram(t)+
           studentFeedback(t,rec,readPath(profile).reviews?.[t.id])+'<p>Tu respuesta quedó guardada. No necesitás volver a hacer este ejercicio.</p><div class="rb-actions">'+button('home','Volver al recorrido')+button('next','Otro problema',t.group,true,!nextTask(t.group,profile,now))+'</div></article>';
         return;
@@ -1388,13 +1966,13 @@
       const field=(key,label,large=false)=>'<label class="rb-field">'+escape(label)+(large?'<textarea data-rb-field="'+key+'" rows="4" maxlength="1200" placeholder="Escribí con tus palabras">'+escape(d[key]||'')+'</textarea>':'<input data-rb-field="'+key+'" inputmode="decimal" type="text" autocomplete="off" maxlength="40" value="'+escape(d[key]||'')+'">')+'</label>';
       let form='';
       if(pre)form=field(['data','goal','plan'][w.step],stageLabels[w.step],true)+'<small>Podés hacer un esquema en papel y anotar acá lo esencial.</small>';
-      else if(t.format==='open')form='<label class="rb-field">Tu texto<textarea rows="7" maxlength="6000" data-rb-field="answer">'+escape(d.answer||'')+'</textarea></label>';
+      else if(t.format==='open')form='<label class="rb-field">'+(t.pedagogy?'Escribí tu respuesta y explicá cómo lo pensaste':'Tu texto')+'<textarea rows="7" maxlength="6000" data-rb-field="answer">'+escape(d.answer||'')+'</textarea></label>';
       else if(t.format==='choice')form='<div class="rb-options">'+t.options.map(o=>'<label><input type="radio" name="rb-choice" data-rb-field="answer" value="'+escape(o)+'"'+(d.answer===o?' checked':'')+'> '+escape(o)+'</label>').join('')+'</div>';
       else{
         if(t.mode==='parcial')form+=field('plan','¿Cómo lo resolverías? Anotá una idea o las cuentas (opcional).',true);
         if(t.format==='pair')form+=field('answer',t.labels[0])+field('answer2',t.labels[1]);
         else form+=field('answer','Tu resultado (sin unidad; podés usar coma decimal)');
-        if(t.mode==='autonoma')form+=field('plan','Si querés, anotá cómo lo pensaste. También podés resolver en papel.',true);
+        if(t.mode==='autonoma')form+=field('plan',t.pedagogy?'Anotá tus cuentas y cómo lo pensaste (obligatorio). Podés hacerlo primero en papel.':'Si querés, anotá cómo lo pensaste. También podés resolver en papel.',true);
       }
       // Do not expose a topic or solution to the learner before submission in mixed practice.
       root.innerHTML='<article class="rb-work"><div class="rb-toolbar">'+button('home','← Volver al recorrido')+'<span>'+escape(modes[t.mode])+'</span></div>'+
@@ -1403,7 +1981,7 @@
         (d.hintUsed&&t.hint?'<p class="rb-hint">'+escape(t.hint)+'</p>':'')+
         '<p class="rb-error" role="status"></p><div class="rb-actions">'+(guided&&w.step>0?button('prev','Anterior'):'')+
         (t.mode!=='autonoma'&&t.hint&&!d.hintUsed?button('hint','Dame una pista'):'')+
-        button(pre?'step':'submit',pre?'Siguiente':t.format==='open'?'Guardar texto':'Comprobar',t.id,true)+'</div><small>Podés parar cuando quieras. El trabajo guardado se conserva.</small></article>';
+        button(pre?'step':'submit',pre?'Siguiente':t.pedagogy?'Entregar y ver explicación':t.format==='open'?'Guardar texto':'Comprobar',t.id,true)+'</div><small>Podés parar cuando quieras. El trabajo guardado se conserva.</small></article>';
     }
     function input(e){const el=e.target;if(!el?.dataset?.rbField||!current()||records(profile)[w.taskId])return;draft()[el.dataset.rbField]=el.type==='checkbox'?el.checked:el.value;}
     root.oninput=input;root.onchange=input;
@@ -1425,7 +2003,7 @@
       }
       if(action==='submit'){
         const rec=makeRecord(t,d);
-        if(!rec)return error('Completá la respuesta antes de guardarla.');
+        if(!rec)return error(t.pedagogy&&t.format!=='open'&&!String(d.plan||'').trim()?'Anotá cómo lo pensaste antes de entregar.':'Completá la respuesta antes de guardarla.');
         if(commit('answer',t.id,rec)!==true)return error('No se guardó. Revisá el perfil activo y volvé a intentar.');
         // commit persists to the current profile; this view keeps its feedback until the student chooses to continue.
         w.feedback=rec;delete w.drafts[t.id];draw();
