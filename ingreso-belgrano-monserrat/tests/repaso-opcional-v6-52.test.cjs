@@ -8,13 +8,13 @@ test('seis circuitos independientes, 42 consignas y nivel accesible',()=>{
  for(const [k,v] of Object.entries(b)){const items=v.rounds?v.rounds.A:v.A;assert.equal(items.length,7);assert.ok(html.includes('data-start-'+(v.rounds?'model':'ortho')+'="'+k+'"'));for(const t of items){assert.ok(t.difficulty===2||t.difficulty===3);assert.equal(t.hints.length,2);assert.equal(t.steps.length,3);if(t.kind==='orth-fill')assert.ok(t.sentence.includes(t.masked),t.id);}}
  assert.equal((html.match(/data-optional-review="true"/g)||[]).length,6);
  assert.match(app,/if\(card.dataset.optionalReview==='true'\)return/);
- assert.ok(read('sw.js').includes('desafios-repaso-opcional.json?v=6.55.0'));
+ assert.ok(read('sw.js').includes('desafios-repaso-opcional.json?v=6.55.1'));
  new vm.Script(app);new vm.Script(engine);
 });
 test('el motor abre y corrige los seis circuitos, y conserva la selección al reanudar',async()=>{
  const nodes=new Map(),node=k=>{if(!nodes.has(k))nodes.set(k,{value:'',textContent:'',innerHTML:'',disabled:false,hidden:false,onclick:null,dataset:{},addEventListener(){},setAttribute(){},classList:{add(){},remove(){},toggle(){}}});return nodes.get(k)};
  const dialog={open:false,showModal(){this.open=true},close(){this.open=false},addEventListener(){}},surface={innerHTML:'',querySelector:node,querySelectorAll(){return []}};
- const document={getElementById:k=>k==='fraction-challenge-dialog'?dialog:k==='fraction-challenge-content'?surface:node(k),querySelector:()=>({content:'6.55.0'})};
+ const document={getElementById:k=>k==='fraction-challenge-dialog'?dialog:k==='fraction-challenge-content'?surface:node(k),querySelector:()=>({content:'6.55.1'})};
  const window={},marker='  window.IngresoFractionChallenges={open,close};';
  vm.runInNewContext(engine.replace(marker,marker+'\nwindow.__repaso={get:()=>session,eval:()=>evaluate(session.tasks[session.index])};'),{window,document,console,Date,fetch:async uri=>({ok:String(uri).includes('desafios-repaso-opcional.json'),json:async()=>({blocks:b})})});
  for(const [k,v] of Object.entries(b)){const items=v.rounds?v.rounds.A:v.A;const saved=[],done=[];
