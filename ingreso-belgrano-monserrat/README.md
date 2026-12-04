@@ -510,3 +510,8 @@ Prioriza el recorrido del Belgrano al ingresar, filtra práctica adaptativa y te
 ## v6.55.0 — Pensá el problema: diversidad de razonamientos
 
 16 actividades originales en cuatro bloques de cuatro, sin sustituir las existentes. 10 resultados numéricos o pares con procedimiento obligatorio y 6 respuestas abiertas sin nota automática; todas con modelo posterior, representación visual, comprobación, error frecuente y transferencia. Se reutilizan los registros por perfil en belgranoPath, sin migración. La revisión adulta permanece separada. Corrección del selector de simulacros y adaptación de la prueba al recorrido exclusivo Belgrano. Contenidos alineados al banco actual; no se certifica contraste íntegro del programa oficial 2027.
+
+
+## v6.55.1 — Reparación de inicio
+
+Corrige el selector de los botones de simulacros para que bindUI finalice. Renueva la versión de caché. No cambia datos, respuestas, devoluciones ni actividades.
