@@ -403,6 +403,7 @@
         <section class="view" data-view="belgrano">
           <div class="page-heading"><p class="eyebrow">Nueva etapa · Manuel Belgrano</p><h2>Rumbo al Belgrano</h2><p>Todo lo que aprendiste, ahora conectado. Primero recordá, después aplicá y finalmente probá por tu cuenta. No hace falta hacer todas las actividades en un día.</p></div>
           <div id="belgrano-path-content"><p>Elegí un perfil para empezar.</p></div>
+          <section class="panel" id="semana-belgrano-final"><div class="panel-heading"><div><p class="eyebrow">5 al 7 de diciembre · Ingreso 2027</p><h3>Semana Belgrano · Seis simulacros</h3></div></div><p>Sábado: dos modelos opcionales. Domingo y lunes: Matemática y Lengua, 100 puntos por materia. Resolvé sin pistas, imprimí en blanco o exportá tus respuestas para la devolución. El guardado es local a este navegador.</p><button type="button" class="primary-button" id="semana-belgrano-open">Abrir los seis simulacros</button><p id="semana-belgrano-help" aria-live="polite"></p></section>
           <section class="panel"><h3>Simulacros Belgrano</h3><p>Cuando quieras hacer una prueba completa, usá los simulacros que ya están disponibles. Son prácticas orientativas, sin pistas, con respuestas escritas y revisión posterior.</p>
             <div class="exam-grid"><button class="exam-button" data-sim-school="belgrano" data-sim-area="matematica" type="button"><strong>Matemática</strong><span>Simulacro Belgrano</span></button><button class="exam-button" data-sim-school="belgrano" data-sim-area="lengua" type="button"><strong>Lengua</strong><span>Simulacro Belgrano</span></button></div>
           </section>
@@ -631,5 +632,18 @@
   <script src="./adaptive-v6-8.js?v=6.55.1"></script>
   <script src="./choice-order-v6-8-2.js?v=6.55.1"></script>
   <script src="./badges-v6-9.js?v=6.55.1"></script>
+<script>
+  (function(){
+    const panel=document.getElementById('semana-belgrano-final'),btn=document.getElementById('semana-belgrano-open'),help=document.getElementById('semana-belgrano-help');
+    function refresh(){panel.hidden=window.INGRESO_ACCESS_MODE==='visitor';}
+    btn.addEventListener('click',function(){
+      if(window.INGRESO_ACCESS_MODE==='visitor')return;
+      let mode=null;try{mode=sessionStorage.getItem('ingreso-active-profile-v1')}catch(e){}
+      if(mode!=='p1'&&mode!=='p2'){help.textContent='Elegí un perfil individual antes de iniciar el simulacro.';return;}
+      location.href='./semana-belgrano-simulacros.html?desde=app';
+    });
+    window.addEventListener('ingreso:profile-changed',refresh);refresh();
+  })();
+  </script>
 </body>
 </html>
