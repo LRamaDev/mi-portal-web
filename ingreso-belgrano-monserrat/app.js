@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.55.0';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.55.1';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.55.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.55.1').catch(() => {});
   }
 
   function bindUI() {
@@ -103,7 +103,7 @@
       host.dataset.openExam=school+'-'+area;navigate('belgrano');
     }
     document.addEventListener('ingreso:open-written-exam',event=>openWrittenExam(event.detail?.school,event.detail?.area));
-    $('[data-sim-school]').forEach(btn=>btn.addEventListener('click',()=>openWrittenExam(btn.dataset.simSchool,btn.dataset.simArea)));
+    $$('[data-sim-school]').forEach(btn=>btn.addEventListener('click',()=>openWrittenExam(btn.dataset.simSchool,btn.dataset.simArea)));
     $$('[data-skill-filter]').forEach(btn => btn.addEventListener('click', () => {
       $$('[data-skill-filter]').forEach(x => x.classList.remove('active'));
       btn.classList.add('active');
