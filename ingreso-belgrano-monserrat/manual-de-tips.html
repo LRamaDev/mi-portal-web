@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fichas breves de Matemática y Lengua para repasar los contenidos del ingreso al Manuel Belgrano.">
+<title>Manual de tips · Ingreso al Belgrano</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4eb;--ink:#182c40;--muted:#455b6a;--math:#075f66;--language:#704637;--line:#d4dcd7;--example:#eef5f2;--hero:#154b4e}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.48 system-ui,sans-serif}
+.shell{width:min(100% - 2rem,68rem);margin:auto}
+header{background:var(--hero);color:#fff;padding:1.65rem 0 1.85rem;border-bottom:5px solid #f5cb76}
+.kicker{margin:0 0 .5rem;color:#ffdf9c;font-size:.84rem;font-weight:750;letter-spacing:.085em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(2.55rem,8vw,4.4rem)/1.05 Georgia,serif;letter-spacing:-.045em}
+.lead{max-width:42rem;margin-top:.7rem;color:#eef9f6}
+a{color:var(--math);text-underline-offset:.18em}
+.return{display:inline-block;margin:0 0 1.2rem;color:white}
+.return[hidden],[hidden]{display:none!important}
+.tools{margin:1.2rem 0 1.5rem;padding:1rem;background:#fff;border:1px solid var(--line);border-radius:.85rem}
+.search-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(9rem,1fr) auto;gap:.7rem;align-items:end}
+label{display:block;font-weight:750;font-size:.9rem}
+input,select,button,.jump a{min-height:2.75rem;font:inherit;border-radius:.5rem;border:1px solid #7b9292;color:var(--ink);background:white}
+input,select{display:block;width:100%;padding:.45rem .65rem;margin-top:.25rem}
+button{padding:.45rem .75rem;cursor:pointer;font-weight:700}
+button:hover,.jump a:hover{background:#e5f0ed}
+:focus-visible{outline:3px solid #b05b18;outline-offset:3px}
+.jump{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.jump a{display:inline-flex;align-items:center;padding:.25rem .7rem;font-weight:700;text-decoration:none}
+#count{margin-top:.65rem;color:var(--muted);font-size:.9rem}
+.subject{margin:1.4rem 0 2rem;--accent:var(--math)}
+.subject[data-area="lengua"]{--accent:var(--language)}
+.subject h2{color:var(--accent);font:700 2.1rem/1.13 Georgia,serif;padding-bottom:.4rem;border-bottom:2px solid currentColor}
+.group{margin-top:1rem}
+.group h3{font-size:.88rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 .45rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:.6rem}
+.card:target{border:2px solid var(--accent)}
+summary{padding:.65rem .85rem;cursor:pointer;color:var(--accent);font-weight:760;min-height:2.75rem;overflow-wrap:anywhere}
+summary:hover{background:#f1f6f3;border-radius:.55rem}
+summary:focus-visible{outline-offset:-4px}
+.content{padding:.15rem .85rem .8rem;display:grid;gap:.42rem}
+.content p{font-size:.96rem}
+.example{display:grid;gap:.25rem;background:var(--example);padding:.55rem .65rem;border-radius:.42rem;border-left:3px solid var(--accent)}
+.example span{overflow-wrap:anywhere}
+.content strong,.example b{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:1rem 0 1.6rem;margin-top:1rem;color:var(--muted);font-size:.88rem}
+.frac{display:grid;grid-template-columns:repeat(var(--parts),1fr);gap:3px;width:min(100%,19rem)}
+.frac span{height:.76rem;background:white;border:1px solid #608785;border-radius:.08rem}
+.frac span.on{background:#309493}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+.ops div{display:grid;gap:.08rem;background:#fff;padding:.35rem .48rem;border-radius:.35rem;font-size:.84rem}
+.ops b{font-size:.82rem}
+.ops strong{font-variant-numeric:tabular-nums;font-size:.97rem}
+@media(max-width:610px){
+.shell{width:calc(100% - 1.25rem)}
+.grid,.search-row{grid-template-columns:minmax(0,1fr)}
+.search-row{gap:.48rem}
+.search-row button{justify-self:start}
+}
+@media(max-width:350px){.ops{grid-template-columns:1fr}}
+@page{size:A4;margin:12mm 12mm 13mm}
+@media print{
+body{background:#fff;font-size:10pt;line-height:1.32}
+.shell{width:100%;max-width:none}
+header{background:#fff;color:var(--ink);border-bottom:2px solid var(--math);padding:0 0 3mm}
+.kicker,.lead{color:var(--ink)}
+h1{font-size:28pt}
+.return,.tools,footer{display:none!important}
+.subject,.group{margin:3mm 0 0}
+.subject[data-area="lengua"]{break-before:page}
+.subject h2{font-size:20pt}
+.group h3{break-after:avoid;margin-bottom:1mm}
+.grid{display:block;columns:2;column-gap:4mm}
+.card{display:inline-block!important;vertical-align:top;width:100%;break-inside:avoid;margin-bottom:1.6mm}
+summary{min-height:0;list-style:none;padding:1.4mm 2mm .8mm;font-size:10pt}
+summary::-webkit-details-marker{display:none}
+.content{padding:0 2mm 1.6mm;gap:.75mm}
+.content p,.example span,.example b{font-size:8.8pt}
+.example{padding:1mm 1.5mm;gap:.45mm;print-color-adjust:exact}
+.ops div{padding:.65mm 1mm;gap:.3mm}
+.ops b,.ops span{font-size:7.7pt}
+.ops strong{font-size:8.5pt}
+.frac{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <a class="return" id="return" href="./index.html" hidden>← Volver a la app</a>
+    <p class="kicker">Ingreso al Manuel Belgrano</p>
+    <h1>Manual de tips</h1>
+    <p class="lead">Elegí un tema. Mirá el ejemplo y usá la comprobación para revisar tu respuesta.</p>
+  </div>
+</header>
+<main class="shell">
+  <div class="tools" id="tools" hidden>
+    <div class="search-row" role="search">
+      <label>Buscar un tema
+        <input id="query" type="search" placeholder="Ej. fracciones, ángulos, diálogos…" autocomplete="off">
+      </label>
+      <label>Materia
+        <select id="area"><option value="">Todas</option><option value="matematica">Matemática</option><option value="lengua">Lengua</option></select>
+      </label>
+      <button id="print" type="button">Imprimir / guardar PDF</button>
+    </div>
+    <nav class="jump" aria-label="Accesos rápidos">
+      <a href="#MAT-NAT-OPS">Cuatro operaciones</a>
+      <a href="#MAT-FR-PROB">Problemas con fracciones</a>
+      <a href="#MAT-TRI">Triángulos</a>
+      <a href="#LEN-PROD">Escribir una historia</a>
+      <a href="#LEN-PROD-DIALOGO">Diálogo</a>
+    </nav>
+    <p id="count" role="status"></p>
+  </div>
+<section class="subject" data-area="matematica"><h2>Matemática</h2>
+<div class="group"><h3>Números naturales</h3><div class="grid">
+<details class="card" id="MAT-NAT-OPS" data-terms="MAT-NAT-OPS Números naturales">
+      <summary>Operaciones con números naturales</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Sumá para reunir, restá para quitar o hallar la diferencia, multiplicá para contar grupos iguales y dividí para repartir o averiguar cuántos grupos caben.</p>
+        <div class="example"><b>Ejemplo</b><div class="ops"><div><b>Suma</b><strong>245 + 132 = 377</strong><span>245 y 132 → sumandos</span><span>377 → suma o total</span></div><div><b>Resta</b><strong>584 − 231 = 353</strong><span>584 → minuendo · 231 → sustraendo</span><span>353 → diferencia</span></div><div><b>Multiplicación</b><strong>124 × 3 = 372</strong><span>124 y 3 → factores</span><span>372 → producto</span></div><div><b>División</b><strong>47 ÷ 5 = 9 y sobran 2</strong><span>47 → dividendo · 5 → divisor</span><span>9 → cociente · 2 → resto</span></div></div></div>
+        <p><strong>Ojo</strong> · En una división entera, el resto siempre es menor que el divisor.</p>
+        <p><strong>Comprobá</strong> · 47 = 5 × 9 + 2.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-NAT-INV" data-terms="MAT-NAT-INV Números naturales">
+      <summary>Operaciones inversas</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · La suma y la resta se deshacen entre sí. La multiplicación y la división exacta también.</p>
+        <div class="example"><b>Ejemplo</b><span>47 − 19 = 28 → 28 + 19 = 47.</span><span>8 × 6 = 48 → 48 ÷ 6 = 8.</span></div>
+        <p><strong>Ojo</strong> · En una resta, el orden de los números importa.</p>
+        <p><strong>Comprobá</strong> · Recuperá el dato inicial usando la operación inversa.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-NAT-ORD" data-terms="MAT-NAT-ORD Números naturales">
+      <summary>Orden y comparación</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · En números naturales, el que tiene más cifras es mayor. Si tienen igual cantidad, compará de izquierda a derecha.</p>
+        <div class="example"><b>Ejemplo</b><span>4.109 &lt; 4.190 → la primera diferencia está en las decenas.</span></div>
+        <p><strong>Ojo</strong> · Con los signos &lt; y &gt;, la abertura mira al número mayor.</p>
+        <p><strong>Comprobá</strong> · Leé tu comparación en voz alta.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-COMB" data-terms="MAT-COMB Números naturales">
+      <summary>Operaciones combinadas</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Primero, paréntesis. Después, potencias. Luego, multiplicaciones y divisiones de izquierda a derecha. Al final, sumas y restas de izquierda a derecha.</p>
+        <div class="example"><b>Ejemplo</b><span>18 ÷ 3 × 2 + 1 = 6 × 2 + 1 = 13.</span></div>
+        <p><strong>Ojo</strong> · Multiplicar y dividir tienen la misma prioridad.</p>
+        <p><strong>Comprobá</strong> · Marcá en cada renglón qué vas a resolver primero.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-POT" data-terms="MAT-POT Números naturales">
+      <summary>Potenciación</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · La base se repite como factor tantas veces como indica el exponente.</p>
+        <div class="example"><b>Ejemplo</b><span>4³ = 4 × 4 × 4 = 64.</span></div>
+        <p><strong>Ojo</strong> · 4³ no es 4 × 3.</p>
+        <p><strong>Comprobá</strong> · Escribí todos los factores y contalos.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Divisibilidad</h3><div class="grid">
+<details class="card" id="MAT-MULT" data-terms="MAT-MULT Divisibilidad">
+      <summary>Múltiplos y divisores</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Un múltiplo de un número aparece en su tabla. Un divisor lo divide con resto cero.</p>
+        <div class="example"><b>Ejemplo</b><span>24 = 6 × 4 → 24 es múltiplo de 6 y 6 es divisor de 24.</span></div>
+        <p><strong>Ojo</strong> · “Múltiplo de” y “divisor de” miran la misma cuenta desde lados distintos.</p>
+        <p><strong>Comprobá</strong> · 24 ÷ 6 = 4, resto 0.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-DIV" data-terms="MAT-DIV Divisibilidad">
+      <summary>Criterios de divisibilidad</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Por 2: termina en cifra par. Por 3 o 9: la suma de cifras es múltiplo de 3 o 9. Por 5: termina en 0 o 5. Por 10: termina en 0.</p>
+        <div class="example"><b>Ejemplo</b><span>135 → 1 + 3 + 5 = 9. Es divisible por 3, 5 y 9.</span></div>
+        <p><strong>Ojo</strong> · Para el 3 y el 9 usá la suma de todas las cifras.</p>
+        <p><strong>Comprobá</strong> · Confirmá con una división exacta.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-PRIM" data-terms="MAT-PRIM Divisibilidad">
+      <summary>Primos, compuestos y el uno</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Un primo tiene dos divisores positivos: 1 y él mismo. Un compuesto tiene más de dos.</p>
+        <div class="example"><b>Ejemplo</b><span>13 → 1 y 13.</span><span>15 → 1, 3, 5 y 15.</span></div>
+        <p><strong>Ojo</strong> · El 1 es un caso aparte. El 2 es primo y par.</p>
+        <p><strong>Comprobá</strong> · Buscá pares de factores que formen el número.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-MCM" data-terms="MAT-MCM Divisibilidad">
+      <summary>Mínimo común múltiplo</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Buscá el primer múltiplo positivo que comparten. Sirve para saber cuándo vuelven a coincidir dos ciclos.</p>
+        <div class="example"><b>Ejemplo</b><span>6 → 6, 12, 18, 24.</span><span>8 → 8, 16, 24. MCM = 24.</span></div>
+        <p><strong>Ojo</strong> · Empezá la lista en el número, después del 0.</p>
+        <p><strong>Comprobá</strong> · Dividí 24 por 6 y por 8. Las dos divisiones son exactas.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-MCD" data-terms="MAT-MCD Divisibilidad">
+      <summary>Divisor común mayor</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Buscá el mayor divisor compartido. Sirve para armar la mayor cantidad de grupos idénticos sin sobrantes.</p>
+        <div class="example"><b>Ejemplo</b><span>Con 12 lápices y 18 gomas podés armar 6 grupos iguales: 2 lápices y 3 gomas por grupo.</span></div>
+        <p><strong>Ojo</strong> · La pregunta puede pedir cuántos grupos salen o cuánto va en cada uno.</p>
+        <p><strong>Comprobá</strong> · 6 × 2 = 12 y 6 × 3 = 18.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Fracciones</h3><div class="grid">
+<details class="card" id="MAT-FR-CON" data-terms="MAT-FR-CON Fracciones">
+      <summary>Concepto y representación de fracciones</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El denominador cuenta en cuántas partes iguales se divide el entero. El numerador cuenta cuántas tomás.</p>
+        <div class="example"><b>Ejemplo</b><span>3/5 → entero en 5 partes iguales. Tomás 3.</span><div class="frac" style="--parts:5" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div></div>
+        <p><strong>Ojo</strong> · Marcá cuál es el entero antes de pintar o contar.</p>
+        <p><strong>Comprobá</strong> · Un entero completo se escribe 5/5.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-FR-EQ" data-terms="MAT-FR-EQ Fracciones">
+      <summary>Fracciones equivalentes, simplificación y ampliación</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Multiplicá o dividí numerador y denominador por el mismo número. Al simplificar, elegí un divisor común.</p>
+        <div class="example"><b>Ejemplo</b><span>6/8 = 3/4 al dividir ambos por 2.</span><div class="frac" style="--parts:8" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div><div class="frac" style="--parts:4" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div></div>
+        <p><strong>Ojo</strong> · Si cambiás un solo número, cambia el valor.</p>
+        <p><strong>Comprobá</strong> · Dibujá las dos fracciones sobre enteros del mismo tamaño.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-FR-ORD" data-terms="MAT-FR-ORD Fracciones">
+      <summary>Comparación y orden de fracciones</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Con igual denominador, compará numeradores. Si los denominadores difieren, buscá fracciones equivalentes con el mismo denominador.</p>
+        <div class="example"><b>Ejemplo</b><span>2/3 = 8/12 y 3/4 = 9/12 → 2/3 &lt; 3/4.</span></div>
+        <p><strong>Ojo</strong> · Un denominador mayor, por sí solo, no indica una fracción mayor.</p>
+        <p><strong>Comprobá</strong> · Ubicá ambas fracciones entre 0 y 1.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-FR-OPS" data-terms="MAT-FR-OPS Fracciones">
+      <summary>Operaciones con fracciones</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Para sumar o restar, igualá denominadores. Para multiplicar, multiplicá numeradores y denominadores. Para dividir, multiplicá por la inversa de la segunda fracción.</p>
+        <div class="example"><b>Ejemplo</b><span>1/2 + 1/3 = 3/6 + 2/6 = 5/6.</span><span>1/2 × 2/3 = 1/3.</span><span>1/2 ÷ 1/4 = 1/2 × 4/1 = 2.</span></div>
+        <p><strong>Ojo</strong> · Al sumar, el denominador común se conserva.</p>
+        <p><strong>Comprobá</strong> · En la última cuenta, comprobá cuántos cuartos caben en medio entero.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-FR-PROB" data-terms="MAT-FR-PROB Fracciones">
+      <summary>Problemas con fracciones</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Encerrá el entero de referencia. Para hallar una fracción de un total, dividí por el denominador y multiplicá por el numerador.</p>
+        <div class="example"><b>Ejemplo</b><span>3/5 de 40 figuritas → 40 ÷ 5 = 8 por parte → 8 × 3 = 24.</span><span>Si 3/5 son 24, hacé 24 ÷ 3 × 5 = 40.</span><div class="frac" style="--parts:5" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div></div>
+        <p><strong>Ojo</strong> · “De las que quedan” señala un nuevo total.</p>
+        <p><strong>Comprobá</strong> · Tres partes de 8 más dos partes de 8 dan 40.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Decimales</h3><div class="grid">
+<details class="card" id="MAT-DEC-OPS" data-terms="MAT-DEC-OPS Decimales">
+      <summary>Operaciones con números decimales</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Sumá y restá con las comas alineadas. Al multiplicar, sumá las cifras decimales. Si el divisor tiene coma, convertí ambos números por el mismo factor de 10, 100… hasta que el divisor sea entero.</p>
+        <div class="example"><b>Ejemplo</b><span>2,5 + 0,35 = 2,85.</span><span>1,2 × 0,3 = 0,36.</span><span>7,2 ÷ 0,3 = 72 ÷ 3 = 24.</span></div>
+        <p><strong>Ojo</strong> · En la división, mové la coma en ambos números la misma cantidad de lugares.</p>
+        <p><strong>Comprobá</strong> · 24 × 0,3 = 7,2.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-FR-DEC" data-terms="MAT-FR-DEC Decimales">
+      <summary>Conversión entre fracción y decimal</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Para pasar de fracción a decimal, dividí numerador por denominador. Para un decimal exacto, escribí sus cifras sobre 10, 100, 1.000… y simplificá.</p>
+        <div class="example"><b>Ejemplo</b><span>3/4 = 3 ÷ 4 = 0,75.</span><span>0,25 = 25/100 = 1/4.</span></div>
+        <p><strong>Ojo</strong> · 0,25 tiene dos cifras decimales, por eso usás 100.</p>
+        <p><strong>Comprobá</strong> · 0,75 × 4 = 3.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Magnitudes</h3><div class="grid">
+<details class="card" id="MAT-MED-LONG" data-terms="MAT-MED-LONG Magnitudes">
+      <summary>Medidas de longitud</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Pasá todas las medidas a la misma unidad antes de operar. 1 km = 1.000 m. 1 m = 100 cm. 1 cm = 10 mm.</p>
+        <div class="example"><b>Ejemplo</b><span>1,5 m + 40 cm = 150 cm + 40 cm = 190 cm.</span></div>
+        <p><strong>Ojo</strong> · Para convertir metros a centímetros, multiplicá por 100.</p>
+        <p><strong>Comprobá</strong> · 190 cm ÷ 100 = 1,90 m.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-PROP" data-terms="MAT-PROP Magnitudes">
+      <summary>Magnitudes directamente proporcionales</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · En la proporcionalidad directa, si una cantidad se duplica, la otra también. Podés hallar primero el valor de una unidad.</p>
+        <div class="example"><b>Ejemplo</b><span>3 cuadernos cuestan $900 → 1 cuesta $300 → 5 cuestan $1.500.</span></div>
+        <p><strong>Ojo</strong> · Comprobá que el precio por unidad sea el mismo.</p>
+        <p><strong>Comprobá</strong> · 900 ÷ 3 = 1.500 ÷ 5 = 300.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Geometría</h3><div class="grid">
+<details class="card" id="MAT-ANG" data-terms="MAT-ANG Geometría">
+      <summary>Ángulos: concepto y clasificación</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El ángulo mide la abertura. Agudo: menos de 90°. Recto: 90°. Obtuso: entre 90° y 180°. Llano: 180°.</p>
+        <div class="example"><b>Ejemplo</b><span>40° → agudo. 90° → recto. 120° → obtuso. 180° → llano.</span></div>
+        <p><strong>Ojo</strong> · La longitud dibujada de los lados no cambia la abertura.</p>
+        <p><strong>Comprobá</strong> · Compará con la esquina de una hoja.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-ANG-CS" data-terms="MAT-ANG-CS Geometría">
+      <summary>Ángulos complementarios y suplementarios</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Complementarios suman 90°. Suplementarios suman 180°.</p>
+        <div class="example"><b>Ejemplo</b><span>Para 35°, el complemento es 55° y el suplemento es 145°.</span></div>
+        <p><strong>Ojo</strong> · Elegí primero si tenés que completar 90° o 180°.</p>
+        <p><strong>Comprobá</strong> · 35° + 55° = 90°. 35° + 145° = 180°.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-SEX" data-terms="MAT-SEX Geometría grados medida de angulos sistema sexagesimal">
+      <summary>Sistema sexagesimal en grados</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · 1° = 60′ y 1′ = 60″. Si te falta para restar, cambiá 1° por 60′ o 1′ por 60″.</p>
+        <div class="example"><b>Ejemplo</b><span>24° 50′ + 15° 25′ = 39° 75′ = 40° 15′.</span></div>
+        <p><strong>Ojo</strong> · Los minutos y segundos se reagrupan de 60 en 60.</p>
+        <p><strong>Comprobá</strong> · En el resultado, minutos y segundos quedan por debajo de 60.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-TRI" data-terms="MAT-TRI Geometría triangulo triangulos equilatero isosceles escaleno figuras geometricas">
+      <summary>Clasificación de triángulos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Por lados: equilátero (tres iguales), isósceles (dos iguales) o escaleno (todos distintos). Los ángulos interiores suman 180°. Por ángulos: acutángulo, rectángulo u obtusángulo.</p>
+        <div class="example"><b>Ejemplo</b><span>70° + 50° + ? = 180° → 60°.</span><span>Equilátero → 180° ÷ 3 = 60° en cada ángulo.</span></div>
+        <p><strong>Ojo</strong> · Los ángulos van en grados. En un isósceles, son iguales los ángulos frente a los lados iguales.</p>
+        <p><strong>Comprobá</strong> · Sumá los tres ángulos. Para clasificar, revisá si hay uno recto u obtuso.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-CUAD" data-terms="MAT-CUAD Geometría cuadrilatero cuadrilateros rectangulo rectangulos cuadrado cuadrados rombo rombos figuras geometricas">
+      <summary>Cuadriláteros y propiedades</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Todo cuadrilátero tiene cuatro lados. El rectángulo tiene 4 ángulos rectos. El rombo tiene 4 lados iguales. El cuadrado cumple ambas condiciones.</p>
+        <div class="example"><b>Ejemplo</b><span>Un cuadrado de lado 4 cm también es rectángulo y rombo.</span><span>Un trapecio tiene un solo par de lados paralelos en la clasificación escolar usual.</span></div>
+        <p><strong>Ojo</strong> · Girar la figura no cambia sus propiedades.</p>
+        <p><strong>Comprobá</strong> · Marcá por separado lados iguales, paralelos y ángulos rectos.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-POL" data-terms="MAT-POL Geometría pentagono pentagonos poligono poligonos figuras geometricas cantidad de lados cinco lados hexagono hexagonos">
+      <summary>Polígonos según cantidad de lados</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Un polígono es una figura cerrada hecha con segmentos. Se nombra por su cantidad de lados.</p>
+        <div class="example"><b>Ejemplo</b><span>3 triángulo · 4 cuadrilátero · 5 pentágono.</span><span>6 hexágono · 7 heptágono · 8 octógono.</span><span>9 eneágono · 10 decágono.</span></div>
+        <p><strong>Ojo</strong> · La figura puede ser irregular y conservar su nombre.</p>
+        <p><strong>Comprobá</strong> · Empezá en un vértice y recorré el borde contando una vez cada lado.</p>
+      </div>
+    </details>
+<details class="card" id="MAT-PER" data-terms="MAT-PER Geometría">
+      <summary>Perímetros y figuras compuestas</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El perímetro es la longitud del contorno. En figuras unidas, seguí el borde exterior.</p>
+        <div class="example"><b>Ejemplo</b><span>Un cuadrado y un triángulo equilátero de lado 6 cm comparten un lado → quedan 5 lados afuera → 30 cm.</span></div>
+        <p><strong>Ojo</strong> · El lado compartido queda adentro. Si sumaste ambos perímetros, restalo dos veces.</p>
+        <p><strong>Comprobá</strong> · 24 + 18 − 2 × 6 = 30 cm.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Problemas</h3><div class="grid">
+<details class="card" id="MAT-PROB" data-terms="MAT-PROB Problemas">
+      <summary>Resolución de problemas de varios pasos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Leé la pregunta, identificá qué dato necesitás primero y escribí una cuenta por paso.</p>
+        <div class="example"><b>Ejemplo</b><span>4 cajas con 12 lápices → 48. Apartás 8 → 40. Repartís entre 5 → 8 por grupo.</span></div>
+        <p><strong>Ojo</strong> · Antes de usar un número, nombrá qué representa. Hay datos que pueden sobrar.</p>
+        <p><strong>Comprobá</strong> · 5 × 8 + 8 = 48. Respondé con la unidad que pide la consigna.</p>
+      </div>
+    </details>
+</div></div>
+</section>
+<section class="subject" data-area="lengua"><h2>Lengua</h2>
+<div class="group"><h3>Comprensión</h3><div class="grid">
+<details class="card" id="LEN-COMP-LIT" data-terms="LEN-COMP-LIT Comprensión">
+      <summary>Comprensión literal</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Buscá la información que el texto dice directamente. Contestá solo lo que pide la pregunta.</p>
+        <div class="example"><b>Ejemplo</b><span>“La feria abrió el sábado a las nueve.” ¿Qué día abrió? → El sábado.</span></div>
+        <p><strong>Ojo</strong> · Si te piden dos datos, elegí dos que respondan la pregunta.</p>
+        <p><strong>Comprobá</strong> · Señalá en el texto la frase donde encontraste cada dato.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-COMP-INF" data-terms="LEN-COMP-INF Comprensión">
+      <summary>Inferencias e información implícita</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Uní una pista del texto con lo que podés deducir. Justificá con palabras o acciones del texto.</p>
+        <div class="example"><b>Ejemplo</b><span>“Entró con el paraguas chorreando.” → Probablemente llovía. La pista es el paraguas mojado.</span></div>
+        <p><strong>Ojo</strong> · Evitá inventar algo que las pistas no sostienen.</p>
+        <p><strong>Comprobá</strong> · Probá responder en dos partes. “Deduzco que… porque el texto dice…”.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Texto y discurso</h3><div class="grid">
+<details class="card" id="LEN-FUNC" data-terms="LEN-FUNC Texto y discurso">
+      <summary>Funciones del lenguaje</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Preguntate para qué se dice. Informativa: comunica datos. Apelativa: busca una acción. Expresiva: comunica sentimientos. Poética: destaca cómo está escrito.</p>
+        <div class="example"><b>Ejemplo</b><span>“La biblioteca abre a las nueve.” → informativa.</span><span>“Devolvé el libro mañana.” → apelativa.</span></div>
+        <p><strong>Ojo</strong> · Buscá la función que predomina en ese fragmento.</p>
+        <p><strong>Comprobá</strong> · Subrayá qué palabras muestran la intención.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-TRAMA" data-terms="LEN-TRAMA Texto y discurso">
+      <summary>Trama y tipos textuales</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El tipo o género dice qué clase de texto es. La trama dice cómo organiza lo que cuenta: acciones, rasgos, intercambios, explicación o argumentos.</p>
+        <div class="example"><b>Ejemplo</b><span>Una entrevista es un género. Las preguntas y respuestas forman una trama dialogal.</span><span>Un cuento suele tener trama narrativa.</span></div>
+        <p><strong>Ojo</strong> · Un texto puede combinar tramas. Buscá la predominante.</p>
+        <p><strong>Comprobá</strong> · Justificá con un rasgo que se vea en el fragmento.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-PARAT" data-terms="LEN-PARAT Texto y discurso">
+      <summary>Paratextos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El título nombra o anticipa. La bajada amplía el título. El epígrafe acompaña una imagen. El subtítulo organiza una parte.</p>
+        <div class="example"><b>Ejemplo</b><span>Título → Una huerta en el barrio.</span><span>Bajada → Vecinos recuperaron un terreno para cultivar.</span><span>Epígrafe de foto → Dos vecinos riegan los plantines.</span></div>
+        <p><strong>Ojo</strong> · La bajada desarrolla el tema. El epígrafe se refiere a la imagen.</p>
+        <p><strong>Comprobá</strong> · Mirá dónde aparece y qué acompaña cada elemento.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Comunicación</h3><div class="grid">
+<details class="card" id="LEN-CIRC-COM" data-terms="LEN-CIRC-COM Comunicación">
+      <summary>Circuito comunicacional y comunicación verbal/no verbal</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Emisor: quien comunica. Receptor: quien recibe. Mensaje: lo comunicado. Código: sistema de signos. Canal: medio. Contexto: situación.</p>
+        <div class="example"><b>Ejemplo</b><span>Una docente envía una nota escrita a las familias por chat. Emisora: docente. Receptoras: familias. Código: español escrito. Canal: chat.</span></div>
+        <p><strong>Ojo</strong> · Un gesto también comunica. Es no verbal si se vale de gestos u otros signos sin palabras.</p>
+        <p><strong>Comprobá</strong> · Separá qué se dice del medio que lo lleva.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Cohesión</h3><div class="grid">
+<details class="card" id="LEN-CON" data-terms="LEN-CON Cohesión">
+      <summary>Conectores</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Elegí según la relación. Tiempo: después. Causa: porque. Consecuencia: por eso. Oposición: sin embargo. Concesión: aunque.</p>
+        <div class="example"><b>Ejemplo</b><span>“Llovía, por eso entramos” expresa consecuencia.</span><span>“Entramos porque llovía” expresa causa.</span></div>
+        <p><strong>Ojo</strong> · Identificá qué une el conector en esa oración.</p>
+        <p><strong>Comprobá</strong> · Leé las dos ideas. ¿Una explica, sigue o contrasta con la otra?</p>
+      </div>
+    </details>
+<details class="card" id="LEN-REF" data-terms="LEN-REF Cohesión">
+      <summary>Pronominalización, referentes y sustitución léxica</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Buscá a quién o a qué se refiere la palabra que reemplaza algo nombrado antes. También podés evitar repeticiones con otra expresión equivalente.</p>
+        <div class="example"><b>Ejemplo</b><span>“Mara encontró la llave. La guardó.” → La refiere a la llave.</span><span>“Llegó un perro. El animal ladró.”</span></div>
+        <p><strong>Ojo</strong> · El referente tiene que encajar por sentido y, cuando corresponda, por género y número.</p>
+        <p><strong>Comprobá</strong> · Reemplazá “la” por “la llave” y releé.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Semántica</h3><div class="grid">
+<details class="card" id="LEN-SEM" data-terms="LEN-SEM Semántica">
+      <summary>Sinónimos y antónimos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Los sinónimos tienen sentido igual o parecido en un contexto. Los antónimos expresan sentidos opuestos.</p>
+        <div class="example"><b>Ejemplo</b><span>“Un camino angosto” → “estrecho” es sinónimo. “Ancho” es antónimo.</span></div>
+        <p><strong>Ojo</strong> · Una palabra puede tener distintos sinónimos según dónde se use.</p>
+        <p><strong>Comprobá</strong> · Probá el reemplazo y releé la oración entera.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-HIPER" data-terms="LEN-HIPER Semántica">
+      <summary>Hiperónimos e hipónimos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El hiperónimo es la categoría general. Los hipónimos son ejemplos dentro de esa categoría.</p>
+        <div class="example"><b>Ejemplo</b><span>Flor → rosa, jazmín, clavel.</span><span>“Rosa” es hipónimo de “flor”.</span></div>
+        <p><strong>Ojo</strong> · La relación tiene dirección. Una rosa es una flor.</p>
+        <p><strong>Comprobá</strong> · Completá “Un/una ___ es un tipo de ___”.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Narración</h3><div class="grid">
+<details class="card" id="LEN-NARR" data-terms="LEN-NARR Narración">
+      <summary>Personajes, tiempo, espacio, narrador y estructura</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Ubicá quién actúa, dónde y cuándo. Identificá quién cuenta. Ordená situación inicial, conflicto y resolución.</p>
+        <div class="example"><b>Ejemplo</b><span>“Abrí el portón y vi que el perro se había escapado.” → narrador en primera persona y comienzo del conflicto.</span></div>
+        <p><strong>Ojo</strong> · Quien escribió el cuento y quien lo cuenta dentro del texto cumplen funciones distintas.</p>
+        <p><strong>Comprobá</strong> · Marcá qué se complica y qué cambia al final.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Literatura</h3><div class="grid">
+<details class="card" id="LEN-REC-LIT" data-terms="LEN-REC-LIT Literatura">
+      <summary>Comparación y personificación</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Una comparación relaciona dos cosas, muchas veces con “como”. La personificación da rasgos humanos a algo que no es humano.</p>
+        <div class="example"><b>Ejemplo</b><span>“La luna brillaba como una moneda.” → comparación.</span><span>“El viento susurró un secreto.” → personificación.</span></div>
+        <p><strong>Ojo</strong> · Fijate en el efecto de la expresión dentro de la oración.</p>
+        <p><strong>Comprobá</strong> · Señalá qué se compara o a qué se le dio un rasgo humano.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Gramática</h3><div class="grid">
+<details class="card" id="LEN-SUST" data-terms="LEN-SUST Gramática">
+      <summary>Sustantivos y clasificación</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Los sustantivos nombran seres, objetos, lugares o ideas. Un común nombra una clase. Un propio identifica y lleva mayúscula.</p>
+        <div class="example"><b>Ejemplo</b><span>“Córdoba” → propio. “Ciudad” → común. “Alegría” → abstracto. “Bandada” → colectivo.</span></div>
+        <p><strong>Ojo</strong> · Un colectivo puede estar en singular y nombrar un conjunto.</p>
+        <p><strong>Comprobá</strong> · Preguntá qué nombra esa palabra en la oración.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-ADJ" data-terms="LEN-ADJ Gramática">
+      <summary>Adjetivos y concordancia</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El calificativo dice cómo es. El gentilicio señala origen. Demostrativos, posesivos y numerales indican ubicación, pertenencia o número, entre otros valores.</p>
+        <div class="example"><b>Ejemplo</b><span>“Aquellos dos músicos cordobeses tocaron una melodía alegre.” → aquellos (demostrativo), dos (numeral), cordobeses (gentilicio), alegre (calificativo).</span></div>
+        <p><strong>Ojo</strong> · Algunos adjetivos, como “alegre”, tienen la misma forma para femenino y masculino.</p>
+        <p><strong>Comprobá</strong> · Cambiá el sustantivo de número y revisá qué palabras cambian.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-ART" data-terms="LEN-ART Gramática">
+      <summary>Artículos y determinantes</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · El artículo acompaña al sustantivo: el, la, los, las, un, una, unos, unas. Otros determinantes señalan, por ejemplo, cercanía, posesión o cantidad.</p>
+        <div class="example"><b>Ejemplo</b><span>“La mochila” → artículo. “Esa mochila” → demostrativo. “Mi mochila” → posesivo.</span><span>“Unas mochilas” → artículo indefinido plural.</span></div>
+        <p><strong>Ojo</strong> · Si te piden artículos, elegí solo los que pertenecen a esa clase.</p>
+        <p><strong>Comprobá</strong> · Identificá a qué sustantivo acompaña cada palabra.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-VERB" data-terms="LEN-VERB Gramática">
+      <summary>Verbos del modo indicativo: tiempos simples y compuestos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Identificá quién realiza la acción, cuándo y en qué modo. En un tiempo compuesto, haber va seguido de participio.</p>
+        <div class="example"><b>Ejemplo</b><span>“Leímos” → pasado, indicativo, 1.ª persona plural.</span><span>“Habíamos leído” → pluscuamperfecto del indicativo, 1.ª persona plural.</span><span>“Leíamos” → imperfecto del indicativo, 1.ª persona plural.</span></div>
+        <p><strong>Ojo</strong> · “Habíamos leído” forma una sola unidad verbal.</p>
+        <p><strong>Comprobá</strong> · Probá el pronombre: nosotros habíamos leído.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Sintaxis</h3><div class="grid">
+<details class="card" id="LEN-UNI-BI" data-terms="LEN-UNI-BI Sintaxis">
+      <summary>Oraciones unimembres y bimembres</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · La bimembre se puede dividir en sujeto y predicado. El sujeto puede estar escrito o ser tácito. La unimembre no se separa en esos dos miembros.</p>
+        <div class="example"><b>Ejemplo</b><span>“Las chicas llegaron.” → bimembre.</span><span>“Llegamos temprano.” → bimembre, sujeto tácito nosotros/nosotras.</span><span>“Llueve.” y “Una tarde de lluvia.” → unimembres.</span></div>
+        <p><strong>Ojo</strong> · La presencia de un verbo, por sí sola, no asegura que la oración sea bimembre.</p>
+        <p><strong>Comprobá</strong> · Buscá con qué sujeto concuerda el verbo o si es impersonal.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Ortografía</h3><div class="grid">
+<details class="card" id="LEN-ACENT" data-terms="LEN-ACENT Ortografía">
+      <summary>Acentuación de polisílabos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Agudas: fuerza al final. Graves: penúltima. Esdrújulas: antepenúltima. En los casos habituales, agudas llevan tilde con final vocal, n o s. Graves, con las demás consonantes. Esdrújulas, siempre.</p>
+        <div class="example"><b>Ejemplo</b><span>jar-dín → aguda. lá-piz → grave. brú-ju-la → esdrújula.</span></div>
+        <p><strong>Ojo</strong> · Primero identificá la sílaba tónica. Después mirá la última letra.</p>
+        <p><strong>Comprobá</strong> · Pronunciá la palabra y marcá dónde suena más fuerte.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-DIAC" data-terms="LEN-DIAC Ortografía">
+      <summary>Tilde diacrítica</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · La tilde diacrítica distingue usos de palabras iguales: tú/tu, él/el, mí/mi, sí/si, té/te, dé/de, sé/se, más/mas.</p>
+        <div class="example"><b>Ejemplo</b><span>“Él trajo el libro.”</span><span>“Sí, voy si puedo.”</span><span>“Te preparé un té.”</span></div>
+        <p><strong>Ojo</strong> · Revisá la función en esa oración, incluso si la palabra tiene una sola sílaba.</p>
+        <p><strong>Comprobá</strong> · Probá “él” por “esa persona”. En “el farol”, el cambio no funciona.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-BV" data-terms="LEN-BV Ortografía">
+      <summary>Uso de B y V</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Las terminaciones del imperfecto en -aba, -abas, -ábamos y -aban van con b. Después de m se escribe b y después de n se escribe v cuando aparece ese sonido.</p>
+        <div class="example"><b>Ejemplo</b><span>cantaba, caminábamos · cambio, también · invierno, enviar.</span></div>
+        <p><strong>Ojo</strong> · B y V suelen sonar igual. Si la regla no alcanza, consultá la familia o el diccionario.</p>
+        <p><strong>Comprobá</strong> · Reconocé la terminación o subrayá la consonante de antes.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-CSZ" data-terms="LEN-CSZ Ortografía">
+      <summary>Uso de C, S y Z</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Si una palabra termina en z, el plural cambia z por c antes de e. Para otras dudas, buscá la familia o consultá el diccionario.</p>
+        <div class="example"><b>Ejemplo</b><span>luz → luces.</span><span>pez → peces.</span><span>voz → voces.</span></div>
+        <p><strong>Ojo</strong> · En Córdoba, c, s y z pueden sonar igual. Guiate por la palabra y su familia.</p>
+        <p><strong>Comprobá</strong> · Volvé del plural al singular para comprobar el cambio.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-GJ" data-terms="LEN-GJ Ortografía">
+      <summary>Uso de G y J</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · G delante de e o i puede sonar como J. Para el sonido suave, usá gue/gui. La diéresis hace sonar la u en güe/güi.</p>
+        <div class="example"><b>Ejemplo</b><span>gente, girar · jefe, jirafa.</span><span>guerra, guitarra · vergüenza, pingüino.</span></div>
+        <p><strong>Ojo</strong> · Para distinguir ge/je o gi/ji, buscá la forma conocida. Recoger → recogieron, pero recojo.</p>
+        <p><strong>Comprobá</strong> · Leé el ejemplo y comprobá si la u tiene que sonar.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-H" data-terms="LEN-H Ortografía">
+      <summary>Uso de H</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · La h no suena en estas palabras. Recordá comienzos como hie- y hue-. En “ha comido”, ha es del verbo haber.</p>
+        <div class="example"><b>Ejemplo</b><span>hielo, huevo.</span><span>“Voy a casa.” / “Ha llegado a casa.”</span></div>
+        <p><strong>Ojo</strong> · Si dudás entre a y ha, mirá la palabra que sigue.</p>
+        <p><strong>Comprobá</strong> · Probá si podés cambiar “ha llegado” por “había llegado”.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-PARON" data-terms="LEN-PARON Ortografía">
+      <summary>Parónimos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Los parónimos se parecen al hablar o escribir, pero tienen sentidos distintos.</p>
+        <div class="example"><b>Ejemplo</b><span>actitud → manera de actuar.</span><span>aptitud → capacidad para hacer algo.</span></div>
+        <p><strong>Ojo</strong> · El parecido de las letras puede engañar.</p>
+        <p><strong>Comprobá</strong> · Elegí según el sentido. “Tiene aptitud para dibujar” habla de capacidad.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Puntuación</h3><div class="grid">
+<details class="card" id="LEN-PUNT" data-terms="LEN-PUNT Puntuación">
+      <summary>Coma, punto y otros signos de puntuación</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Usá comas para enumerar o llamar a alguien. Cerrá una idea con punto. Abrí y cerrá las preguntas o exclamaciones directas.</p>
+        <div class="example"><b>Ejemplo</b><span>“Traé lápiz, goma y regla.”</span><span>“Mara, ¿venís?”</span><span>“¡Qué sorpresa!”</span></div>
+        <p><strong>Ojo</strong> · Evitá separar sujeto y verbo con coma. “Las chicas llegaron”.</p>
+        <p><strong>Comprobá</strong> · Releé y comprobá si cada pregunta o exclamación tiene sus dos signos.</p>
+      </div>
+    </details>
+</div></div>
+<div class="group"><h3>Producción escrita</h3><div class="grid">
+<details class="card" id="LEN-PROD" data-terms="LEN-PROD Producción escrita">
+      <summary>Producción escrita breve: adecuación, coherencia y recursos expresivos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Subrayá qué te piden escribir. Para una historia, pensá quién está dónde, qué problema aparece, qué hace el personaje y cómo termina.</p>
+        <div class="example"><b>Ejemplo</b><span>Inicio: Mara encontró una llave.</span><span>Conflicto: la puerta estaba trabada.</span><span>Cierre: pidió ayuda y juntas abrieron la puerta.</span></div>
+        <p><strong>Ojo</strong> · Si piden una entrevista, armá preguntas y respuestas. Si piden un relato, contá acciones conectadas.</p>
+        <p><strong>Comprobá</strong> · Marcá en el texto cada requisito de la consigna.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-REV" data-terms="LEN-REV Producción escrita">
+      <summary>Revisión ortográfica, morfosintáctica y de repeticiones</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Revisá en dos vueltas. Primero, que se entienda y cumpla la consigna. Después, tildes, signos, concordancia y palabras repetidas.</p>
+        <div class="example"><b>Ejemplo</b><span>“Las luces se apagó” → “Las luces se apagaron”.</span><span>“Mara abrió la caja. Mara miró adentro.” → “Mara abrió la caja y miró adentro”.</span></div>
+        <p><strong>Ojo</strong> · En la última mirada, buscá una cosa por vez.</p>
+        <p><strong>Comprobá</strong> · Leé desde el principio y volvé a mirar el final.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-PROD-PARRAFOS" data-terms="LEN-PROD-PARRAFOS Producción escrita">
+      <summary>Escribir una historia · Párrafos</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Abrí un párrafo cuando cambie el momento, el lugar o la parte de la historia que estás contando.</p>
+        <div class="example"><b>Ejemplo</b><span>Primero, Mara encontró la llave.</span><span>Más tarde, volvió al galpón y escuchó un ruido.</span><span>Al final, descubrió de dónde venía el ruido.</span></div>
+        <p><strong>Ojo</strong> · Usá “después”, “mientras” o “al final” solo cuando ayuden a seguir el orden.</p>
+        <p><strong>Comprobá</strong> · Cada párrafo tiene una idea que podés contar en pocas palabras.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-PROD-DIALOGO" data-terms="LEN-PROD-DIALOGO Producción escrita">
+      <summary>Escribir una historia · Diálogo</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Si anunciás lo que alguien dijo, podés usar dos puntos y comillas y respetar los signos dentro del diálogo.</p>
+        <div class="example"><b>Ejemplo</b><span>Mara preguntó: "¿Escuchaste ese ruido?"</span><span>Tomás gritó: "¡Vení a ver!"</span></div>
+        <p><strong>Ojo</strong> · Abrí y cerrá las comillas. Cuidá quién está hablando en cada frase.</p>
+        <p><strong>Comprobá</strong> · Tapá los nombres y fijate si todavía se entiende el intercambio. Si no, aclaralos.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-PROD-ENTREVISTA" data-terms="LEN-PROD-ENTREVISTA Producción escrita">
+      <summary>Escribir una entrevista</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · Presentá a la persona y el tema. Hacé preguntas claras y contestá con la información de la consigna.</p>
+        <div class="example"><b>Ejemplo</b><span>¿Por qué armaron la huerta?</span><span>Queríamos aprovechar el terreno y cultivar en el barrio.</span></div>
+        <p><strong>Ojo</strong> · Una respuesta sobre el motivo pide “¿Por qué…?”, no “¿Cuándo…?”.</p>
+        <p><strong>Comprobá</strong> · Leé cada pregunta junto con su respuesta.</p>
+      </div>
+    </details>
+<details class="card" id="LEN-PROD-CIERRE" data-terms="LEN-PROD-CIERRE Producción escrita">
+      <summary>Escribir una historia · Cierre</summary>
+      <div class="content">
+        <p><strong>Recordá</strong> · En el final, mostrá qué pasó con el problema y cómo quedó el personaje. Releé todo a partir de la consigna.</p>
+        <div class="example"><b>Ejemplo</b><span>“Mara encontró la salida junto al molino. Volvió al pueblo y contó lo que había pasado.”</span></div>
+        <p><strong>Ojo</strong> · Evitá resolver el conflicto con algo que aparece de golpe y nadie conocía.</p>
+        <p><strong>Comprobá</strong> · Señalá el problema y la frase que muestra cómo se resolvió.</p>
+      </div>
+    </details>
+</div></div>
+</section>
+</main>
+<footer class="shell">Ayudamemoria de Matemática y Lengua · Basado en la lista de Contenidos del Belgrano de la app.</footer>
+<script>
+  const cards = [...document.querySelectorAll('.card')];
+  const groups = [...document.querySelectorAll('.group')];
+  const subjects = [...document.querySelectorAll('.subject')];
+  const query = document.querySelector('#query');
+  const area = document.querySelector('#area');
+  const count = document.querySelector('#count');
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+  for (const card of cards) {
+    card.searchTerms = normalize(card.textContent + ' ' + card.dataset.terms).split(' ');
+  }
+
+  function filter() {
+    const terms = normalize(query.value).split(' ').filter(Boolean);
+    let visible = 0;
+    for (const card of cards) {
+      const sameArea = !area.value || card.closest('.subject').dataset.area === area.value;
+      card.hidden = !sameArea || !terms.every(term => card.searchTerms.some(word => word.startsWith(term)));
+      if (!card.hidden) visible += 1;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('.card:not([hidden])');
+    for (const subject of subjects) subject.hidden = !subject.querySelector('.group:not([hidden])');
+    count.textContent = visible ? visible + (visible === 1 ? ' ficha' : ' fichas') : 'No encontramos fichas. Probá con otra palabra o materia.';
+  }
+
+  function reveal(id, scroll = true) {
+    const card = document.getElementById(id);
+    if (!card?.matches('.card')) return;
+    if (card.hidden) {
+      area.value = '';
+      query.value = '';
+      filter();
+    }
+    card.open = true;
+    if (scroll) {
+      card.scrollIntoView({block:'start'});
+      card.querySelector('summary').focus({preventScroll:true});
+    }
+  }
+
+  let printState;
+  window.addEventListener('beforeprint', () => {
+    if (printState) return;
+    printState = cards.map(card => card.open);
+    for (const item of [...cards, ...groups, ...subjects]) item.hidden = false;
+    for (const card of cards) card.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    if (!printState) return;
+    cards.forEach((card, index) => { card.open = printState[index]; });
+    printState = null;
+    filter();
+  });
+  document.querySelector('#print').addEventListener('click', () => window.print());
+  query.addEventListener('input', filter);
+  area.addEventListener('change', filter);
+  window.addEventListener('hashchange', () => reveal(location.hash.slice(1)));
+  document.querySelector('.jump').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash === location.hash) reveal(link.hash.slice(1));
+  });
+
+  const back = document.querySelector('#return');
+  const from = new URLSearchParams(location.search).get('desde');
+  if (from === 'temas' || from === 'rumbo') {
+    back.href = './index.html';
+    back.hidden = false;
+    back.addEventListener('click', event => {
+      if (!document.referrer || history.length < 2) return;
+      const source = new URL(document.referrer);
+      const parent = new URL('./', location.href);
+      if (source.origin === parent.origin &&
+          (source.pathname === parent.pathname || source.pathname === parent.pathname + 'index.html')) {
+        event.preventDefault();
+        history.back();
+      }
+    });
+  }
+  document.querySelector('#tools').hidden = false;
+  filter();
+  if (location.hash) reveal(location.hash.slice(1));
+</script>
+</body>
+</html>
