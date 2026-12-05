@@ -521,6 +521,7 @@
               <h3>Procedimientos y textos por revisar</h3>
               <p>Elegí un perfil individual para consultar sus respuestas avanzadas.</p>
             </section>
+            <section id="semana-belgrano-guia-adultos" class="panel" hidden><p class="eyebrow">Semana Belgrano · Revisión 2</p><h3>Guía de corrección para familias</h3><p>Solucionarios de los seis modelos, puntajes y textos de dictado. El documento de esta familia está protegido por los permisos de Google Drive; necesitás ingresar con la cuenta autorizada.</p><a class="secondary-button" href="https://drive.google.com/file/d/16zVc1PiFP4xwXzjcPiVIrLWoxLUEVe4l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Abrir guía privada de corrección</a><p>Corregí después de finalizar cada simulacro, sin mostrar las respuestas durante la prueba.</p></section>
             <section id="belgrano-family-report" class="panel" aria-live="polite"><h3>Rumbo al Belgrano · revisión adulta</h3></section>
             <section id="family-tutoring-panel" class="panel family-tutoring-panel"></section>
             <section id="family-visit-metrics" class="panel family-visit-metrics" hidden></section>
@@ -635,12 +636,12 @@
 <script>
   (function(){
     const panel=document.getElementById('semana-belgrano-final'),btn=document.getElementById('semana-belgrano-open'),help=document.getElementById('semana-belgrano-help');
-    function refresh(){panel.hidden=window.INGRESO_ACCESS_MODE==='visitor';}
+    function refresh(){panel.hidden=window.INGRESO_ACCESS_MODE==='visitor';document.getElementById('semana-belgrano-guia-adultos').hidden=window.INGRESO_ACCESS_MODE==='visitor';}
     btn.addEventListener('click',function(){
       if(window.INGRESO_ACCESS_MODE==='visitor')return;
       let mode=null;try{mode=sessionStorage.getItem('ingreso-active-profile-v1')}catch(e){}
       if(mode!=='p1'&&mode!=='p2'){help.textContent='Elegí un perfil individual antes de iniciar el simulacro.';return;}
-      location.href='./semana-belgrano-simulacros.html?desde=app';
+      location.href='./semana-belgrano-simulacros.html?desde=app&v=2';
     });
     window.addEventListener('ingreso:profile-changed',refresh);refresh();
   })();
