@@ -1,48 +1,48 @@
-const CACHE='ingreso-bm-v6-56-0-semana-belgrano';
+const CACHE='ingreso-bm-v6-57-0-manual-tips';
 
-const VERSION='6.56.0';
+const VERSION='6.57.0';
 const VERSIONED=[
-  './styles.css?v=6.56.0',
-  './styles-v6.css?v=6.56.0',
-  './badges-v6-9.css?v=6.56.0',
-  './config.js?v=6.56.0',
-  './seguridad.js?v=6.56.0',
-  './banco-v4.js?v=6.56.0',
-  './banco-v5.js?v=6.56.0',
-  './banco-v6.js?v=6.56.0',
-  './banco-v6-10.js?v=6.56.0',
-  './banco-v6-11.js?v=6.56.0',
-  './banco-v6-16.js?v=6.56.0',
-  './banco-v6-17-belgrano.js?v=6.56.0',
-  './banco-v6-21.js?v=6.56.0',
-  './banco-refuerzo-noviembre.js?v=6.56.0',
-  './data/ejercicios-refuerzo-noviembre.json?v=6.56.0',
-  './respuestas-v6-21.js?v=6.56.0',
-  './data/ejercicios-prioridades-octubre.json?v=6.56.0',
-  './pedagogy-v6-18.js?v=6.56.0',
-  './rumbo-belgrano.js?v=6.56.0',
-  './rumbo-belgrano.css?v=6.56.0',
-  './app.js?v=6.56.0',
-  './desafios-fracciones.css?v=6.56.0',
-  './desafios-fracciones.js?v=6.56.0',
-  './data/desafios-fracciones.json?v=6.56.0',
-  './data/desafios-modelo.json?v=6.56.0',
-  './data/desafios-repaso-opcional.json?v=6.56.0',
-  './data/desafios-finales.json?v=6.56.0',
-  './data/desafios-ortografia.json?v=6.56.0',
-  './data/desafios-comprobacion.json?v=6.56.0',
+  './styles.css?v=6.57.0',
+  './styles-v6.css?v=6.57.0',
+  './badges-v6-9.css?v=6.57.0',
+  './config.js?v=6.57.0',
+  './seguridad.js?v=6.57.0',
+  './banco-v4.js?v=6.57.0',
+  './banco-v5.js?v=6.57.0',
+  './banco-v6.js?v=6.57.0',
+  './banco-v6-10.js?v=6.57.0',
+  './banco-v6-11.js?v=6.57.0',
+  './banco-v6-16.js?v=6.57.0',
+  './banco-v6-17-belgrano.js?v=6.57.0',
+  './banco-v6-21.js?v=6.57.0',
+  './banco-refuerzo-noviembre.js?v=6.57.0',
+  './data/ejercicios-refuerzo-noviembre.json?v=6.57.0',
+  './respuestas-v6-21.js?v=6.57.0',
+  './data/ejercicios-prioridades-octubre.json?v=6.57.0',
+  './pedagogy-v6-18.js?v=6.57.0',
+  './rumbo-belgrano.js?v=6.57.0',
+  './rumbo-belgrano.css?v=6.57.0',
+  './app.js?v=6.57.0',
+  './desafios-fracciones.css?v=6.57.0',
+  './desafios-fracciones.js?v=6.57.0',
+  './data/desafios-fracciones.json?v=6.57.0',
+  './data/desafios-modelo.json?v=6.57.0',
+  './data/desafios-repaso-opcional.json?v=6.57.0',
+  './data/desafios-finales.json?v=6.57.0',
+  './data/desafios-ortografia.json?v=6.57.0',
+  './data/desafios-comprobacion.json?v=6.57.0',
   './simulacro-final-matematica.html',
   './simulacro-final-matematica-2.html',
   './simulacro-final-lengua.html',
-  './simulacros.js?v=6.56.0',
-  './testeo.js?v=6.56.0',
-  './reportes-ejercicios.js?v=6.56.0',
-  './ui-v6.js?v=6.56.0',
-  './ui-v6-4.js?v=6.56.0',
-  './adaptive-v6-8.js?v=6.56.0',
-  './choice-order-v6-8-2.js?v=6.56.0',
-  './badges-v6-9.js?v=6.56.0',
-  './data/habilidades.json?v=6.56.0'
+  './simulacros.js?v=6.57.0',
+  './testeo.js?v=6.57.0',
+  './reportes-ejercicios.js?v=6.57.0',
+  './ui-v6.js?v=6.57.0',
+  './ui-v6-4.js?v=6.57.0',
+  './adaptive-v6-8.js?v=6.57.0',
+  './choice-order-v6-8-2.js?v=6.57.0',
+  './badges-v6-9.js?v=6.57.0',
+  './data/habilidades.json?v=6.57.0'
 ];
 
 const STATIC=[
@@ -50,6 +50,7 @@ const STATIC=[
   './index.html',
   './manifest.webmanifest',
   './semana-belgrano-simulacros.html',
+  './manual-de-tips.html',
   './assets/icon.svg',
   './data/ejercicios.json'
 ];
@@ -76,6 +77,10 @@ async function networkFirst(request){
   }catch(error){
     const cached=await cache.match(request);
     if(cached) return cached;
+    if(new URL(request.url).pathname.endsWith('/manual-de-tips.html')){
+      const manual=await cache.match('./manual-de-tips.html');
+      if(manual) return manual;
+    }
     if(request.mode==='navigate'){
       const fallback=await cache.match('./index.html');
       if(fallback) return fallback;
