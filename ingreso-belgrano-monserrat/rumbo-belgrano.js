@@ -1953,12 +1953,13 @@
       if(!t){
         const rec=recommend(pid,profile,now);
         const recGroup=groups.find(g=>g.id===rec);
-        root.innerHTML=(typeof window!=='undefined'&&window.INGRESO_ACCESS_MODE==='visitor'?'':weekHtml(w,pid,profile,now))+'<div class="rb-recommend"><p class="eyebrow">Tu recorrido de hoy</p><h3>'+(recGroup?'Una propuesta para hoy: '+escape(recGroup.title):'¡Buen trabajo!')+'</h3><p>'+(recGroup?'Elegí uno o dos momentos cortos de práctica. Podés alternar con Lengua y parar cuando lo necesites.':'Ya recorriste las actividades disponibles. Podés consultar Temas o hacer un simulacro.')+'</p>'+(recGroup?button('start','Empezar práctica sugerida',rec,true):'')+'</div>'+
+        const visitor=typeof window!=='undefined'&&window.INGRESO_ACCESS_MODE==='visitor';
+        root.innerHTML=(visitor?'':weekHtml(w,pid,profile,now)+'<details class="rb-extra"><summary>Más prácticas y recursos</summary>')+'<div class="rb-recommend"><p class="eyebrow">Tu recorrido de hoy</p><h3>'+(recGroup?'Una propuesta para hoy: '+escape(recGroup.title):'¡Buen trabajo!')+'</h3><p>'+(recGroup?'Elegí uno o dos momentos cortos de práctica. Podés alternar con Lengua y parar cuando lo necesites.':'Ya recorriste las actividades disponibles. Podés consultar Temas o hacer un simulacro.')+'</p>'+(recGroup?button('start','Empezar práctica sugerida',rec,true):'')+'</div>'+
           '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+button('writer','Taller de escritores')+button('exams','Simulacros abiertos')+'</div><details class="rb-work"><summary><strong>Repaso del programa Belgrano</strong></summary><p>Elegí uno o dos temas por día. No hace falta repetir todo.</p><h4>Matemática</h4><p>Naturales y divisibilidad · fracciones y decimales · proporcionalidad directa · medidas · triángulos, polígonos y perímetros · ángulos y sistema sexagesimal · problemas de varios pasos.</p><h4>Lengua</h4><p>Comprensión literal e inferencial · géneros, tramas y funciones · conectores y referentes · clases de palabras y verbos · oraciones unimembres y bimembres · paratextos · ortografía y puntuación · escritura narrativa y otros géneros.</p><p>Para repasar un tema puntual, entrá a Temas; para practicar una historia, entrá a Taller de escritores.</p></details><div class="rb-grid">'+groups.map(g=>{
             const next=nextTask(g.id,profile,now);
             return '<article class="rb-card"><span class="rb-icon" aria-hidden="true">'+escape(g.icon)+'</span><h3>'+escape(g.title)+'</h3><p>'+escape(g.desc)+'</p>'+
               button('start',next?'Practicar':g.id==='ret'?'Disponible más adelante':'Actividad realizada',g.id,false,!next)+'</article>';
-          }).join('')+'</div>';
+          }).join('')+'</div>'+(visitor?'':'</details>');
         if(w.group)root.insertAdjacentHTML('afterbegin','<p class="rb-message">Podés elegir otra actividad o descansar. No hace falta repetir lo que ya hiciste.</p>');
         return;
       }
