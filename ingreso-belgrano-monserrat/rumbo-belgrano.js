@@ -3332,6 +3332,11 @@
     "guided": false
   }
 ];
+  // Modelos visuales se muestran solamente después de entregar.
+  for(const t of finalBank){
+    if(t.topic==='sombra')t.pedagogy.visual=t.prompt.includes('Dos rectángulos')?{type:'bar',parts:8,selected:4,unit:'1',label:'4 de 8 partes iguales'}:{type:'bar',parts:6,selected:2,unit:'1',label:'2 sombreadas de 6 partes iguales'};
+    else if(['resta','division','sexagesimal','multdec'].includes(t.topic))t.pedagogy.visual={type:'table',rows:t.pedagogy.steps.map((x,i)=>['Paso '+(i+1),x])};
+  }
   const paperKey='__paper2024_20261206';
   const paper=p=>p?.belgranoPath?.reviews?.[paperKey]?.paper||null;
   const topicNames={"resta":"Restas y desagrupación","multdec":"Multiplicación decimal","multnat":"Multiplicación natural","division":"Cociente y resto","lengmat":"Lenguaje matemático","entero":"Reconstrucción del entero","verbo":"Accidentes del verbo","ortogj":"G/J","ortobv":"B/V","paratexto":"Paratextos de noticia","comillas":"Comillas","diacritica":"Si/sí","punto":"Tipos de punto","reformulacion":"Reformulación","sombra":"Figuras sombreadas","triangulos":"Ángulos de triángulos","angulos":"Clasificación y relaciones de ángulos","sexagesimal":"Sistema sexagesimal","longitud":"Longitud","proporcionalidad":"Proporcionalidad","combinadas":"Jerarquía de operaciones","divdecimal":"Divisor decimal","fradec":"Fracción a decimal","conectores":"Conectores","oraciones":"Oraciones y concordancia","articulos":"Artículos y determinantes","sustantivos":"Sustantivos","ortocsz":"C/S/Z","ortoh":"H","semantica":"Sinónimos y antónimos","dialogo":"Puntuación de diálogo"};
@@ -3344,14 +3349,15 @@
     let state='Pendiente de comprobar';
     if(bad)state=good>=2?'En consolidación':'Requiere refuerzo';
     else if(good===1)state='Evidencia favorable inicial';
-    else if(good>=2)state=good>=3&&autonomous>=3?'Consolidado':'En consolidación';
+    else if(good>=2)state=good>=3&&rows.filter((x,i)=>outcomes[i]===true&&x.r.autonomous).length>=3?'Consolidado':'En consolidación';
     return {state,good,bad,pending:rows.length-valid.length,attempts:rows.length,autonomous};
   }
   function finalNext(group,p,now=Date.now()){
     const dayNo=calendarDay(now);if(dayNo>=10)return null;
     const config=paper(p), all=finalBank.filter(t=>t.group===group&&!records(p)[t.id]);
     const dayRows=Object.values(records(p)).filter(r=>r.group===group&&calendarDay(r.at)===dayNo&&new Date(r.at).getFullYear()===2026);
-    const cap=dayNo===9?3:group==='personal'?8:4;
+    const cap=dayNo===9?3:group==='personal'?(dayNo===8?7:8):4;
+    if(dayNo===9&&Object.values(records(p)).filter(r=>['personal','check'].includes(r.group)&&calendarDay(r.at)===dayNo).length>=3)return null;
     if(dayRows.length>=cap)return null;
     const mathRatio=config?.mathRatio??0.5, mathTarget=Math.round(cap*mathRatio);
     const mathDone=dayRows.filter(r=>byId.get(r.id)?.area==='matematica').length;
@@ -3362,7 +3368,7 @@
     const available=all.filter(t=>order.includes(t.topic));
     const pool=available.filter(t=>t.area===area);
     const candidates=pool.length?pool:available;
-    const score=t=>{const st=finalStatus(t.topic,p);return 100-order.indexOf(t.topic)*2+(st.bad?12:0)-(st.good>=2?35:0)-st.attempts*8;};
+    const score=t=>{const st=finalStatus(t.topic,p);return 100-order.indexOf(t.topic)*2+(st.bad?10:0)-(st.good>=2?35:0)-st.attempts*12-(st.pending?8:0);};
     return candidates.sort((a,b)=>score(b)-score(a)||a.id.localeCompare(b.id))[0]||null;
   }
   function finalPanel(p,now){
@@ -3463,8 +3469,8 @@
     }
     return {answers,reviews};
   }
-  let workspace=null;
-  function reset(root){workspace=null;if(root){root.innerHTML='';root.onclick=null;root.oninput=null;root.onchange=null;}}
+  let workspace=null,adultPaperProfile=null;
+  function reset(root){workspace=null;adultPaperProfile=null;if(root){root.innerHTML='';root.onclick=null;root.oninput=null;root.onchange=null;}}
   function button(action,label,value='',primary=false,disabled=false){
     return '<button type="button" class="'+(primary?'primary-button':'secondary-button')+'" data-rb-action="'+escape(action)+'" data-rb-value="'+escape(value)+'"'+(disabled?' disabled':'')+'>'+escape(label)+'</button>';
   }
@@ -3560,6 +3566,7 @@
   const examNames={MA:'Matemática A',LA:'Lengua A',MB:'Matemática B',LB:'Lengua B',MC:'Matemática C',LC:'Lengua C'};
   const finalTips=[['Antes de responder','Leé toda la consigna. Identificá qué se pide y cómo hay que responder: escribir, marcar, transcribir o justificar.'],['Matemática','Anotá los cálculos. Si hay fracciones, identificá el entero; si hay un perímetro, seguí el contorno exterior. Revisá unidades y operaciones.'],['Lengua','Volvé al texto para verificar información. Si piden un ejemplo, escribí uno. Revisá tildes, mayúsculas, verbos y signos.'],['Entrevista','Relacioná preguntas y respuestas con el texto; respetá título, bajada y epígrafe cuando se soliciten.'],['Al entregar','Comprobá que no queden consignas sin leer y que tu letra sea legible.']];
   function weekHtml(w,pid,p,now){const today=calendarDay(now),chosen=weekDays.find(d=>d.n===(w.weekDay||today))||weekDays[0];const sug=weekSuggest(pid,p,now);
+    if(today>=11)return '<section class="rb-week"><h3>¡Llegó el día!</h3><p>Confiá en todo lo que aprendiste. Leé con calma y hacé lo mejor que puedas.</p>'+button('week-tips','Ayudamemoria opcional')+'</section>';
     const action=id=>{if(examNames[id])return '<a class="secondary-button rb-week-exam" href="./semana-belgrano-simulacros.html?desde=app&amp;v=2&amp;modelo='+id+'">'+examNames[id]+' · 100 puntos</a>';if(id==='reviews')return button('reviews','Mis devoluciones');if(id==='tips')return button('week-tips','Consejos para el examen');if(id==='writer')return button('writer','Taller de producción escrita');if(id==='suggested')return sug?button('start','Práctica sugerida',sug,true):'';const g=groups.find(x=>x.id===id);return g&&nextTask(id,p,now)?button('start',g.title,id):'';};
     return '<section class="rb-week"><p class="eyebrow">5 al 11 de diciembre · Ingreso 2027</p><h3>Semana Belgrano</h3><p>Elegí el momento de hoy. Las prácticas son alternativas: no hace falta hacerlas todas.</p><div class="rb-week-days" role="group" aria-label="Elegir jornada">'+weekDays.map(d=>'<button type="button" class="secondary-button" data-rb-action="week-day" data-rb-value="'+d.n+'" aria-pressed="'+(d.n===chosen.n)+'">'+d.name+' '+d.n+(d.n===today?' · Hoy':'')+'</button>').join('')+'</div><h4>'+chosen.name+' '+chosen.n+' · '+chosen.title+'</h4>'+chosen.slots.map(([time,label,ids])=>'<div class="rb-week-slot"><p class="eyebrow">'+escape(time)+'</p><strong>'+escape(label)+'</strong><div class="rb-week-actions">'+ids.map(action).join('')+'</div>'+(ids.length&&ids.every(id=>!action(id))?'<p>Podés leer tus devoluciones o descansar.</p>':'')+'</div>').join('')+'<p><small>Si hiciste un simulacro en papel, no hace falta volver a resolverlo en pantalla. Entregalo a una persona adulta para la corrección.</small></p></section>';}
   function render(root,pid,profile,commit,now=Date.now()){
@@ -3572,6 +3579,7 @@
     const current=()=>byId.get(w.taskId);
     const draft=()=>w.drafts[w.taskId]||(w.drafts[w.taskId]={startedAt:Date.now()});
     function start(group){
+      if((group==='personal'||group==='check')&&calendarDay(now)>=10)return;
       if(!groups.some(g=>g.id===group))return;
       const t=nextTask(group,profile,now);w.group=group;w.taskId=t?.id||null;w.step=0;w.feedback=null;w.showReviews=false;w.showWriter=false;w.showExams=false;draw();
     }
@@ -3638,7 +3646,7 @@
       else{
         if(t.mode==='parcial')form+=field('plan','¿Cómo lo resolverías? Anotá una idea o las cuentas (opcional).',true);
         if(t.format==='pair')form+=field('answer',t.labels[0])+field('answer2',t.labels[1]);
-        else form+=field('answer','Tu resultado (sin unidad; podés usar coma decimal)');
+        else form+=field('answer',t.personal?'Resultado numérico (anotá la unidad en el procedimiento, si corresponde)':'Tu resultado (sin unidad; podés usar coma decimal)');
         if(t.mode==='autonoma')form+=field('plan',t.pedagogy?'Anotá tus cuentas y cómo lo pensaste (obligatorio). Podés hacerlo primero en papel.':'Si querés, anotá cómo lo pensaste. También podés resolver en papel.',true);
       }
       // Do not expose a topic or solution to the learner before submission in mixed practice.
@@ -3683,16 +3691,25 @@
   }
   const reviewValues=['sin_evidencia','logrado','en_desarrollo','revisar'];
   const reviewLabels={sin_evidencia:'Sin evidencia suficiente',logrado:'Logrado',en_desarrollo:'En desarrollo',revisar:'Para revisar'};
+  function hidePaper(){adultPaperProfile=null;}
   function report(root,pid,profile,commit){
     if(!root)return;
     root.onclick=null;
     if(!['p1','p2'].includes(pid)||!profile){root.innerHTML='<h3>Rumbo al Belgrano · revisión adulta</h3><p>Elegí un perfil individual.</p>';return;}
     const path=readPath(profile),rows=Object.values(path.answers||{}).filter(r=>byId.has(r.id)).sort((a,b)=>b.at-a.at);
-    if(!rows.length){root.innerHTML=paperReport(profile)+'<p>Todavía no hay resoluciones guardadas en esta etapa.</p>';return;}
+    const gate='<section class="rb-work"><h3>Mapa pedagógico · para personas adultas</h3><p>Contiene observaciones de evaluación y orientaciones de acompañamiento.</p><button type="button" class="secondary-button" data-rb-paper="open">Abrir mapa para familias</button></section>';
+    const map=adultPaperProfile===pid?'<button type="button" class="secondary-button" data-rb-paper="close">Ocultar mapa</button>'+paperReport(profile):gate;
+    const mapAction=e=>{const action=e.target?.closest?.('[data-rb-paper]')?.dataset?.rbPaper;if(!action)return false;
+      if(action==='close'){adultPaperProfile=null;report(root,pid,profile,commit);return true;}
+      if(action==='open'&&typeof window!=='undefined'&&window.confirm('¿Sos una persona adulta responsable del acompañamiento?')&&window.confirm('Este diagnóstico no debe mostrarse a estudiantes. ¿Querés continuar?')){adultPaperProfile=pid;report(root,pid,profile,commit);}
+      return true;
+    };
+    if(!rows.length){root.innerHTML=map+'<p>Todavía no hay resoluciones guardadas en esta etapa.</p>';root.onclick=mapAction;return;}
     const objective=rows.filter(r=>typeof r.correct==='boolean');
     const independent=objective.filter(r=>r.autonomous);
+    const rubric=['Cumplimiento de la consigna','Título (si se pide)','Inicio, nudo y desenlace','Coherencia','Cohesión','Conectores','Narrador','Tiempos verbales','Personajes','Diálogos y puntuación','Ortografía','Vocabulario','Revisión'];
     const select=(key,label,old)=>'<label class="rb-field">'+label+'<select data-rb-review="'+key+'">'+reviewValues.map(v=>'<option value="'+v+'"'+((old?.[key]||'sin_evidencia')===v?' selected':'')+'>'+reviewLabels[v]+'</option>').join('')+'</select></label>';
-    root.innerHTML=paperReport(profile)+'<h3>Rumbo al Belgrano · revisión adulta</h3><p>'+rows.length+' entregas guardadas · '+objective.filter(r=>r.correct).length+'/'+objective.length+' resultados objetivos correctos · '+independent.filter(r=>r.correct).length+'/'+independent.length+' en modalidad autónoma.</p><p>Las respuestas numéricas se comprueban; comprensión, estrategia y cálculo escrito requieren revisión adulta. No se modifica el dominio histórico.</p>'+
+    root.innerHTML=map+'<h3>Rumbo al Belgrano · revisión adulta</h3><p>'+rows.length+' entregas guardadas · '+objective.filter(r=>r.correct).length+'/'+objective.length+' resultados objetivos correctos · '+independent.filter(r=>r.correct).length+'/'+independent.length+' en modalidad autónoma.</p><p>Las respuestas numéricas se comprueban; comprensión, estrategia y cálculo escrito requieren revisión adulta. No se modifica el dominio histórico.</p>'+
       rows.map(r=>{
         const t=byId.get(r.id),old=path.reviews?.[r.id];
         const display=Array.isArray(r.answer)?r.answer.join(' · '):r.answer;
@@ -3701,17 +3718,23 @@
           Object.entries(r.reasoning||{}).filter(([,v])=>v).map(([k,v])=>'<p><strong>'+escape({data:'Datos',goal:'Pregunta',plan:'Procedimiento'}[k]||k)+':</strong> '+escape(v)+'</p>').join('')+
           '<p><strong>Modelo:</strong> '+escape(t.solution)+'</p><p><strong>Acompañamiento:</strong> '+escape(modes[r.mode])+(r.hintUsed?' · pidió pista':'')+'</p>'+
           select('comprehension','Comprensión de la consigna',old)+select('strategy','Elección de operaciones / estrategia',old)+select('calculation','Ejecución / producción',old)+
+          (t.group==='writer'?'<details><summary>Guía cualitativa del cuento</summary>'+rubric.map((label,i)=>'<label class="rb-field">'+escape(label)+'<select data-rb-rubric="'+i+'">'+[['','Sin observar'],['logrado','Logrado'],['en_desarrollo','En desarrollo'],['revisar','Para revisar'],['no_aplica','No corresponde']].map(([v,l])=>'<option value="'+v+'"'+((old?.rubric?.[i]||'')===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label>').join('')+'</details>':'')+
+          '<label class="rb-field">Para la estudiante: lo que hizo bien<textarea data-rb-review="good" rows="3">'+escape(old?.feedback?.good||'')+'</textarea></label><label class="rb-field">Para la estudiante: cómo seguir aprendiendo<textarea data-rb-review="improve" rows="3">'+escape(old?.feedback?.improve||'')+'</textarea></label><label class="rb-field">Explicaciones (una por línea)<textarea data-rb-review="steps" rows="4">'+escape((old?.feedback?.steps||[]).join('\n'))+'</textarea></label>'+
           '<label class="rb-field">Observación adulta (opcional)<textarea data-rb-review="note" rows="3" maxlength="1000">'+escape(old?.note||'')+'</textarea></label>'+
           '<button type="button" class="secondary-button" data-rb-save-review="'+escape(r.id)+'">Guardar revisión</button><small data-rb-review-status role="status"></small></details>';
       }).join('');
     root.onclick=e=>{
+      if(mapAction(e))return;
       const button=e.target?.closest?.('[data-rb-save-review]');if(!button)return;
       const id=button.dataset.rbSaveReview,row=button.closest('[data-rb-review-row]');if(!row||!records(profile)[id])return;
-      const previous=path.reviews?.[id];const review={at:Date.now(),...(previous?.feedback?{feedback:previous.feedback}:{})};for(const key of ['comprehension','strategy','calculation']){const v=row.querySelector('[data-rb-review="'+key+'"]')?.value;review[key]=reviewValues.includes(v)?v:'sin_evidencia';}
+      const previous=path.reviews?.[id];const review={...previous,at:Date.now()};for(const key of ['comprehension','strategy','calculation']){const v=row.querySelector('[data-rb-review="'+key+'"]')?.value;review[key]=reviewValues.includes(v)?v:'sin_evidencia';}
+      const get=k=>row.querySelector('[data-rb-review="'+k+'"]');
+      if(get('good')&&get('improve')&&get('steps')){const good=get('good').value.trim(),improve=get('improve').value.trim(),steps=get('steps').value.split('\n').map(x=>x.trim()).filter(Boolean);if(good||improve||steps.length)review.feedback={good,improve,steps};}
+      if(byId.get(id)?.group==='writer'&&row.querySelectorAll){const fields=[...row.querySelectorAll('[data-rb-rubric]')];if(fields.length)review.rubric=fields.map(x=>x.value);}
       review.note=String(row.querySelector('[data-rb-review="note"]')?.value||'').slice(0,1000);
       const status=row.querySelector('[data-rb-review-status]');
       if(commit('review',id,review)===true){if(status)status.textContent=' Revisión guardada.';}else if(status)status.textContent=' No se pudo guardar.';
     };
   }
-  return {groups,tasks,byId,nextTask,recommend,retDue,evaluate,makeRecord,mergePaths,render,report,reset,finalBank,finalStatus,finalNext,selectedTips,paperKey};
+  return {groups,tasks,byId,nextTask,recommend,retDue,evaluate,makeRecord,mergePaths,render,report,reset,finalBank,finalStatus,finalNext,selectedTips,paperKey,hidePaper};
 });
