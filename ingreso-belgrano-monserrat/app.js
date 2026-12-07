@@ -3242,6 +3242,7 @@
   }
 
   function isCorrect(e, answer) {
+    if(e.tipo==='choice')return Array.isArray(e.opciones)&&e.opciones.includes(answer)&&[e.respuesta,...(e.alternativas||[])].includes(answer);
     const checked = window.IngresoAnswers?.check(e, answer);
     if (typeof checked === 'boolean') return checked;
     const accepted = [e.respuesta, ...(e.alternativas || [])].map(normalizeAnswer);
