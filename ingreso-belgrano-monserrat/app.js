@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.59.0';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.60.0';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.59.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.60.0').catch(() => {});
   }
 
   function bindUI() {
@@ -642,7 +642,7 @@
     const status = activeMode === 'together'
       ? '<span class="level unseen">Disponible</span>'
       : `<span class="level ${analysisLevelClass(summary.pedagogy)}">${escapeHtml(learnerStatusShort(summary.pedagogy))}</span>`;
-    return `<article class="skill-card" data-skill-card="${escapeHtml(skill.id)}"><div class="skill-card-top"><strong>${escapeHtml(skill.nombre)}</strong>${status}</div>${description}<div class="school-badges">${badges}</div><div class="skill-resource-actions">${videoButton}<a class="text-button" href="./manual-de-tips.html?desde=temas#${encodeURIComponent(skill.id)}">Ver tip</a>${practiceButton}</div>${stage}</article>`;
+    return `<article class="skill-card" data-skill-card="${escapeHtml(skill.id)}"><div class="skill-card-top"><strong>${escapeHtml(skill.nombre)}</strong>${status}</div>${description}<div class="school-badges">${badges}</div><div class="skill-resource-actions">${videoButton}${window.AulaTips?.has(skill.id)?`<button class="secondary-button" type="button" data-tip-id="${escapeHtml(skill.id)}">Tip rápido</button>`:""}${practiceButton}</div>${stage}</article>`;
   }
 
   function handleSkillResourceAction(event) {
