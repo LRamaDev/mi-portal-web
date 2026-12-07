@@ -3676,7 +3676,7 @@
         {
           "kind": "orth-diacritic-write",
           "title": "Monosílabo en contexto",
-          "prompt": "Escribí solamente la palabra que falta, con o sin tilde, según su significado.",
+          "prompt": "Completá con un posesivo de primera persona del singular que concuerde con «compañeros».",
           "context": "El trabajo fue realizado por ___ compañeros.",
           "expected": "mis",
           "alternate": "mí",
@@ -4725,7 +4725,7 @@
         {
           "kind": "orth-rewrite",
           "title": "Revisar un texto breve",
-          "prompt": "Corregí el error del texto. Escribí la oración completa con sus tildes, concordancia y puntuación.",
+          "prompt": "Reemplazá la segunda aparición de «Primero» por «Después» y conservá el resto del texto.",
           "sentence": "Primero caminamos al museo. Primero miramos los cuadros.",
           "expected": "Primero caminamos al museo. Después miramos los cuadros.",
           "skill": "LEN-REV",
@@ -4773,7 +4773,7 @@
         {
           "kind": "orth-rewrite",
           "title": "Revisar un texto breve",
-          "prompt": "Corregí el error del texto. Escribí la oración completa con sus tildes, concordancia y puntuación.",
+          "prompt": "Corregí las tildes y separá las dos acciones con un punto. Conservá el conector «Después».",
           "sentence": "El sabado leimos una historia despues escribimos una reseña.",
           "expected": "El sábado leímos una historia. Después escribimos una reseña.",
           "skill": "LEN-REV",
