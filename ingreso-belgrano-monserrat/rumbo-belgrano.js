@@ -1182,7 +1182,7 @@
       "points": 7
     },
     {
-      "prompt": "Un triángulo isósceles tiene dos lados iguales de 9 cm y una base de 6 cm. El ángulo del vértice mide 48°. Calculá su perímetro y cada ángulo de la base.",
+      "prompt": "a) Un triángulo isósceles tiene dos lados iguales de 9 cm y una base de 6 cm. Calculá su perímetro. b) En otro triángulo isósceles, el ángulo del vértice mide 48°. Calculá cada ángulo de la base.",
       "points": 8
     },
     {
