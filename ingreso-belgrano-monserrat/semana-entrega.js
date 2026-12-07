@@ -1,5 +1,5 @@
 (function(root,factory){
- const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else {root.IngresoSemanaEntrega=api;api.init(root);}
+ const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else {root.IngresoSemanaEntrega=api;api.init(root);api.initFamily(root);}
 })(typeof window!=='undefined'?window:globalThis,function(){
 'use strict';
 const MODELS=['MA','LA','MB','LB','MC','LC'];
@@ -78,5 +78,33 @@ function init(w){
  d.querySelector('#export').onclick=()=>{save();const lines=[e.options[e.selectedIndex].text,'Perfil '+p.value,...draftRows().map(r=>r.prompt+'\nRespuesta: '+(r.answer||'[Sin responder]'))];const url=w.URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));const a=d.createElement('a');a.href=url;a.download=e.value+'_perfil'+p.value+'.txt';a.click();w.URL.revokeObjectURL(url);};
  d.querySelector('#print').onclick=()=>w.print();load();
 }
-return {init,submit,sameAnswers,localKey,allowed,MODELS,TABLE};
+function initFamily(w){
+ const d=w.document, panel=d.getElementById('week-cloud-deliveries');if(!panel)return;
+ const btn=panel.querySelector('button'),result=panel.querySelector('[data-deliveries]');if(!btn||!result)return;
+ let generation=0;
+ const current=()=>{try{return w.sessionStorage.getItem('ingreso-active-profile-v1');}catch{return null;}};
+ const reset=()=>{generation++;result.replaceChildren();btn.disabled=false;panel.hidden=w.INGRESO_ACCESS_MODE==='visitor';};
+ w.addEventListener('ingreso:profile-changed',reset);
+ d.addEventListener('click',e=>{const nav=e.target?.closest?.('[data-nav]');if(nav&&nav.dataset.nav!=='familia')reset();});
+ btn.onclick=async()=>{
+   const pid=current();if(w.INGRESO_ACCESS_MODE==='visitor'||!['p1','p2'].includes(pid))return;
+   if(!w.confirm('¿Sos una persona adulta responsable?')||!w.confirm('Las respuestas se consultan para la revisión familiar. ¿Continuar?'))return;
+   const g=++generation;btn.disabled=true;result.textContent='Consultando entregas…';
+   try{
+     const cfg=w.INGRESO_CONFIG||{},c=w.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+     const {data:auth,error:authError}=await c.auth.getUser();if(authError||!auth?.user)throw Error('Ingresá con tu cuenta familiar.');
+     const {data,error}=await c.from(TABLE).select('model_id,submission_id,submitted_at,answers').eq('user_id',auth.user.id).eq('profile_id',pid).order('submitted_at',{ascending:false}).limit(50);
+     if(error)throw Error(error.message);
+     if(g!==generation||current()!==pid)return;result.replaceChildren();
+     if(!data?.length){result.textContent='Todavía no hay simulacros entregados en este perfil.';return;}
+     for(const row of data){
+       const details=d.createElement('details'),summary=d.createElement('summary');summary.textContent=row.model_id+' · '+new Date(row.submitted_at).toLocaleString('es-AR')+' · '+row.answers.filter(r=>r.answer.trim()).length+'/'+row.answers.length+' consignas respondidas';details.append(summary);
+       for(const item of row.answers){const title=d.createElement('p'),answer=d.createElement('p');title.textContent=item.prompt;title.style.fontWeight='bold';answer.textContent=item.answer||'[Sin responder]';answer.style.whiteSpace='pre-wrap';details.append(title,answer);}
+       result.append(details);
+     }
+   }catch(err){if(g===generation)result.textContent='No se pudieron consultar las entregas. '+String(err?.message||err);}
+   finally{if(g===generation)btn.disabled=false;}
+ };reset();
+}
+return {init,initFamily,submit,sameAnswers,localKey,allowed,MODELS,TABLE};
 });
