@@ -2324,11 +2324,11 @@
       "tipo": "choice",
       "opciones": [
         "\"Che, directora, dejanos usar el patio en el recreo porque nos aburrimos adentro\".",
-        "\"Estimada señora directora:\\nLe solicitamos formalmente la autorización para realizar actividades en el patio durante el recreo largo\".",
+        "\"Estimada señora directora:\nLe solicitamos formalmente la autorización para realizar actividades en el patio durante el recreo largo\".",
         "\"Hola señora, queríamos pedirle si podemos ir al patio a jugar al fútbol un rato\".",
         "\"señora directora: Mande permiso para ir al patio ahora mismo\"."
       ],
-      "respuesta": "\"Estimada señora directora:\\nLe solicitamos formalmente la autorización para realizar actividades en el patio durante el recreo largo\".",
+      "respuesta": "\"Estimada señora directora:\nLe solicitamos formalmente la autorización para realizar actividades en el patio durante el recreo largo\".",
       "lote": "prioridades-22-octubre"
     },
     {
