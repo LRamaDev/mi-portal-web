@@ -48,7 +48,7 @@ test('navegación, guardado, privacidad de modo conjunto, simulacros y versión'
  assert.match(html,/id="belgrano-family-report"/);assert.match(html,/id="week-plan-content"/);
  assert.match(app,/activeMode!==pid\|\|!\['p1','p2'\]/);
  assert.match(app,/profile\.belgranoPath\|\|=/);assert.match(read('ui-v6-4.js'),/IngresoBelgrano\.mergePaths/);
- assert.match(html,/rumbo-belgrano\.js\?v=6\.59\.0/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.59\.0/);
+ assert.match(html,/rumbo-belgrano\.js\?v=6\.60\.2/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.60\.2/);
  new vm.Script(app);new vm.Script(read('rumbo-belgrano.js'));new vm.Script(read('ui-v6-4.js'));
  const root={innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_where,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
  const p={belgranoPath:{answers:{},reviews:{}}};
