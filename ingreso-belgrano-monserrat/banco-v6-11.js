@@ -8,7 +8,7 @@
     ['MAT-MED-LONG', 'comun', 2, '¿Cuántos centímetros hay en 2,5 metros?', ['250','25','2.500','0,25'], '250', 'Cada metro contiene 100 centímetros.', '2,5 × 100 = 250 cm.'],
     ['MAT-MED-LONG', 'comun', 3, 'Una cinta mide 3 m 40 cm. Si se cortan 85 cm, ¿cuánto queda?', ['255 cm','325 cm','425 cm','240 cm'], '255 cm', 'Convertí primero todo a centímetros.', '340 − 85 = 255 cm.'],
     ['MAT-SEX', 'belgrano', 2, '¿Cuánto es 84° − 39°?', ['45°','55°','43°','123°'], '45°', 'Restá los grados.', '84 − 39 = 45°.'],
-    ['MAT-SEX', 'belgrano', 3, '¿Cuánto es 35° 40′ + 18° 35′?', ['54° 15′','53° 75′','54° 05′','52° 15′'], '54° 15′', '60 minutos forman un grado.', '75′ = 1° 15′; el total es 54° 15′.'],
+    ['MAT-SEX', 'belgrano', 3, '¿Cuánto es 35° 40′ + 18° 35′? Elegí el resultado expresado con menos de 60 minutos.', ['54° 15′','53° 75′','54° 05′','52° 15′'], '54° 15′', '60 minutos forman un grado.', '75′ = 1° 15′; el total es 54° 15′.'],
     ['MAT-POL', 'belgrano', 2, 'Un polígono de cinco lados se llama…', ['pentágono','hexágono','heptágono','octógono'], 'pentágono', 'Contá sus cinco lados.', 'Penta- indica cinco.'],
     ['MAT-POL', 'belgrano', 3, '¿Cuántas diagonales tiene un cuadrilátero?', ['2','1','3','4'], '2', 'Uní cada par de vértices no consecutivos.', 'El cuadrilátero tiene dos diagonales.'],
     ['MAT-CIRC', 'monserrat', 2, 'Una circunferencia tiene radio 4 cm. ¿Cuánto mide su diámetro?', ['8 cm','4 cm','12 cm','16 cm'], '8 cm', 'El diámetro equivale a dos radios.', '2 × 4 = 8 cm.'],
