@@ -16,13 +16,15 @@ function openTip(id,manual=false){const c=byId.get(id);if(!c)return;if(!manual)r
 dialog.addEventListener('close',()=>{dialog.replaceChildren();if(returnFocus?.isConnected)returnFocus.focus();returnFocus=null;});
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-tip-id],[data-manual-tips],[data-open-dictado]');if(!t)return;if(t.hasAttribute('data-tip-id')){e.preventDefault();openTip(t.dataset.tipId);}else if(t.hasAttribute('data-manual-tips')){e.preventDefault();openManual();}else{e.preventDefault();const launch=$('#dictado-entry button');if(launch&&!launch.disabled)launch.click();else alert('Primero abrí tu recorrido para practicar dictados.');}});
 const notice=el('dialog',null,'tips-news-dialog');notice.id='tips-news-dialog';notice.setAttribute('aria-label','Novedades de la aplicación');document.body.append(notice);
-const version=$('meta[name="app-version"]')?.content||'recursos';const key='aula-novedades:'+version;let seen=false;
-try{seen=localStorage.getItem(key)==='1';}catch{}
-function acknowledge(){seen=true;try{localStorage.setItem(key,'1');}catch{}}
-function maybeNews(){const shell=$('#app-shell');if(seen||!shell||shell.hidden||!shell.getClientRects().length||document.querySelector('dialog[open]'))return;
-notice.replaceChildren(el('p','NUEVOS RECURSOS','tips-kicker'),el('h2','¡Tenemos novedades!'),el('p','Ahora podés repasar con fichas visuales y practicar dictados sin salir de tu recorrido.'));const ul=el('ul',null,'tips-news-list');for(const text of ['Manual de tips: encontralo en Contenidos.','Tip rápido: abrí una ficha desde cada tema.','Dictados: entrá en Entrenar → Lengua.'])ul.append(el('li',text));notice.append(ul,btn('¡Entendido!',()=>notice.close(),'primary-button'));notice.showModal();acknowledge();}
-notice.addEventListener('close',acknowledge);
+const version=$('meta[name="app-version"]')?.content||'recursos';
+const shown=new Set();let noticeOwner=null;
+function newsKey(){const context=window.IngresoNewsContext?.();return context?context+':novedades:'+version:null;}
+function hasSeen(key){if(shown.has(key))return true;try{return localStorage.getItem(key)==='1';}catch{return false;}}
+function acknowledge(key){shown.add(key);try{localStorage.setItem(key,'1');}catch{}}
+function maybeNews(){const shell=$('#app-shell'),key=newsKey();if(!key||hasSeen(key)||!shell||shell.hidden||!shell.getClientRects().length||document.querySelector('dialog[open]'))return;
+notice.replaceChildren(el('p','NUEVOS RECURSOS','tips-kicker'),el('h2','¡Tenemos novedades!'),el('p','Ahora podés repasar con fichas visuales y practicar dictados sin salir de tu recorrido.'));const ul=el('ul',null,'tips-news-list');for(const text of ['Manual de tips: encontralo en Contenidos.','Tip rápido: abrí una ficha desde cada tema.','Dictados: entrá en Entrenar → Lengua.'])ul.append(el('li',text));notice.append(ul,btn('¡Entendido!',()=>notice.close(),'primary-button'));notice.showModal();noticeOwner=key;acknowledge(key);}
+notice.addEventListener('close',()=>{noticeOwner=null;setTimeout(maybeNews,0);});
 document.addEventListener('close',e=>{if(e.target!==notice)setTimeout(maybeNews,0);},true);
 const shell=$('#app-shell');if(shell&&typeof MutationObserver!=='undefined')new MutationObserver(()=>setTimeout(maybeNews,0)).observe(shell,{attributes:true,attributeFilter:['hidden','class','style']});
-window.addEventListener('ingreso:profile-changed',()=>setTimeout(maybeNews,0));document.addEventListener('DOMContentLoaded',()=>setTimeout(maybeNews,0));setTimeout(maybeNews,0);
+window.addEventListener('ingreso:profile-changed',()=>{if(notice.open&&noticeOwner!==newsKey())notice.close();setTimeout(maybeNews,0);});document.addEventListener('DOMContentLoaded',()=>setTimeout(maybeNews,0));setTimeout(maybeNews,0);
 })();
