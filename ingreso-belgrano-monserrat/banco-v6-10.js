@@ -23,8 +23,8 @@
   // Múltiplos y divisores: reconocimiento y aplicación.
   choice('V610-M005','MAT-MULT',2,'¿Cuál es un múltiplo de 7?',['56','54','58','63,5'],'56','Probá si puede escribirse como 7 multiplicado por un número natural.','56=7×8.');
   input('V610-M006','MAT-MULT',2,'Escribí el menor múltiplo de 9 mayor que 70.','72','Listá múltiplos de 9 a partir de 63.','Después de 63 viene 72.', ['72']);
-  choice('V610-M007','MAT-MULT',3,'¿Cuál número tiene exactamente a 4 y a 6 como divisores?',['48','50','54','58'],'48','Debe poder dividirse por 4 y también por 6 sin resto.','48÷4=12 y 48÷6=8.');
-  input('V610-M008','MAT-MULT',3,'En una fila se pueden formar grupos de 8 estudiantes sin que sobre nadie. Si hay menos de 50 estudiantes, ¿cuál podría ser el total?','48','Buscá un múltiplo de 8 menor que 50.','48=8×6.', ['48 estudiantes']);
+  choice('V610-M007','MAT-MULT',3,'¿Cuál de estos números es divisible por 4 y por 6?',['48','50','54','58'],'48','Debe poder dividirse por 4 y también por 6 sin resto.','48÷4=12 y 48÷6=8.');
+  input('V610-M008','MAT-MULT',3,'En una fila se forman grupos de 8 sin que sobre nadie. Hay más de 40 y menos de 50 estudiantes. ¿Cuál es el total?','48','Buscá un múltiplo de 8 mayor que 40 y menor que 50.','48=8×6.', ['48 estudiantes']);
 
   // Problemas de varios pasos: cálculo con contexto y verificación.
   input('V610-M009','MAT-PROB',2,'Para una salida se alquilan 4 combis con 13 asientos cada una. Viajan 47 estudiantes. ¿Cuántos asientos quedan libres?','5','Calculá primero la cantidad total de asientos.','4×13=52; 52−47=5.', ['5 asientos']);
