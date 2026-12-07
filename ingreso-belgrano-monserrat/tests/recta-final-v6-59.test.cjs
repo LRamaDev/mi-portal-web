@@ -49,4 +49,4 @@ test('UI: sin diagnóstico para estudiantes, explicaciones solo después de entr
  rb.reset(r);rb.render(r,'p1',p,()=>false,day(11));assert.match(r.innerHTML,/Ayudamemoria opcional/);assert.doesNotMatch(r.innerHTML,/Mi práctica de hoy|Simulacros abiertos/);
  rb.report(r,'p1',p,()=>false);assert.match(r.innerHTML,/Abrir mapa para familias/);assert.doesNotMatch(r.innerHTML,/DATO PRIVADO DE PRUEBA/);
 });
-test('integración y caché',()=>{const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');assert.match(read('index.html'),/app-version" content="6\.59\.0"/);assert.match(read('sw.js'),/const VERSION='6\.59\.0'/);assert.match(read('index.html'),/dictado-autonomo\.js\?v=6\.59\.0/);assert.doesNotMatch(read('app.js'),/(?<!\$)\$\((?:'[^']*'|"[^"]*")\)\.forEach\s*\(/);});
+test('integración y caché',()=>{const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');assert.match(read('index.html'),/app-version" content="6\.60\.2"/);assert.match(read('sw.js'),/const VERSION='6\.60\.2'/);assert.match(read('index.html'),/dictado-autonomo\.js\?v=6\.60\.2/);assert.doesNotMatch(read('app.js'),/(?<!\$)\$\((?:'[^']*'|"[^"]*")\)\.forEach\s*\(/);});

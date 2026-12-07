@@ -520,3 +520,8 @@ Corrige el selector de los botones de simulacros para que bindUI finalice. Renue
 ## v6.59.0 — Recta final individualizada
 
 77 consignas originales (43 de práctica, 34 de comprobación) y dos propuestas nuevas de cuento. Circuitos adaptativos y opcionales con registro por perfil en belgranoPath; se conservan IDs históricos y se usa la misma fusión local/remota. El mapa adulto lee evidencia cualitativa de papel por perfil, guardada aparte de intentos digitales (clave reservada en reviews que no tiene respuesta asociada), sin porcentajes de dominio. La doble confirmación es una barrera de navegación, no autenticación separada. El banco evita incluir como obligatorios contenidos marcados solo Monserrat o sin respaldo en el banco; programa oficial 2027 completo no verificado. Revisión cualitativa narrativa y feedback editable en el panel familiar. Dictado sin modificaciones. No tocar Aula Abierta. Pruebas de módulo y regresión; pendiente navegador real y sincronización después de publicar.
+
+
+## v6.60.2 — Entregas de simulacros
+
+Los seis modelos de Semana Belgrano mantienen borradores locales y exportación TXT. La entrega explícita guarda una copia por cuenta, perfil y modelo en study_exam_submissions (RLS, solo SELECT e INSERT del titular); incluye preguntas en blanco, texto íntegro y hora del servidor. Verifica lectura de la copia antes de confirmar éxito; reintentos usan el mismo identificador si no cambian las respuestas. Consultas familiares con doble confirmación. No modifica historial de estudio ni Aula Abierta. No migra borradores automáticamente: abrir el modelo en el dispositivo original y entregar.
