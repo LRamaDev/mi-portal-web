@@ -2844,7 +2844,7 @@
           {
             "kind": "model-decimal",
             "title": "División y suma",
-            "prompt": "En un recorrido se distribuyen 23,4 km en seis tramos iguales. Después se agregan 1,2 km. ¿Cuántos kilómetros mide el recorrido realizado?",
+            "prompt": "Un recorrido de 23,4 km se divide en seis tramos iguales. Después se alarga uno de esos tramos en 1,2 km. ¿Cuántos kilómetros mide ese tramo alargado?",
             "expected": 5.1,
             "hints": [
               "Primero resolvé 23,4 ÷ 6.",
@@ -2853,7 +2853,7 @@
             "steps": [
               "23,4 ÷ 6 = 3,9.",
               "3,9 + 1,2 = 5,1.",
-              "Recorrido realizado: 5,1 km."
+              "El tramo alargado mide 5,1 km."
             ],
             "difficulty": 4,
             "id": "MB26-D-D-02",
@@ -2890,7 +2890,7 @@
           {
             "kind": "model-decimal",
             "title": "Dos repartos",
-            "prompt": "Se distribuyen 8,4 litros entre 4 frascos. ¿Cuánto hay en cada frasco después de agregar 0,35 litros?",
+            "prompt": "Se distribuyen 8,4 litros entre 4 frascos iguales. Luego se agregan 0,35 litros a cada frasco. ¿Cuántos litros hay ahora en cada uno?",
             "expected": 2.45,
             "hints": [
               "El primer paso es 8,4 ÷ 4.",
