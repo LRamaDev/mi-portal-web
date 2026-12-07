@@ -54,7 +54,7 @@
     ['V5-M046','MAT-MED-CAP',['monserrat'],'Convertí 2.750 mL a litros.','2,75'],
     ['V5-M047','MAT-MED-TIEMPO',['monserrat'],'Un viaje comienza a las 08:35 y dura 3 h 50 min. ¿A qué hora termina?','12:25'],
     ['V5-M048','MAT-PROP',['belgrano'],'Si 9 entradas cuestan $31.500, ¿cuánto cuestan 14 al mismo valor unitario?','49000']
-  ].forEach((r,i)=>mInput(r[0],r[1],r[2],i<2?2:3,r[3],r[4],'Usá equivalencias de unidades o proporcionalidad directa.',`La respuesta correcta es ${r[4]}.`,true,[r[4].replace(',','.'), Number(String(r[4]).replace(',','.')).toLocaleString('es-AR')]));
+  ].forEach((r,i)=>mInput(r[0],r[1],r[2],i<2?2:3,r[3],r[4],'Usá equivalencias de unidades o proporcionalidad directa.',`La respuesta correcta es ${r[4]}.`,true,[r[4].replace(',','.'), ...(Number.isFinite(Number(String(r[4]).replace(',','.')))?[Number(String(r[4]).replace(',','.')).toLocaleString('es-AR')]:r[0]==='V5-M047'?['12.25','12 h 25 min']:[])]));
 
   mInput('V5-M049','MAT-ANG-CS',['comun'],3,'Un ángulo mide 143°. ¿Cuánto mide su suplementario?','37','Los suplementarios suman 180°.','180−143=37°.');
   mInput('V5-M050','MAT-ANG-CS',['comun'],3,'Un ángulo mide 28°. ¿Cuánto mide su complementario?','62','Los complementarios suman 90°.','90−28=62°.');
@@ -91,7 +91,7 @@
     ['V5-L013','LEN-CON','No había dormido bien; ____, pudo concentrarse durante toda la clase.',['sin embargo','por eso','además','entonces'],'sin embargo'],
     ['V5-L014','LEN-CON','El sendero estaba mojado; ____, caminaron con cuidado.',['por eso','sin embargo','en cambio','aunque'],'por eso'],
     ['V5-L015','LEN-CON','Llevamos agua; ____, guardamos fruta y abrigo en la mochila.',['además','sin embargo','por eso','aunque'],'además'],
-    ['V5-L016','LEN-REF','Camila llamó a Sofía porque ella tenía la información del horario. En este contexto, «ella» se refiere a…',['Sofía','Camila','el horario','la llamada'],'Sofía'],
+    ['V5-L016','LEN-REF','Camila no sabía el horario. Sofía tenía la información. Ella se lo explicó a Camila. En este contexto, «ella» se refiere a…',['Sofía','Camila','el horario','la llamada'],'Sofía'],
     ['V5-L017','LEN-REF','Los pingüinos se agruparon cerca de la costa. Estas aves esperaban el regreso del resto de la colonia. «Estas aves» retoma…',['Los pingüinos','La costa','La colonia','El regreso'],'Los pingüinos'],
     ['V5-L018','LEN-SEM','Elegí un sinónimo de «rápido».',['veloz','pesado','lejano','oscuro'],'veloz'],
     ['V5-L019','LEN-SEM','Elegí un antónimo de «escaso».',['abundante','breve','delgado','temprano'],'abundante'],
@@ -111,7 +111,11 @@
     ['V5-L029','LEN-REC-MON','«¡Pum! La puerta se cerró de golpe». ¿Qué recurso aparece?',['Onomatopeya','Comparación','Metáfora','Hipérbole'],'Onomatopeya'],
     ['V5-L030','LEN-REC-MON','«El aroma dulce del pan recién hecho llenó la cocina». ¿Qué recurso predomina?',['Imagen olfativa','Imagen visual','Onomatopeya','Diálogo'],'Imagen olfativa']
   ];
-  narr.forEach((r,i)=>lChoice(r[0],r[1],r[1]==='LEN-REC-MON'?['monserrat']:['comun'],3,r[2],r[3],r[4],r[5],'Identificá la función del fragmento dentro del relato o el recurso usado.',`La respuesta correcta es «${r[5]}».`));
+  narr.forEach(r=>{
+    const [id,habilidad,...rest]=r;
+    const [texto,consigna,opciones,respuesta]=rest.length===3?['',...rest]:rest;
+    lChoice(id,habilidad,habilidad==='LEN-REC-MON'?['monserrat']:['comun'],3,texto,consigna,opciones,respuesta,'Identificá la función del fragmento dentro del relato o el recurso usado.',`La respuesta correcta es «${respuesta}».`);
+  });
 
   const grammar = [
     ['V5-L031','LEN-SUST','¿Cuál palabra es un sustantivo abstracto?',['amistad','mesa','perro','ventana'],'amistad'],
