@@ -1006,7 +1006,7 @@
       "tipoFuente": "Opción múltiple",
       "consigna": "Tomás compró una lapicera por $1250,50 y un cuaderno por $3420,75. Si pagó con un billete de $5000, ¿cuánto dinero le dieron de vuelto?",
       "pista": "Escribí el 5000 agregándole la coma y dos ceros ( $5000,00 ) para poder restar bien centésimos con centésimos.",
-      "explicacion": "1. Sumamos el total gastado alineando las comas decimales:\n$1250,50 + $3420,75 = $4671,25.\n2. Restamos el gasto total del billete de $5000 (escrito como $5000,00 ):\n$5000,00 - $4671,25 = $328,25.\nPor lo tanto, le dieron $328,25 de vuelto.",
+      "explicacion": "1. Sumamos el total gastado alineando las comas decimales:\n$1250,50 + $3420,75 = $4671,25.\n2. Restamos el gasto total del billete de $5000 (escrito como $5000,00 ):\n$5000,00 - $4671,25 = $328,75.\nPor lo tanto, le dieron $328,75 de vuelto.",
       "errorFrecuente": "No alinear adecuadamente la coma decimal al restar $5000 menos $4671,25 o restar los decimales sin pedir prestado a las unidades de pesos.",
       "criterioEvaluacion": "Realiza adiciones y sustracciones decimales respetando el valor posicional de cada cifra.",
       "fuente": "Propuesta de actividades aportada por la familia · octubre 2026",
@@ -1019,7 +1019,7 @@
         "$428,75",
         "$329,25"
       ],
-      "respuesta": "$328,25",
+      "respuesta": "$328,75",
       "lote": "prioridades-22-octubre"
     },
     {
