@@ -9,7 +9,7 @@ test('41 problemas nuevos; distribución 12 guiados, 12 parciales, 17 autónomos
  assert.deepEqual(['guiada','parcial','autonoma'].map(m=>math.filter(t=>t.mode===m).length),[12,12,17]);
  assert.equal(rb.tasks.filter(t=>t.group==='ret').length,7);
  assert.equal(rb.tasks.filter(t=>t.group==='lang').length,4);
- assert.equal(new Set(rb.tasks.map(t=>t.id)).size,82);
+ assert.equal(new Set(rb.tasks.map(t=>t.id)).size,rb.tasks.length);
  for(const t of rb.tasks.filter(t=>t.anchor))assert.ok(rb.byId.has(t.anchor));
 });
 test('corrector numérico y de dos magnitudes, coma decimal, respuestas erróneas y textos sin calificación automática',()=>{
@@ -48,7 +48,7 @@ test('navegación, guardado, privacidad de modo conjunto, simulacros y versión'
  assert.match(html,/id="belgrano-family-report"/);assert.match(html,/id="week-plan-content"/);
  assert.match(app,/activeMode!==pid\|\|!\['p1','p2'\]/);
  assert.match(app,/profile\.belgranoPath\|\|=/);assert.match(read('ui-v6-4.js'),/IngresoBelgrano\.mergePaths/);
- assert.match(html,/rumbo-belgrano\.js\?v=6\.55\.1/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.55\.1/);
+ assert.match(html,/rumbo-belgrano\.js\?v=6\.59\.0/);assert.match(read('sw.js'),/rumbo-belgrano\.css\?v=6\.59\.0/);
  new vm.Script(app);new vm.Script(read('rumbo-belgrano.js'));new vm.Script(read('ui-v6-4.js'));
  const root={innerHTML:'',onclick:null,oninput:null,onchange:null,insertAdjacentHTML(_where,s){this.innerHTML=s+this.innerHTML},querySelector(){return {textContent:''}}};
  const p={belgranoPath:{answers:{},reviews:{}}};
@@ -112,7 +112,7 @@ test('recta final Belgrano: solo modelos activos del Belgrano y archivo previo c
 });
 
 test('16 problemas variados: razonamiento, solución visual posterior, sin repetir ni mezclar perfiles',()=>{
- const items=rb.tasks.filter(t=>t.pedagogy);
+ const items=rb.tasks.filter(t=>/^RB26-THINK-/.test(t.id)&&t.pedagogy);
  assert.equal(items.length,16);
  assert.deepEqual([1,2,3,4].map(n=>items.filter(t=>t.group==='think'+n).length),[4,4,4,4]);
  assert.deepEqual(items.map(t=>t.expected),[60,[16,27],52,[33,57],null,5,750,null,[42,28],[6,30],30,[5,10],null,null,null,null]);

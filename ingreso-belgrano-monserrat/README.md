@@ -515,3 +515,8 @@ Prioriza el recorrido del Belgrano al ingresar, filtra práctica adaptativa y te
 ## v6.55.1 — Reparación de inicio
 
 Corrige el selector de los botones de simulacros para que bindUI finalice. Renueva la versión de caché. No cambia datos, respuestas, devoluciones ni actividades.
+
+
+## v6.59.0 — Recta final individualizada
+
+77 consignas originales (43 de práctica, 34 de comprobación) y dos propuestas nuevas de cuento. Circuitos adaptativos y opcionales con registro por perfil en belgranoPath; se conservan IDs históricos y se usa la misma fusión local/remota. El mapa adulto lee evidencia cualitativa de papel por perfil, guardada aparte de intentos digitales (clave reservada en reviews que no tiene respuesta asociada), sin porcentajes de dominio. La doble confirmación es una barrera de navegación, no autenticación separada. El banco evita incluir como obligatorios contenidos marcados solo Monserrat o sin respaldo en el banco; programa oficial 2027 completo no verificado. Revisión cualitativa narrativa y feedback editable en el panel familiar. Dictado sin modificaciones. No tocar Aula Abierta. Pruebas de módulo y regresión; pendiente navegador real y sincronización después de publicar.

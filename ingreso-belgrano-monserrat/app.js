@@ -58,7 +58,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.57.0';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.59.0';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -76,7 +76,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.57.0').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.59.0').catch(() => {});
   }
 
   function bindUI() {
@@ -378,6 +378,7 @@
     if (!view || (window.INGRESO_ACCESS_MODE === 'visitor' && view === 'familia')) return;
     if (activeMode) writeSessionValue(ACTIVE_VIEW_KEY, view);
     // Desmontar los reproductores detiene el audio al salir de la pestaña correspondiente.
+    if(view!=='familia')window.IngresoBelgrano?.hidePaper?.();
     if (view !== 'videos') $('#video-library').querySelectorAll('iframe').forEach(frame => frame.remove());
     if (view !== 'contenidos') $('#skills-container').querySelectorAll('iframe').forEach(frame => frame.remove());
     $$('.view').forEach(v => v.classList.toggle('active', v.dataset.view === view));
