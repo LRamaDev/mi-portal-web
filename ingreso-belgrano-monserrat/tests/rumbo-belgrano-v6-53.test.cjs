@@ -112,7 +112,7 @@ test('recta final Belgrano: solo modelos activos del Belgrano y archivo previo c
 });
 
 test('16 problemas variados: razonamiento, solución visual posterior, sin repetir ni mezclar perfiles',()=>{
- const items=rb.tasks.filter(t=>t.pedagogy);
+ const items=rb.tasks.filter(t=>/^RB26-THINK-/.test(t.id)&&t.pedagogy);
  assert.equal(items.length,16);
  assert.deepEqual([1,2,3,4].map(n=>items.filter(t=>t.group==='think'+n).length),[4,4,4,4]);
  assert.deepEqual(items.map(t=>t.expected),[60,[16,27],52,[33,57],null,5,750,null,[42,28],[6,30],30,[5,10],null,null,null,null]);
