@@ -20,7 +20,7 @@ const version=$('meta[name="app-version"]')?.content||'recursos';const key='aula
 try{seen=localStorage.getItem(key)==='1';}catch{}
 function acknowledge(){seen=true;try{localStorage.setItem(key,'1');}catch{}}
 function maybeNews(){const shell=$('#app-shell');if(seen||!shell||shell.hidden||!shell.getClientRects().length||document.querySelector('dialog[open]'))return;
-notice.replaceChildren(el('p','NUEVOS RECURSOS','tips-kicker'),el('h2','¡Tenemos novedades!'),el('p','Ahora podés repasar con fichas visuales y practicar dictados sin salir de tu recorrido.'));const ul=el('ul',null,'tips-news-list');for(const text of ['Manual de tips: encontralo en Contenidos.','Tip rápido: abrí una ficha desde cada tema.','Dictados: entrá en Entrenar → Lengua.'])ul.append(el('li',text));notice.append(ul,btn('¡Entendido!',()=>notice.close(),'primary-button'));notice.showModal();}
+notice.replaceChildren(el('p','NUEVOS RECURSOS','tips-kicker'),el('h2','¡Tenemos novedades!'),el('p','Ahora podés repasar con fichas visuales y practicar dictados sin salir de tu recorrido.'));const ul=el('ul',null,'tips-news-list');for(const text of ['Manual de tips: encontralo en Contenidos.','Tip rápido: abrí una ficha desde cada tema.','Dictados: entrá en Entrenar → Lengua.'])ul.append(el('li',text));notice.append(ul,btn('¡Entendido!',()=>notice.close(),'primary-button'));notice.showModal();acknowledge();}
 notice.addEventListener('close',acknowledge);
 document.addEventListener('close',e=>{if(e.target!==notice)setTimeout(maybeNews,0);},true);
 const shell=$('#app-shell');if(shell&&typeof MutationObserver!=='undefined')new MutationObserver(()=>setTimeout(maybeNews,0)).observe(shell,{attributes:true,attributeFilter:['hidden','class','style']});
