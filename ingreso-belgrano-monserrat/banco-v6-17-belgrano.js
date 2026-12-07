@@ -288,7 +288,7 @@
 
   // LENGUA Y LITERATURA · Ejercicios 51–64
   const TEXTO_FICCIONAL = 'El abuelo Celestino observó con paciencia cómo la tecnología invadía su granja. Un tractor autónomo araba el trigo mientras las gallinas usaban pulseras inteligentes para medir sus pasos. El viejo granjero sonrió con astucia y pensó que la tradición y la modernidad podían convivir en armonía.';
-  const TEXTO_NOTICIA = 'Mendoza, 12 de Mayo. Científicos del CONICET desarrollaron un sistema de riego automatizado con energía solar. El dispositivo analiza la humedad del suelo y optimiza el uso del agua en zonas áridas.';
+  const TEXTO_NOTICIA = 'Mendoza, 12 de mayo. Científicos del CONICET desarrollaron un sistema de riego automatizado con energía solar. El dispositivo analiza la humedad del suelo y optimiza el uso del agua en zonas áridas.';
 
   choice('BEL26-051','lengua','LEN-CSZ',3,
     '¿Qué opción completa correctamente estas palabras? produ...ía / cru...ido / pa...iencia / pre...aleció',
@@ -313,11 +313,11 @@
     'La reflexión final muestra una actitud adaptativa: Celestino entiende que puede incorporar tecnología sin abandonar la tradición.',53,{texto:TEXTO_FICCIONAL});
 
   choice('BEL26-054','lengua','LEN-NARR',3,
-    '¿Cuál es el orden cronológico correcto de estos sucesos: a) Celestino reflexiona; b) las gallinas usan pulseras; c) Celestino observa la granja; d) el tractor ara?',
+    '¿En qué orden se mencionan estos hechos en el texto (aunque algunos ocurran al mismo tiempo): a) Celestino reflexiona; b) las gallinas usan pulseras; c) Celestino observa la granja; d) el tractor ara?',
     ['c → d → b → a','d → c → a → b','b → d → c → a','c → b → a → d'],
     'c → d → b → a',
     'Seguí el orden en que aparecen los hechos en el texto.',
-    'Primero observa la granja, luego aparece el tractor, después las gallinas con pulseras y finalmente la reflexión.',54,{texto:TEXTO_FICCIONAL});
+    'El texto menciona primero la observación de la granja, después el tractor y las gallinas (acciones simultáneas) y finalmente la reflexión.',54,{texto:TEXTO_FICCIONAL});
 
   choice('BEL26-055','lengua','LEN-REC-LIT',3,
     'En “El tractor avanzaba fiero como un toro embravecido”, ¿qué recurso literario aparece?',
@@ -362,12 +362,12 @@
     '“Desarrollaron” está en pretérito perfecto simple, 3.ª persona plural. “Analiza” y “optimiza” están en presente, 3.ª singular.',60,{texto:TEXTO_NOTICIA});
 
   choice('BEL26-061','lengua','LEN-ADJ',3,
-    'Clasificá semánticamente los adjetivos “solar”, “tres” y “nuestro”.',
-    ['solar: calificativo; tres: numeral cardinal; nuestro: posesivo','solar: posesivo; tres: calificativo; nuestro: numeral','solar: gentilicio; tres: posesivo; nuestro: calificativo','los tres son calificativos'],
-    'solar: calificativo; tres: numeral cardinal; nuestro: posesivo',
-    'Pensá qué información aporta cada palabra: cualidad/tipo, cantidad o posesión.',
-    '“Solar” califica o especifica un tipo de energía; “tres” expresa cantidad exacta; “nuestro” expresa posesión.',61,
-    {ajusteFuente:'La guía presenta “tres” y “nuestro” como si fueran del texto periodístico de referencia, aunque no aparecen allí. Se convirtió en una consigna autónoma de clasificación.'});
+    'Clasificá semánticamente los adjetivos “brillante”, “tres” y “nuestro”.',
+    ['brillante: calificativo; tres: numeral cardinal; nuestro: posesivo','brillante: posesivo; tres: calificativo; nuestro: numeral','brillante: gentilicio; tres: posesivo; nuestro: calificativo','los tres son calificativos'],
+    'brillante: calificativo; tres: numeral cardinal; nuestro: posesivo',
+    'Pensá qué información aporta cada palabra: cualidad, cantidad o posesión.',
+    '“Brillante” expresa una cualidad; “tres” expresa cantidad exacta; “nuestro” expresa posesión.',61,
+    {ajusteFuente:'La guía presenta “tres” y “nuestro” como si fueran del texto periodístico de referencia, aunque no aparecen allí. Se convirtió en una consigna autónoma con un adjetivo calificativo inequívoco.'});
 
   choice('BEL26-062','lengua','LEN-ACENT',3,
     '¿Cuál clasificación es correcta?',
