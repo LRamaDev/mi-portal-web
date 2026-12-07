@@ -734,8 +734,8 @@
         {
           "kind": "orth-fill",
           "prompt": "Leé la oración y escribí la palabra completa.",
-          "sentence": "Guardó los lapi_es en la cartuchera.",
-          "masked": "lapi_es",
+          "sentence": "Guardó los lápi_es en la cartuchera.",
+          "masked": "lápi_es",
           "expected": "lápices",
           "letter": "c",
           "skill": "LEN-CSZ",
@@ -744,7 +744,7 @@
             "Lápiz cambia Z por C al formar el plural: lápices."
           ],
           "steps": [
-            "La palabra incompleta es lapi_es.",
+            "La palabra incompleta es lápi_es.",
             "Se escribe lápices, con C.",
             "Lápiz cambia Z por C al formar el plural: lápices."
           ],
