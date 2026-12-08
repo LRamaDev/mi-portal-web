@@ -654,7 +654,7 @@
         },
         {
           "kind": "orth-rewrite",
-          "prompt": "Corregí el texto para que haya concordancia.",
+          "prompt": "Corregí el texto para que haya concordancia y ambos hechos queden en pasado.",
           "sentence": "Las vecinas organizó la feria y vende sus productos.",
           "expected": "Las vecinas organizaron la feria y vendieron sus productos.",
           "orthographyBlock": "P",
@@ -706,7 +706,7 @@
         },
         {
           "kind": "orth-rewrite",
-          "prompt": "Corregí las tildes y separá las dos acciones.",
+          "prompt": "Corregí las tildes y separá las dos acciones con un punto. Conservá el conector «Luego».",
           "sentence": "El miercoles llegamos temprano luego hicimos la actividad.",
           "expected": "El miércoles llegamos temprano. Luego hicimos la actividad.",
           "orthographyBlock": "U",

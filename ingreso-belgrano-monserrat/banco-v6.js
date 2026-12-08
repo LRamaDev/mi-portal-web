@@ -5,7 +5,11 @@
   const add = e => EXTRA.push(e);
   const mInput = (id, habilidad, colegios, dificultad, consigna, respuesta, pista, explicacion, papel = true, alternativas = []) => add({ id, area:'matematica', habilidad, colegios, dificultad, tipo:'input', consigna, respuesta:String(respuesta), alternativas, pista, explicacion, papel });
   const mChoice = (id, habilidad, colegios, dificultad, consigna, opciones, respuesta, pista, explicacion, papel = false) => add({ id, area:'matematica', habilidad, colegios, dificultad, tipo:'choice', consigna, opciones, respuesta, pista, explicacion, papel });
-  const lChoice = (id, habilidad, colegios, dificultad, texto, consigna, opciones, respuesta, pista, explicacion) => add({ id, area:'lengua', habilidad, colegios, dificultad, tipo:'choice', texto, consigna, opciones, respuesta, pista, explicacion });
+  const lChoice = (id, habilidad, colegios, dificultad, texto, consigna, opciones, respuesta, pista, explicacion) => {
+    // Las consignas sin texto de apoyo omitían ese argumento en el banco histórico.
+    if(Array.isArray(consigna)){explicacion=pista;pista=respuesta;respuesta=opciones;opciones=consigna;consigna=texto;texto='';}
+    add({ id, area:'lengua', habilidad, colegios, dificultad, tipo:'choice', texto, consigna, opciones, respuesta, pista, explicacion });
+  };
   const lSelf = (id, habilidad, consigna, criterios) => add({ id, area:'lengua', habilidad, colegios:['monserrat'], dificultad:4, tipo:'selfcheck', consigna, criterios, pista:'Revisá el texto en dos pasadas: primero sentido y organización; después ortografía y concordancia.', explicacion:'La actividad entrena revisión consciente de la producción escrita.', papel:true });
 
   // MATEMÁTICA — 40 actividades para ampliar habilidades menos representadas.
@@ -86,7 +90,7 @@
   lChoice('V6-L016','LEN-SEM',['comun'],3,'El científico observó cuidadosamente la muestra.','¿Qué palabra puede reemplazar «cuidadosamente» sin cambiar el sentido principal?',['atentamente','rápidamente','casualmente','ruidosamente'],'atentamente','Buscá una palabra que conserve la idea de atención.','«Atentamente» mantiene el sentido.');
   lChoice('V6-L017','LEN-SEM',['comun'],4,'El público recibió la noticia con entusiasmo.','¿Cuál opción expresa una idea opuesta a «entusiasmo» en ese contexto?',['desinterés','alegría','expectativa','emoción'],'desinterés','Buscá una actitud contraria al interés y la emoción.','«Desinterés» expresa la oposición más clara.');
 
-  lChoice('V6-L018','LEN-HIPER',['belgrano'],2,'Perro, gato y caballo son…','¿Qué palabra funciona como hiperónimo?',['animales','mamíferos domésticos solamente','objetos','paisajes'],'animales','El hiperónimo incluye a todas las palabras del grupo.','«Animales» contiene a perro, gato y caballo.');
+  lChoice('V6-L018','LEN-HIPER',['belgrano'],2,'Perro, gato y caballo son…','¿Qué palabra funciona como hiperónimo?',['animales','reptiles','objetos','paisajes'],'animales','El hiperónimo incluye a todas las palabras del grupo.','«Animales» contiene a perro, gato y caballo.');
   lChoice('V6-L019','LEN-HIPER',['belgrano'],3,'Rosa, jazmín y margarita pertenecen al campo de las flores.','¿Cuál es el hiperónimo?',['flores','jardines','perfumes','colores'],'flores','Buscá la categoría general.','«Flores» incluye a las tres palabras.');
   lChoice('V6-L020','LEN-HIPER',['belgrano'],3,'¿Cuál es un hipónimo de «vehículo»?',['bicicleta','transporte','movimiento','camino'],'bicicleta','El hipónimo es un caso particular dentro de una categoría más general.','Una bicicleta es un tipo de vehículo.');
 
