@@ -1,0 +1,14 @@
+# Referencia curricular · ingreso Belgrano 2027
+Fuente: programas de Matemática y Lengua y Literatura del curso de preingreso nivel secundario, ciclo lectivo 2027, aportados el 8/12/2026. Se conserva la numeración original (hay saltos).
+## Matemática
+- 1.1–1.7: operaciones naturales y cero, múltiplos/divisores, primos/compuestos/uno, criterios de divisibilidad, MCM y DCM de dos y tres números, inversas y problemas.
+- 2.1–2.2, 2.5–2.10: fracciones, representación, equivalencia, comparación/orden, fracciones decimales y números decimales, suma/resta decimal, multiplicación decimal por natural/cero, división decimal por natural, multiplicación/división por unidad seguida de ceros, inversas y problemas.
+- 3.2–3.3: magnitudes directamente proporcionales y problemas.
+- 4.1–4.6: ángulos recto/agudo/obtuso/llano; polígonos convexos por lados; triángulos por lados y ángulos; rectángulo, rombo y cuadrado, propiedades de lados y ángulos; perímetro y problemas.
+- Complementarios no enumerados: conversiones de unidades, sistema sexagesimal, complementarios/suplementarios, cálculo de ángulos interiores, división por decimal, operaciones entre fracciones, áreas, circunferencia, potenciación. No equivalen a prohibiciones; no priorizar ahora.
+## Lengua
+- Unidad 1: comunicación verbal/no verbal y circuito; trama y función; comprensión ficcional/no ficcional, paratextos, cotexto, información explícita/implícita; conectores, prononimia, sustitución léxica; antonimia/sinonimia/hiperonimia/hiponimia; párrafo y oración; unimembres/bimembres; grafía, legibilidad, mayúsculas, acentuación de polisílabos, parónimos, tilde diacrítica.
+- Unidad 2: textos narrativos ficcionales/no ficcionales (noticia, anécdota, biografía, cuento, mito, fábula, leyenda, poemas narrativos); sucesos, relaciones causales, personajes, tiempo, espacio y narrador; personificación y comparación; verbos indicativo, tiempos simples/compuestos; sustantivo, verbo, pronombre, adjetivo, artículo y accidentes; concordancia; ortografía morfológica, fonética, derivación y palabras frecuentes; puntuación y entonación.
+- Inicio, nudo, desenlace: integración de trama narrativa. Redactar un cuento completo o una entrevista es práctica integradora, no requisito literal ni formato confirmado.
+## Alcance de esta versión
+Ajuste del bloque Último entrenamiento y selección de Mi práctica de hoy / Desafíos de comprobación. Los ejercicios ya iniciados se conservan con sus consignas y registros originales; nuevas consignas mantienen índices y distinguen versión en registros locales. No se modifican banco general, IDs, simulacros históricos, diagnóstico, manual ni base de datos. Los ejercicios generales siguen disponibles para repaso voluntario. La tabla de habilidades contiene temas de ambos colegios y no se usa como lista oficial exclusiva. Revisión pendiente del banco general, manual y pruebas de navegador.

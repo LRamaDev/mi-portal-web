@@ -61,6 +61,26 @@
         {...q('Escribí un epígrafe para una foto de una profesora que muestra experimentos en una feria escolar.','', 'Ejemplo: La profesora presenta los experimentos durante la feria escolar. Comprobá que tu epígrafe describa quién aparece y qué hace.'),open:true}]
     }
   };
+  // Programa 2027, puntos 1.2–1.5, 3.2 y 4.1–4.5. Mantener índices y registros previos.
+  const official2027={
+    p1:{
+      7:n('Tres cuadernos cuestan $ 2400. ¿Cuánto cuestan cinco cuadernos al mismo precio unitario?',4000,'2400 ÷ 3 = 800. 800 × 5 = 4000.'),
+      8:n('Calculá el mínimo común múltiplo de 12 y 18.',36,'Múltiplos de 12: 12, 24, 36. De 18: 18, 36. El menor común es 36.'),
+      9:q('Un ángulo mide 115°. Clasificalo: agudo, recto, obtuso o llano.','obtuso','115° es mayor que 90° y menor que 180°: obtuso.'),
+      10:q('Un triángulo tiene lados de 6 cm, 6 cm y 8 cm. Clasificalo según sus lados.','isósceles','Tiene dos lados iguales y uno distinto: isósceles.')
+    },
+    p2:{
+      10:q('Un triángulo tiene ángulos de 35°, 55° y 90°. Clasificalo según sus ángulos.','rectángulo','Tiene un ángulo recto de 90°: triángulo rectángulo.'),
+      11:n('Un rombo tiene lados de 9 cm. ¿Cuál es su perímetro en centímetros?',36,'Los cuatro lados del rombo son iguales. 4 × 9 = 36 cm.')
+    }
+  };
+  function currentTasks(){
+    return content[current][area].map((task,i)=>{
+      const replacement=area==='matematica'?official2027[current]?.[i]:null;
+      const previous=data()[area][i];
+      return replacement&&(!previous||previous.official2027)?replacement:task;
+    });
+  }
   const storageKey='ingreso-ultimo-entrenamiento-2026-v1';
   const norm=(s,strict=false)=>{let t=String(s).trim().toLowerCase().replace(/[.。]+$/,'').replace(/\s+/g,' ');return strict?t:t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
   const equivalents={'oposicion':['contraste','oposicion','adversativo','adversativa'],'causa':['causa','causal'],'tiempo':['tiempo','temporal'],'bajada':['bajada','subtitulo'],'preterito pluscuamperfecto':['preterito pluscuamperfecto','pluscuamperfecto'],'presente':['presente','presente del indicativo']};
@@ -89,7 +109,7 @@
     if(!current)return;
     panel.append(el('p','MIÉRCOLES 9 DE DICIEMBRE · RUMBO AL BELGRANO',{class:'eyebrow'}),el('h3','Último entrenamiento'));
     if(!area){
-      panel.append(el('p','Elegí un bloque. Resolvé con tranquilidad y revisá cada respuesta. Podés continuar más tarde en este dispositivo.'));
+      panel.append(el('p','Elegí un bloque. Las actividades nuevas de Matemática priorizan el programa 2027. Resolvé con tranquilidad y revisá cada respuesta. Podés continuar más tarde en este dispositivo.'));
       for(const [id,title] of [['matematica','Matemática'],['lengua','Lengua'],['story','Historia en papel']]){
         const completed=id==='story'?data().story.finished:content[current][id].every((_,i)=>data()[id][i]?.done);
         panel.append(btn(title+(completed?' · Completado':''),()=>{area=id;idx=id==='story'?0:Math.max(0,content[current][id].findIndex((_,i)=>!data()[id][i]?.done));render();}));
@@ -98,24 +118,25 @@
     }
     panel.append(btn('← Volver al entrenamiento',home));
     if(area==='story'){
-      panel.append(el('h4','Un descubrimiento inesperado'),el('p',commonStory),el('p','Antes de entregar, comprobá estos requisitos. No hace falta escribir la historia en la app.'));
+      panel.append(el('h4','Un descubrimiento inesperado'),el('p',commonStory),el('p','Esta historia es una práctica integradora, no una consigna oficial confirmada. Incluí los requisitos de abajo y revisalos antes de entregar. No hace falta escribir la historia en la app.'));
       const wrap=el('div',null,{style:'display:grid;gap:.5rem;margin:1rem 0;'});
       storyChecks.forEach((s,i)=>{const l=el('label'),c=el('input',null,{type:'checkbox'});c.checked=!!data().story[i];c.addEventListener('change',()=>{data().story[i]=c.checked;data().story.finished=false;persist();});l.append(c,document.createTextNode(' '+s));wrap.append(l);});
       panel.append(wrap,btn('Marcar historia realizada en papel',()=>{data().story.finished=true;persist();home();}));return;
     }
-    const tasks=content[current][area], t=tasks[idx];
+    const tasks=currentTasks(), t=tasks[idx];
+    const updated=area==='matematica'&&t===official2027[current]?.[idx];
     panel.append(el('h4',(area==='matematica'?'Matemática':'Lengua')+' · Actividad '+(idx+1)+' de '+tasks.length),el('p',t.prompt));
     const record=data()[area][idx]||{},fields=[];
     const form=el('form',null,{style:'display:grid;gap:.75rem;margin:.75rem 0'});
     (t.pair?t.labels:['Tu respuesta']).forEach((label,i)=>{
       const l=el('label',label,{style:'display:grid;gap:.25rem;'}),input=el(t.open?'textarea':'input',null,t.open?{rows:'3'}:{type:'text',inputmode:t.numeric||t.pair&&!t.words?'decimal':'text'});
       input.style.cssText='width:100%;min-height:44px;padding:.6rem;border:1px solid #9aafc2;border-radius:8px;font:inherit;';
-      input.value=record.values?.[i]||'';input.required=true;input.addEventListener('input',()=>{const r=data()[area][idx] ||= {};r.values=fields.map(f=>f.value);persist();});fields.push(input);l.append(input);form.append(l);
+      input.value=record.values?.[i]||'';input.required=true;input.addEventListener('input',()=>{const r=data()[area][idx] ||= {};r.values=fields.map(f=>f.value);if(updated)r.official2027=true;persist();});fields.push(input);l.append(input);form.append(l);
     });
     const feedback=el('div',null,{'aria-live':'polite',style:'padding:.5rem 0;white-space:pre-wrap;'});
     if(record.done)feedback.textContent=t.open?'Revisión personal: '+t.solution:'¡Bien! '+t.solution;
     const submit=el('button',t.open?'Ver ejemplo y revisar':'Comprobar respuesta',{type:'submit',class:'secondary-button'});
-    form.append(submit,feedback);form.addEventListener('submit',e=>{e.preventDefault();const vals=fields.map(x=>x.value.trim());if(vals.some(x=>!x))return;const ok=matches(t,vals);const old=data()[area][idx]||{};data()[area][idx]={values:vals,done:old.done||ok};persist();feedback.textContent=t.open?'Compará tu respuesta con este ejemplo: '+t.solution:ok?'¡Bien! '+t.solution:'Revisá tu procedimiento. '+t.solution+' Probá otra vez.';});
+    form.append(submit,feedback);form.addEventListener('submit',e=>{e.preventDefault();const vals=fields.map(x=>x.value.trim());if(vals.some(x=>!x))return;const ok=matches(t,vals);const old=data()[area][idx]||{};data()[area][idx]={...old,values:vals,done:old.done||ok,...(updated?{official2027:true}:{})};persist();feedback.textContent=t.open?'Compará tu respuesta con este ejemplo: '+t.solution:ok?'¡Bien! '+t.solution:'Revisá tu procedimiento. '+t.solution+' Probá otra vez.';});
     panel.append(form);
     const nav=el('div',null,{style:'display:flex;flex-wrap:wrap;gap:.5rem;'});
     if(idx>0)nav.append(btn('Anterior',()=>{idx--;render();}));
