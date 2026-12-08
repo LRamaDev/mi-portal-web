@@ -3355,7 +3355,9 @@
   }
   function finalNext(group,p,now=Date.now()){
     const dayNo=calendarDay(now);if(dayNo>=10)return null;
-    const config=paper(p), all=finalBank.filter(t=>t.group===group&&!records(p)[t.id]);
+    // Programa 2027: no priorizar temas no enumerados en la práctica final; conservar banco e historial.
+    const complementary2027=new Set(['sexagesimal','longitud','divdecimal','triangulos','angulos']);
+    const config=paper(p), all=finalBank.filter(t=>t.group===group&&!records(p)[t.id]&&!complementary2027.has(t.topic));
     const dayRows=Object.values(records(p)).filter(r=>r.group===group&&calendarDay(r.at)===dayNo&&new Date(r.at).getFullYear()===2026);
     const cap=dayNo===9?3:group==='personal'?(dayNo===8?7:8):4;
     if(dayNo===9&&Object.values(records(p)).filter(r=>['personal','check'].includes(r.group)&&calendarDay(r.at)===dayNo).length>=3)return null;
@@ -3366,10 +3368,11 @@
     const mathNeed=mathTarget-mathDone, langNeed=cap-mathTarget-langDone;
     const area=mathNeed>0&&(langNeed<=0||mathNeed>=langNeed)?'matematica':'lengua';
     const order=(group==='personal'?config?.focus:config?.check)||genericOrder;
-    const available=all.filter(t=>order.includes(t.topic));
+    const preferred=all.filter(t=>order.includes(t.topic));
+    const available=preferred.length?preferred:all;
     const pool=available.filter(t=>t.area===area);
     const candidates=pool.length?pool:available;
-    const score=t=>{const st=finalStatus(t.topic,p);return 100-order.indexOf(t.topic)*2+(st.bad?10:0)-(st.good>=2?35:0)-st.attempts*12-(st.pending?8:0);};
+    const score=t=>{const st=finalStatus(t.topic,p);return 100-(order.includes(t.topic)?order.indexOf(t.topic):order.length)*2+(st.bad?10:0)-(st.good>=2?35:0)-st.attempts*12-(st.pending?8:0);};
     return candidates.sort((a,b)=>score(b)-score(a)||a.id.localeCompare(b.id))[0]||null;
   }
   function finalPanel(p,now){
@@ -3610,7 +3613,7 @@
         const visitor=typeof window!=='undefined'&&window.INGRESO_ACCESS_MODE==='visitor';
         if(!visitor&&calendarDay(now)>=11){root.innerHTML=weekHtml(w,pid,profile,now);return;}
         root.innerHTML=(visitor?'':weekHtml(w,pid,profile,now)+finalPanel(profile,now)+'<details class="rb-extra"><summary>Más prácticas y recursos</summary>')+'<div class="rb-recommend"><p class="eyebrow">Tu recorrido de hoy</p><h3>'+(recGroup?'Una propuesta para hoy: '+escape(recGroup.title):'¡Buen trabajo!')+'</h3><p>'+(recGroup?'Elegí uno o dos momentos cortos de práctica. Podés alternar con Lengua y parar cuando lo necesites.':'Ya recorriste las actividades disponibles. Podés consultar Temas o hacer un simulacro.')+'</p>'+(recGroup?button('start','Empezar práctica sugerida',rec,true):'')+'</div>'+
-          '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+button('writer','Taller de escritores')+button('exams','Simulacros abiertos')+'</div><details class="rb-work"><summary><strong>Repaso del programa Belgrano</strong></summary><p>Elegí uno o dos temas por día. No hace falta repetir todo.</p><h4>Matemática</h4><p>Naturales y divisibilidad · fracciones y decimales · proporcionalidad directa · medidas · triángulos, polígonos y perímetros · ángulos y sistema sexagesimal · problemas de varios pasos.</p><h4>Lengua</h4><p>Comprensión literal e inferencial · géneros, tramas y funciones · conectores y referentes · clases de palabras y verbos · oraciones unimembres y bimembres · paratextos · ortografía y puntuación · escritura narrativa y otros géneros.</p><p>Para repasar un tema puntual, entrá a Temas; para practicar una historia, entrá a Taller de escritores.</p></details><div class="rb-grid">'+groups.filter(g=>!['personal','check'].includes(g.id)).map(g=>{
+          '<div class="rb-review-entry">'+button('reviews','Mis devoluciones')+button('writer','Taller de escritores')+button('exams','Simulacros abiertos')+'</div><details class="rb-work"><summary><strong>Repaso del programa Belgrano</strong></summary><p>Elegí uno o dos temas por día. No hace falta repetir todo.</p><h4>Matemática</h4><p>Naturales, operaciones e inversas, divisibilidad, primos, MCM y DCM · fracciones y decimales (multiplicar y dividir decimales por naturales) · proporcionalidad directa · clasificación de ángulos, triángulos y polígonos convexos · propiedades de rectángulos, rombos y cuadrados · perímetros · problemas. Los contenidos adicionales del banco quedan disponibles como complemento.</p><h4>Lengua</h4><p>Comprensión literal e inferencial · géneros, tramas y funciones · conectores y referentes · clases de palabras y verbos · oraciones unimembres y bimembres · paratextos · ortografía y puntuación · elementos de la trama, comparación y personificación. La escritura de historias y entrevistas es práctica integradora, no un formato de examen confirmado.</p><p>Para repasar un tema puntual, entrá a Temas; para practicar una historia, entrá a Taller de escritores.</p></details><div class="rb-grid">'+groups.filter(g=>!['personal','check'].includes(g.id)).map(g=>{
             const next=nextTask(g.id,profile,now);
             return '<article class="rb-card"><span class="rb-icon" aria-hidden="true">'+escape(g.icon)+'</span><h3>'+escape(g.title)+'</h3><p>'+escape(g.desc)+'</p>'+
               button('start',next?'Practicar':g.id==='ret'?'Disponible más adelante':'Actividad realizada',g.id,false,!next)+'</article>';
