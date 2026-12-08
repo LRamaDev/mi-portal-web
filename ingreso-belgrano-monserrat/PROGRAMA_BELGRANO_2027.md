@@ -12,3 +12,6 @@ Fuente: programas de Matemática y Lengua y Literatura del curso de preingreso n
 - Inicio, nudo, desenlace: integración de trama narrativa. Redactar un cuento completo o una entrevista es práctica integradora, no requisito literal ni formato confirmado.
 ## Alcance de esta versión
 Ajuste del bloque Último entrenamiento y selección de Mi práctica de hoy / Desafíos de comprobación. Los ejercicios ya iniciados se conservan con sus consignas y registros originales; nuevas consignas mantienen índices y distinguen versión en registros locales. No se modifican banco general, IDs, simulacros históricos, diagnóstico, manual ni base de datos. Los ejercicios generales siguen disponibles para repaso voluntario. La tabla de habilidades contiene temas de ambos colegios y no se usa como lista oficial exclusiva. Revisión pendiente del banco general, manual y pruebas de navegador.
+
+## Comprobación de géneros (Unidad 2)
+Bloque independiente de ocho respuestas abiertas por perfil, con ejemplos distintos y ayuda memoria desplegable: cuento, mito, leyenda, fábula, noticia, anécdota, biografía y poema narrativo. Ejemplos originales e inventados, incluidos los que imitan textos no ficcionales. Conserva registros locales anteriores; no acredita dominio a partir de un solo intento.

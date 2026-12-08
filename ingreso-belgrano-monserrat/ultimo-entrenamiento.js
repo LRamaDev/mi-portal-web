@@ -81,6 +81,12 @@
       return replacement&&(!previous||previous.official2027)?replacement:task;
     });
   }
+  // Unidad 2: ocho géneros expresamente enumerados. Ejemplos originales de práctica.
+  const genreTips=[["Cuento","Ficción breve: personajes, conflicto y resolución."],["Mito","Tradición que suele explicar orígenes, con dioses o seres sobrenaturales."],["Leyenda","Tradición vinculada a un lugar, personaje o hecho, con elementos maravillosos."],["Fábula","Relato con enseñanza o moraleja; a menudo animales personificados."],["Noticia","Informa un hecho real de actualidad."],["Anécdota","Episodio breve y significativo, generalmente vivido."],["Biografía","Relata hechos de la vida de una persona real."],["Poema narrativo","Versos que cuentan una historia."]];
+  const genreExamples={"p1":[["leyenda","Desde hace generaciones, los habitantes de un pueblo serrano cuentan que una joven se convirtió en piedra junto al río. Dicen que la roca que aún se ve allí tiene su forma.","Es una tradición ligada a un lugar concreto y explica su rasgo mediante un hecho sobrenatural."],["noticia","El lunes 7 de diciembre, la biblioteca municipal abrió una nueva sala de lectura. Según informó la dirección, podrán utilizarla las escuelas de la ciudad.","Informa sobre un acontecimiento de actualidad e incluye fecha, lugar y fuente."],["fábula","Una liebre se burlaba de una tortuga por caminar despacio. Cuando la liebre se durmió durante una carrera, la tortuga llegó primero. La constancia vale más que la soberbia.","Los animales protagonizan una historia que transmite una enseñanza explícita."],["biografía","Manuel nació en Córdoba en 1940. Estudió música durante su juventud, trabajó como docente y años después fundó una escuela de arte. En 2010 recibió un reconocimiento por su trayectoria.","Resume distintos momentos de la vida de una persona; es un ejemplo ficticio del formato biográfico."],["mito","En el principio, cuando no existía el día, el dios del cielo encendió una esfera de fuego y la elevó sobre el mundo. Así explica un antiguo pueblo el nacimiento del Sol.","Explica un origen mediante seres divinos, dentro de una tradición."],["poema narrativo","Por el sendero iba Ana,\ncon una carta en la mano;\ncruzó el puente aquella tarde\ny se la entregó a su hermano.","Está escrito en versos y narra una sucesión de acciones."],["anécdota","El martes, cuando fui a comprar pan, saludé a alguien creyendo que era mi vecino. Resultó ser un desconocido. Los dos nos reímos del malentendido.","Cuenta un episodio breve, personal y curioso, presentado como vivido."],["cuento","Lucía encontró una llave en el jardín. Probó abrir el viejo baúl, pero no pudo. Entonces pidió ayuda a su hermano y juntos descubrieron una carta escondida.","Es un relato de ficción breve con personajes, conflicto y resolución."]],"p2":[["poema narrativo","Salió Tomás de su casa,\nperdió el sombrero en el río;\ncorrió detrás de la corriente\ny lo encontró junto a un nido.","Los versos cuentan una historia con acciones sucesivas."],["mito","Cuando la tierra todavía estaba seca, una diosa abrió su cántaro celestial y de él nacieron los mares. Así explicaban los antiguos el origen de las aguas.","Un relato tradicional explica el origen de un elemento del mundo mediante una divinidad."],["anécdota","Una vez llegué a la escuela con dos medias distintas. Recién lo descubrí en educación física. Mis compañeros y yo nos reímos durante todo el recreo.","Relata un episodio personal, breve y curioso."],["cuento","En una casa abandonada, Bruno oyó un ruido detrás de la puerta. Creyó que era un fantasma, pero al abrir descubrió un gatito atrapado y lo llevó a su casa.","Presenta una historia ficcional breve con conflicto y resolución."],["biografía","Elena nació en 1952. Se formó como científica, investigó durante décadas y publicó varios libros. Al jubilarse, continuó enseñando en su comunidad.","Organiza hechos de la vida y trayectoria de una persona; es un ejemplo ficticio del formato biográfico."],["fábula","Una hormiga compartió su alimento con un escarabajo herido. Más tarde, el escarabajo la ayudó a cruzar un charco. Quien ayuda a otros también puede necesitar ayuda.","La historia de animales termina con una enseñanza."],["leyenda","Los pobladores de una aldea cuentan que una niña desapareció junto a la laguna y se transformó en un pájaro blanco. Desde entonces, dicen que su canto anuncia la lluvia en ese lugar.","Es una tradición vinculada a un lugar que incorpora una transformación sobrenatural."],["noticia","El martes 8 de diciembre, el municipio inauguró una plaza con juegos accesibles. La secretaría de Obras Públicas anunció que el espacio estará abierto todos los días.","Comunica un acontecimiento reciente con fecha y fuente institucional."]]};
+  for(const pid of ['p1','p2']){
+    content[pid].generos=genreExamples[pid].map(([answer,fragment,solution])=>q('Leé el siguiente ejemplo de práctica y escribí el tipo de texto:\n\n'+fragment,answer,solution));
+  }
   const storageKey='ingreso-ultimo-entrenamiento-2026-v1';
   const norm=(s,strict=false)=>{let t=String(s).trim().toLowerCase().replace(/[.。]+$/,'').replace(/\s+/g,' ');return strict?t:t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
   const equivalents={'oposicion':['contraste','oposicion','adversativo','adversativa'],'causa':['causa','causal'],'tiempo':['tiempo','temporal'],'bajada':['bajada','subtitulo'],'preterito pluscuamperfecto':['preterito pluscuamperfecto','pluscuamperfecto'],'presente':['presente','presente del indicativo']};
@@ -96,7 +102,7 @@
   let state=load(), current=null, area=null, idx=0, panel=null;
   function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{/* La práctica sigue disponible en memoria. */}}
   function profile(){const ctx=window.IngresoNewsContext?.();return window.INGRESO_ACCESS_MODE==='family'&&/^ingreso-familiar:p[12]$/.test(ctx||'')?ctx.split(':')[1]:null;}
-  function data(){return state[current] ||= {matematica:{},lengua:{},story:{}};}
+  function data(){const d=state[current] ||= {matematica:{},lengua:{},story:{}};d.generos ||= {};return d;}
   function el(tag,txt,attrs={}){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;for(const [k,v] of Object.entries(attrs)){if(k==='class')x.className=v;else x.setAttribute(k,v);}return x;}
   function btn(text,fn){const b=el('button',text,{type:'button',class:'secondary-button'});b.addEventListener('click',fn);return b;}
   function home(){area=null;render();}
@@ -110,7 +116,7 @@
     panel.append(el('p','MIÉRCOLES 9 DE DICIEMBRE · RUMBO AL BELGRANO',{class:'eyebrow'}),el('h3','Último entrenamiento'));
     if(!area){
       panel.append(el('p','Elegí un bloque. Las actividades nuevas de Matemática priorizan el programa 2027. Resolvé con tranquilidad y revisá cada respuesta. Podés continuar más tarde en este dispositivo.'));
-      for(const [id,title] of [['matematica','Matemática'],['lengua','Lengua'],['story','Historia en papel']]){
+      for(const [id,title] of [['generos','Tipos de textos · 8 actividades'],['matematica','Matemática'],['lengua','Lengua'],['story','Historia en papel']]){
         const completed=id==='story'?data().story.finished:content[current][id].every((_,i)=>data()[id][i]?.done);
         panel.append(btn(title+(completed?' · Completado':''),()=>{area=id;idx=id==='story'?0:Math.max(0,content[current][id].findIndex((_,i)=>!data()[id][i]?.done));render();}));
       }
@@ -123,9 +129,16 @@
       storyChecks.forEach((s,i)=>{const l=el('label'),c=el('input',null,{type:'checkbox'});c.checked=!!data().story[i];c.addEventListener('change',()=>{data().story[i]=c.checked;data().story.finished=false;persist();});l.append(c,document.createTextNode(' '+s));wrap.append(l);});
       panel.append(wrap,btn('Marcar historia realizada en papel',()=>{data().story.finished=true;persist();home();}));return;
     }
+    if(area==='generos'){
+      const help=el('details'),list=el('ul');
+      help.append(el('summary','Ayuda memoria (intentá responder antes de abrirla)'));
+      genreTips.forEach(([name,desc])=>list.append(el('li',name+' — '+desc)));
+      help.append(list,el('p','No alcanza con una sola pista: los animales también aparecen en cuentos; un poema es narrativo si cuenta hechos. Los fragmentos son ejemplos inventados para practicar, incluidos los que imitan noticias o biografías.'));
+      panel.append(help);
+    }
     const tasks=currentTasks(), t=tasks[idx];
     const updated=area==='matematica'&&t===official2027[current]?.[idx];
-    panel.append(el('h4',(area==='matematica'?'Matemática':'Lengua')+' · Actividad '+(idx+1)+' de '+tasks.length),el('p',t.prompt));
+    panel.append(el('h4',(area==='matematica'?'Matemática':area==='generos'?'Tipos de textos':'Lengua')+' · Actividad '+(idx+1)+' de '+tasks.length),el('p',t.prompt,{style:'white-space:pre-wrap;'}));
     const record=data()[area][idx]||{},fields=[];
     const form=el('form',null,{style:'display:grid;gap:.75rem;margin:.75rem 0'});
     (t.pair?t.labels:['Tu respuesta']).forEach((label,i)=>{
@@ -136,7 +149,7 @@
     const feedback=el('div',null,{'aria-live':'polite',style:'padding:.5rem 0;white-space:pre-wrap;'});
     if(record.done)feedback.textContent=t.open?'Revisión personal: '+t.solution:'¡Bien! '+t.solution;
     const submit=el('button',t.open?'Ver ejemplo y revisar':'Comprobar respuesta',{type:'submit',class:'secondary-button'});
-    form.append(submit,feedback);form.addEventListener('submit',e=>{e.preventDefault();const vals=fields.map(x=>x.value.trim());if(vals.some(x=>!x))return;const ok=matches(t,vals);const old=data()[area][idx]||{};data()[area][idx]={...old,values:vals,done:old.done||ok,...(updated?{official2027:true}:{})};persist();feedback.textContent=t.open?'Compará tu respuesta con este ejemplo: '+t.solution:ok?'¡Bien! '+t.solution:'Revisá tu procedimiento. '+t.solution+' Probá otra vez.';});
+    form.append(submit,feedback);form.addEventListener('submit',e=>{e.preventDefault();const vals=fields.map(x=>x.value.trim());if(vals.some(x=>!x))return;const ok=matches(t,vals);const old=data()[area][idx]||{};data()[area][idx]={...old,values:vals,done:old.done||ok,...(updated?{official2027:true}:{})};persist();feedback.textContent=t.open?'Compará tu respuesta con este ejemplo: '+t.solution:ok?'¡Bien! '+t.solution:area==='generos'?'Revisá las pistas del fragmento. Tipo de texto: '+t.answer+'. '+t.solution+' Probá otra vez.':'Revisá tu procedimiento. '+t.solution+' Probá otra vez.';});
     panel.append(form);
     const nav=el('div',null,{style:'display:flex;flex-wrap:wrap;gap:.5rem;'});
     if(idx>0)nav.append(btn('Anterior',()=>{idx--;render();}));
