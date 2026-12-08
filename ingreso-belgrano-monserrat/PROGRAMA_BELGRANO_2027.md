@@ -15,3 +15,5 @@ Ajuste del bloque Último entrenamiento y selección de Mi práctica de hoy / De
 
 ## Comprobación de géneros (Unidad 2)
 Bloque independiente de ocho respuestas abiertas por perfil, con ejemplos distintos y ayuda memoria desplegable: cuento, mito, leyenda, fábula, noticia, anécdota, biografía y poema narrativo. Ejemplos originales e inventados, incluidos los que imitan textos no ficcionales. Conserva registros locales anteriores; no acredita dominio a partir de un solo intento.
+
+Versión 6.60.6: antes de practicar, ambos perfiles ingresan a una lectura guiada con ocho definiciones, ejemplos diferentes de los ejercicios, pistas y contrastes entre géneros. Pueden volver a leer sin perder respuestas. No se cambia la clave de almacenamiento ni el banco de comprobación.
