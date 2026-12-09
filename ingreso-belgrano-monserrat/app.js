@@ -27,6 +27,9 @@
   let supa = null;
   let authUser = null;
   let syncTimer = null;
+  // Módulos finales: cliente existente, sin exponer claves adicionales.
+  window.IngresoFinalSession=()=>window.INGRESO_ACCESS_MODE==='family'&&supa&&authUser?{client:supa,userId:authUser.id}:null;
+  function notifyFinalAuth(){setTimeout(()=>window.dispatchEvent(new Event('ingreso:final-auth')),0);}
   let recommendedArea = null;
   let saveReminderPending = false;
   let visitMetricsRequest = 0;
@@ -59,7 +62,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.60.8';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.60.9';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -77,7 +80,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.60.8').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.60.9').catch(() => {});
   }
 
   function bindUI() {
@@ -3485,8 +3488,8 @@
     if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) { renderFamily(); return; }
     try {
       supa = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-      supa.auth.getSession().then(({ data }) => { authUser = data.session?.user || null; if (authUser) loadRemoteState(); renderFamily(); });
-      supa.auth.onAuthStateChange((_event, sessionData) => { authUser = sessionData?.user || null; if (authUser) loadRemoteState(); renderFamily(); });
+      supa.auth.getSession().then(({ data }) => { authUser = data.session?.user || null; if (authUser) loadRemoteState(); renderFamily(); notifyFinalAuth(); });
+      supa.auth.onAuthStateChange((_event, sessionData) => { authUser = sessionData?.user || null; if (authUser) loadRemoteState(); renderFamily(); notifyFinalAuth(); });
     } catch (error) { console.error(error); supa = null; renderFamily(); }
   }
 

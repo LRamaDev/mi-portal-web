@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // Entrenamiento breve independiente: no toca historial, diagnóstico ni nube.
+  // Entrenamiento breve: registros separados del diagnóstico, sincronizados por perfil.
   const q=(prompt,answer,solution)=>({prompt,answer,solution});
   const n=(prompt,answer,solution)=>({...q(prompt,answer,solution),numeric:true});
   const commonStory='Escribí en papel una historia de 12 a 15 renglones: dos personajes encuentran un objeto inesperado y tienen que resolver un problema.';
@@ -114,6 +114,33 @@
   const load=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch{return {};}};
   let state=load(), current=null, area=null, idx=0, panel=null;
   function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{/* La práctica sigue disponible en memoria. */}}
+  function cloudEvent(block,item,payload){window.IngresoFinalCloud?.record(current,block,String(item),payload);}
+  function applyCloudRows(rows){
+    let changed=false;
+    for(const row of rows){
+      if(row.block_id==='dictado'||!['p1','p2'].includes(row.profile_id))continue;
+      const d=state[row.profile_id] ||= {matematica:{},lengua:{},story:{}}, block=row.block_id, p=row.payload||{}, incoming=p.record;
+      if(!incoming||!content[row.profile_id]||!(block==='story'||Array.isArray(content[row.profile_id][block])))continue;
+      d[block] ||= {};
+      if(block==='story'){
+        if((incoming._at||0)>=(d.story._at||0)){d.story={...d.story,...incoming};changed=true;}
+      }else{
+        const i=Number(row.item_id);if(!Number.isInteger(i)||i<0||i>=content[row.profile_id][block].length)continue;
+        const old=d[block][i]||{};
+        if((incoming._at||0)>=(old._at||0)){d[block][i]={...old,...incoming,done:!!(old.done||incoming.done)};changed=true;}
+        else if(incoming.done&&!old.done){old.done=true;changed=true;}
+      }
+    }
+    if(changed){persist();if(!area)render();}
+  }
+  function migrateLocal(pid){
+    const d=state[pid];if(!d)return;
+    for(const [block,records] of Object.entries(d)){
+      if(block==='story'){if(Object.keys(records||{}).length)window.IngresoFinalCloud?.legacy(pid,block,'story',{record:records});continue;}
+      if(!Array.isArray(content[pid]?.[block]))continue;
+      for(const [i,r] of Object.entries(records||{})){if(!r||r._at||!Array.isArray(r.values))continue;window.IngresoFinalCloud?.legacy(pid,block,i,{record:r,legacy:true});}
+    }
+  }
   function profile(){const ctx=window.IngresoNewsContext?.();return window.INGRESO_ACCESS_MODE==='family'&&/^ingreso-familiar:p[12]$/.test(ctx||'')?ctx.split(':')[1]:null;}
   function data(){const d=state[current] ||= {matematica:{},lengua:{},story:{}};for(const k of Object.keys(todayBank[current]))d[k] ||= {};d.generos ||= {};return d;}
   function el(tag,txt,attrs={}){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;for(const [k,v] of Object.entries(attrs)){if(k==='class')x.className=v;else x.setAttribute(k,v);}return x;}
@@ -137,8 +164,9 @@
     panel.replaceChildren();
     if(!current)return;
     panel.append(el('p','MIÉRCOLES 9 DE DICIEMBRE · RUMBO AL BELGRANO',{class:'eyebrow'}),el('h3','Entrenamiento del miércoles 9'));
+    panel.append(el('p',window.IngresoFinalCloud?.status(current)||'Guardado local; esperando conexión familiar.',{class:'eyebrow',id:'final-cloud-status','aria-live':'polite'}));
     if(!area){
-      panel.append(el('p','Elegí un bloque. Las actividades nuevas de Matemática priorizan el programa 2027. Resolvé con tranquilidad y revisá cada respuesta. Podés continuar más tarde en este dispositivo.'));
+      panel.append(el('p','Elegí un bloque. Las actividades nuevas de Matemática priorizan el programa 2027. Resolvé con tranquilidad y revisá cada respuesta. Podés continuar más tarde. Tus respuestas comprobadas se sincronizan cuando hay conexión.'));
       const schedule=[['generos','1. Tipos de textos'],['funciones','1b. Funciones del lenguaje'],['conectores','2. Conectores'],['verbos','3. Tiempos verbales'],['operaciones','Antes de Matemática · Partes de las operaciones'],['matematicaHoy','4. Matemática personalizada'],['geometria','5. Geometría visual'],['dictado','6. Dictado autónomo'],['story','Después de almorzar · Historia en papel']];
       for(const [id,title] of [...schedule,['matematica','Entrenamiento anterior · Matemática'],['lengua','Entrenamiento anterior · Lengua']]){
         if(id==='dictado'){panel.append(btn(title,()=>{const launch=document.querySelector('#dictado-entry button');if(launch&&!launch.disabled)launch.click();else document.getElementById('dictado-entry')?.scrollIntoView({block:'center'});}));continue;}
@@ -151,8 +179,8 @@
     if(area==='story'){
       panel.append(el('h4','Un descubrimiento inesperado'),el('p',commonStory),el('p','Esta historia es una práctica integradora, no una consigna oficial confirmada. Incluí los requisitos de abajo y revisalos antes de entregar. No hace falta escribir la historia en la app.'));
       const wrap=el('div',null,{style:'display:grid;gap:.5rem;margin:1rem 0;'});
-      storyChecks.forEach((s,i)=>{const l=el('label'),c=el('input',null,{type:'checkbox'});c.checked=!!data().story[i];c.addEventListener('change',()=>{data().story[i]=c.checked;data().story.finished=false;persist();});l.append(c,document.createTextNode(' '+s));wrap.append(l);});
-      panel.append(wrap,btn('Marcar historia realizada en papel',()=>{data().story.finished=true;persist();home();}));return;
+      storyChecks.forEach((s,i)=>{const l=el('label'),c=el('input',null,{type:'checkbox'});c.checked=!!data().story[i];c.addEventListener('change',()=>{data().story[i]=c.checked;data().story.finished=false;data().story._at=Date.now();persist();cloudEvent('story','story',{record:{...data().story},kind:'checklist'});});l.append(c,document.createTextNode(' '+s));wrap.append(l);});
+      panel.append(wrap,btn('Marcar historia realizada en papel',()=>{data().story.finished=true;data().story._at=Date.now();persist();cloudEvent('story','story',{record:{...data().story},kind:'paper-completed'});home();}));return;
     }
     if(area==='funciones-estudio'){
       panel.append(el('h4','Funciones del lenguaje · aprendé primero'),el('p','Preguntate para qué se dice o se escribe. Puede haber varias funciones, pero buscá la que predomina.'));
@@ -219,7 +247,7 @@
     const feedback=el('div',null,{'aria-live':'polite',style:'padding:.5rem 0;white-space:pre-wrap;'});
     if(record.done)feedback.textContent=t.open?'Revisión personal: '+t.solution:'¡Bien! '+t.solution;
     const submit=el('button',t.open?'Ver ejemplo y revisar':'Comprobar respuesta',{type:'submit',class:'secondary-button'});
-    form.append(submit,feedback);form.addEventListener('submit',e=>{e.preventDefault();const vals=fields.map(x=>x.value.trim());if(vals.some(x=>!x))return;const ok=matches(t,vals);const old=data()[area][idx]||{};data()[area][idx]={...old,values:vals,done:old.done||ok,...(updated?{official2027:true}:{})};persist();feedback.textContent=t.open?'Compará tu respuesta con este ejemplo: '+t.solution:ok?'¡Bien! '+t.solution:area==='generos'?'Revisá las pistas del fragmento. Tipo de texto: '+t.answer+'. '+t.solution+' Probá otra vez.':area==='funciones'?'Revisá la intención del mensaje. Función: '+t.answer+'. '+t.solution+' Probá otra vez.':'Revisá tu procedimiento. '+t.solution+' Probá otra vez.';});
+    form.append(submit,feedback);form.addEventListener('submit',e=>{e.preventDefault();const vals=fields.map(x=>x.value.trim());if(vals.some(x=>!x))return;const ok=matches(t,vals);const old=data()[area][idx]||{};data()[area][idx]={...old,values:vals,done:old.done||ok,_at:Date.now(),...(updated?{official2027:true}:{})};persist();cloudEvent(area,idx,{kind:'attempt',prompt:t.prompt,expected:t.answer,values:vals,correct:t.open?null:ok,record:{...data()[area][idx]}});feedback.textContent=t.open?'Compará tu respuesta con este ejemplo: '+t.solution:ok?'¡Bien! '+t.solution:area==='generos'?'Revisá las pistas del fragmento. Tipo de texto: '+t.answer+'. '+t.solution+' Probá otra vez.':area==='funciones'?'Revisá la intención del mensaje. Función: '+t.answer+'. '+t.solution+' Probá otra vez.':'Revisá tu procedimiento. '+t.solution+' Probá otra vez.';});
     panel.append(form);
     const nav=el('div',null,{style:'display:flex;flex-wrap:wrap;gap:.5rem;'});
     if(idx>0)nav.append(btn('Anterior',()=>{idx--;render();}));
@@ -230,7 +258,11 @@
     panel=document.getElementById('ultimo-entrenamiento');
     if(!panel)return;
     render();
-    window.addEventListener('ingreso:profile-changed',render);
+    window.addEventListener('ingreso:profile-changed',()=>{render();if(current)migrateLocal(current);});
+    window.addEventListener('ingreso:final-rows',e=>applyCloudRows(e.detail||[]));
+    window.addEventListener('ingreso:final-auth',()=>{if(current)migrateLocal(current);});
+    window.addEventListener('ingreso:final-status',()=>{const p=document.getElementById('final-cloud-status');if(p&&current)p.textContent=window.IngresoFinalCloud?.status(current)||'';});
+    if(current)migrateLocal(current);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
