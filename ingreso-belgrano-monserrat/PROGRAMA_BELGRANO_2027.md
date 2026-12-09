@@ -20,3 +20,6 @@ Versión 6.60.6: antes de practicar, ambos perfiles ingresan a una lectura guiad
 
 ## 6.60.7 — miércoles 9
 Recorrido destacado: tipos de textos, conectores, tiempos verbales, partes de las cuatro operaciones y sus inversas, matemática individualizada, geometría visual, acceso al dictado existente y escritura en papel. Nuevas claves independientes para cinco bloques, 36 consignas por perfil; se conservan las anteriores. Las ayudas memoria son materiales didácticos derivados del programa, no transcripciones oficiales. El taller usa almacenamiento local existente. Pendiente prueba en navegador.
+
+## 6.60.8 — funciones del lenguaje
+Se agrega un bloque de aprendizaje y ocho consignas por perfil, inmediatamente después de tipos de textos. Cuatro categorías del manual LEN-FUNC (informativa/referencial, expresiva/emotiva, apelativa/conativa y poética/literaria). El programa Unidad 1 exige reconocer la función predominante sin enumerar categorías; no se presentan las cuatro como listado oficial exhaustivo. Distinción género/trama/función, ejemplos diferentes a las prácticas y sinónimos aceptados. Conserva datos y clave local. Pendiente comprobación en navegador.
