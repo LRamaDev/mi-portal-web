@@ -1,4 +1,4 @@
-const CACHE='ingreso-bm-v6-60-10-tarde';
+const CACHE='ingreso-bm-v6-60-10-tarde-manual-bosque';
 
 const VERSION='6.60.10';
 const VERSIONED=[
@@ -108,7 +108,7 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET') return;
   const url=new URL(request.url);
-  if(url.origin!==location.origin) return;
+  if(url.origin!==location.origin || /\/recursos-manual\//.test(url.pathname)) return;
 
   const freshType =
     request.mode==='navigate' ||
