@@ -62,7 +62,7 @@
     try {
       // La URL cambia con la versión: evita que un service worker anterior entregue
       // habilidades sin videos durante la primera visita tras una actualización.
-      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.60.11';
+      const releaseVersion = document.querySelector('meta[name="app-version"]')?.content || '6.60.12';
       const [skillsData, exerciseData] = await Promise.all([
         fetch(`./data/habilidades.json?v=${encodeURIComponent(releaseVersion)}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('habilidades'); return r.json(); }),
         fetch('./data/ejercicios.json').then(r => { if (!r.ok) throw new Error('ejercicios'); return r.json(); })
@@ -80,7 +80,7 @@
     refreshGateNames();
     restoreActiveContext();
     setupSupabase();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.60.11').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=6.60.12').catch(() => {});
   }
 
   function bindUI() {
@@ -380,7 +380,7 @@
 
   function navigate(view) {
     if (!view || (window.INGRESO_ACCESS_MODE === 'visitor' && view === 'familia')) return;
-    if(view==='cierre'&&(window.INGRESO_ACCESS_MODE!=='family'||!['p1','p2'].includes(activeMode)))view='belgrano';
+    if(view==='cierre'&&(window.INGRESO_ACCESS_MODE!=='family'||!['p1','p2','together'].includes(activeMode)))view='belgrano';
     if (activeMode) writeSessionValue(ACTIVE_VIEW_KEY, view);
     // Desmontar los reproductores detiene el audio al salir de la pestaña correspondiente.
     if(view!=='familia')window.IngresoBelgrano?.hidePaper?.();
@@ -399,7 +399,7 @@
   }
 
   function renderAll({ preserveVideoPlayer = false } = {}) {
-    $('[data-family-cierre]').forEach(n=>n.hidden=!(window.INGRESO_ACCESS_MODE==='family'&&['p1','p2'].includes(activeMode)));
+    document.querySelectorAll('[data-family-cierre]').forEach(n=>{n.hidden=!(window.INGRESO_ACCESS_MODE==='family'&&['p1','p2','together'].includes(activeMode));});
     renderDashboard();
     renderSkills();
     if($('.view[data-view="belgrano"]')?.classList.contains('active'))renderBelgrano();

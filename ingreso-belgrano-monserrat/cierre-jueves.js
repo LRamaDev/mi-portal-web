@@ -39,7 +39,7 @@ function applyRows(rows){
 function render(){
  if(!host)return;const p=active();if(p!==pid){pid=p;screen='home';}
  host.replaceChildren();
- if(!pid){host.append(el('p','Elegí tu perfil individual para hacer el cierre.'));return;}
+ if(!pid){host.append(el('p','Elegí tu perfil individual para hacer el cierre. Las respuestas se guardan por separado.'));if(window.INGRESO_ACCESS_MODE==='family')host.append(btn('Cambiar perfil',()=>document.getElementById('profile-switch')?.click(),true));return;}
  const d=data();d.steps||={};d.checks||={};d.draft||={};
  host.append(el('p',null,{id:'cierre-cloud-status',class:'eyebrow','aria-live':'polite'}));status();
  if(screen!=='home')host.append(btn('← Volver al cierre',home));
