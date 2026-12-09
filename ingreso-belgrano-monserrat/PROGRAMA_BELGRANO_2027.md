@@ -17,3 +17,6 @@ Ajuste del bloque Último entrenamiento y selección de Mi práctica de hoy / De
 Bloque independiente de ocho respuestas abiertas por perfil, con ejemplos distintos y ayuda memoria desplegable: cuento, mito, leyenda, fábula, noticia, anécdota, biografía y poema narrativo. Ejemplos originales e inventados, incluidos los que imitan textos no ficcionales. Conserva registros locales anteriores; no acredita dominio a partir de un solo intento.
 
 Versión 6.60.6: antes de practicar, ambos perfiles ingresan a una lectura guiada con ocho definiciones, ejemplos diferentes de los ejercicios, pistas y contrastes entre géneros. Pueden volver a leer sin perder respuestas. No se cambia la clave de almacenamiento ni el banco de comprobación.
+
+## 6.60.7 — miércoles 9
+Recorrido destacado: tipos de textos, conectores, tiempos verbales, partes de las cuatro operaciones y sus inversas, matemática individualizada, geometría visual, acceso al dictado existente y escritura en papel. Nuevas claves independientes para cinco bloques, 36 consignas por perfil; se conservan las anteriores. Las ayudas memoria son materiales didácticos derivados del programa, no transcripciones oficiales. El taller usa almacenamiento local existente. Pendiente prueba en navegador.
