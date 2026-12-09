@@ -23,3 +23,6 @@ Recorrido destacado: tipos de textos, conectores, tiempos verbales, partes de la
 
 ## 6.60.8 — funciones del lenguaje
 Se agrega un bloque de aprendizaje y ocho consignas por perfil, inmediatamente después de tipos de textos. Cuatro categorías del manual LEN-FUNC (informativa/referencial, expresiva/emotiva, apelativa/conativa y poética/literaria). El programa Unidad 1 exige reconocer la función predominante sin enumerar categorías; no se presentan las cuatro como listado oficial exhaustivo. Distinción género/trama/función, ejemplos diferentes a las prácticas y sinónimos aceptados. Conserva datos y clave local. Pendiente comprobación en navegador.
+
+## 6.60.10 — repaso después del almuerzo
+Bloques independientes por perfil: A géneros, verbos/consecuencia, triángulos, acceso al dictado; V verbos, triángulos, ortografía y continuación del bloque de geometría ya iniciado. Historia en papel existente. Se aceptan denominaciones equivalentes de los futuros del indicativo y respuestas con persona explícita. Se identifica el error exclusivamente ortográfico en isósceles/minuendo sin alterar los registros históricos. Usa sincronización de eventos 6.60.9. Prueba de navegador pendiente.
