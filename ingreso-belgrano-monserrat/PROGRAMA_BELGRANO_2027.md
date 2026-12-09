@@ -29,3 +29,6 @@ Bloques independientes por perfil: A géneros, verbos/consecuencia, triángulos,
 
 ## 6.60.11 — cierre del jueves 10
 Pestaña Cierre familiar individual, disponible para anticipar el recorrido. Diez consignas nuevas por perfil, entrega única local con devolución posterior sin nota, sincronización mediante study_final_training_events (block_id cierreJueves, evento entrega con los diez ítems). Reutiliza los dos MP4 existentes y 16 accesos directos a fichas. Estrategias y cierre sin presión. No modifica historiales ni Aula Abierta. Prueba real de navegador y entrega pendiente.
+
+## 6.60.12 — visibilidad de Cierre
+Corrige el selector de un único nodo que interrumpía renderAll al intentar forEach. Muestra los tres accesos de Cierre en modos familiares p1, p2 y juntas; en modo juntas solicita seleccionar el perfil antes de resolver. Mantiene la restricción de visitante, almacenamiento, sincronización y ejercicios. Pendiente validación en navegador.
