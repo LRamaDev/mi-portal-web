@@ -26,3 +26,6 @@ Se agrega un bloque de aprendizaje y ocho consignas por perfil, inmediatamente d
 
 ## 6.60.10 — repaso después del almuerzo
 Bloques independientes por perfil: A géneros, verbos/consecuencia, triángulos, acceso al dictado; V verbos, triángulos, ortografía y continuación del bloque de geometría ya iniciado. Historia en papel existente. Se aceptan denominaciones equivalentes de los futuros del indicativo y respuestas con persona explícita. Se identifica el error exclusivamente ortográfico en isósceles/minuendo sin alterar los registros históricos. Usa sincronización de eventos 6.60.9. Prueba de navegador pendiente.
+
+## 6.60.11 — cierre del jueves 10
+Pestaña Cierre familiar individual, disponible para anticipar el recorrido. Diez consignas nuevas por perfil, entrega única local con devolución posterior sin nota, sincronización mediante study_final_training_events (block_id cierreJueves, evento entrega con los diez ítems). Reutiliza los dos MP4 existentes y 16 accesos directos a fichas. Estrategias y cierre sin presión. No modifica historiales ni Aula Abierta. Prueba real de navegador y entrega pendiente.
