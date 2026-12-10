@@ -456,6 +456,13 @@
       const [expenseCategory, setExpenseCategory] = useState('other');
       
       const [splitMode, setSplitMode] = useState('all');
+      const [activeSection, setActiveSection] = useState('personas');
+      const navigationRef = useRef(null);
+
+      const navigateTo = section => {
+        setActiveSection(section);
+        navigationRef.current?.scrollIntoView({ block: 'start' });
+      };
       const [toast, setToast] = useState(null);
       const [expandedPlayers, setExpandedPlayers] = useState({}); 
 
@@ -536,7 +543,9 @@
 
       // --- LÓGICA DE DIVISIÓN ---
       const toggleFormConsumer = id => {
-        setExpenseConsumers(ids => ids.includes(id) ? ids.filter(consumerId => consumerId !== id) : [...ids, id]);
+        const ids = selectedConsumers.map(person => person.id);
+        setExpenseConsumers(ids.includes(id) ? ids.filter(personId => personId !== id) : [...ids, id]);
+        setSplitMode('custom');
       };
 
       const handleAddExpense = (e) => {
@@ -735,6 +744,23 @@
 
           <main className="app-main">
             
+            <nav ref={navigationRef} aria-label="Secciones de Tercer Tiempo"
+              className="grid grid-cols-3 gap-1 scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-1">
+              {[
+                { id: 'personas', label: 'Personas' },
+                { id: 'gastos', label: 'Gastos', disabled: !players.length },
+                { id: 'resumen', label: 'Resumen', disabled: !expenses.length }
+              ].map(({ id, label, disabled }) => (
+                <button key={id} type="button" disabled={disabled}
+                  aria-current={activeSection === id ? 'page' : undefined}
+                  onClick={() => navigateTo(id)}
+                  className="min-h-11 rounded-xl px-1 py-2 text-xs font-bold text-gray-800 aria-[current=page]:bg-emerald-800 aria-[current=page]:text-white disabled:opacity-50">
+                  {label}
+                </button>
+              ))}
+            </nav>
+
+            {activeSection === 'personas' && (
             <section id="personas" aria-label="Personas" className="flex flex-col gap-6">
                 <div className="panel-card bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                   <h2 className="text-sm font-extrabold mb-4 flex items-center gap-2 text-gray-800">
@@ -801,14 +827,15 @@
                   )}
                   
                   {players.length > 0 && (
-                     <a href="#gastos" className="mt-3 w-full bg-gray-900 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+                     <button type="button" onClick={() => navigateTo('gastos')} className="mt-3 w-full bg-gray-900 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95">
                        Ir a gastos <IconChevronRight />
-                     </a>
+                     </button>
                   )}
                 </div>
             </section>
+            )}
 
-            {players.length > 0 && (
+            {activeSection === 'gastos' && (
               <section id="gastos" aria-label="Gastos" className="flex flex-col gap-6">
                 <div className="panel-card bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col gap-4">
                   <h2 className="text-sm font-extrabold text-gray-800 flex items-center gap-2">
@@ -859,22 +886,20 @@
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-gray-700">
-                        Repartir entre
-                        <select value={splitMode} onChange={event => {
-                          const mode = event.target.value;
-                          if (mode === 'custom') setExpenseConsumers(selectedConsumers.map(player => player.id));
-                          setSplitMode(mode);
-                        }} className="mt-2 w-full bg-gray-50 border border-gray-200 rounded-xl p-3">
-                          <option value="all">Todas las personas</option>
-                          <option value="adults">Solo adultos</option>
-                          <option value="custom">Elegir personas</option>
-                        </select>
-                      </label>
-                      {splitMode === 'custom' && (
+                      <h3 className="text-xs font-bold text-gray-700">Repartir entre</h3>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <button type="button" onClick={() => setSplitMode('all')} aria-pressed={splitMode === 'all'}
+                          className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold aria-pressed:bg-emerald-100">
+                          Todas las personas
+                        </button>
+                        <button type="button" onClick={() => setSplitMode('adults')} aria-pressed={splitMode === 'adults'}
+                          className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold aria-pressed:bg-emerald-100">
+                          Solo adultos
+                        </button>
+                      </div>
                       <div className="mt-2 bg-gray-50 rounded-xl border border-gray-200 p-2 flex flex-col gap-1">
                         {players.map(p => {
-                          const isSelected = expenseConsumers.includes(p.id);
+                          const isSelected = selectedConsumers.some(person => person.id === p.id);
                           return (
                             <button key={p.id} type="button" aria-pressed={isSelected} onClick={() => toggleFormConsumer(p.id)} className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors text-left text-sm ${isSelected ? 'bg-white shadow-sm border border-emerald-200' : 'hover:bg-gray-100 border border-transparent'}`}>
                               <span className={`font-bold ${isSelected ? 'text-gray-900' : 'text-gray-500'}`}>{p.name}</span>
@@ -885,7 +910,6 @@
                           );
                         })}
                       </div>
-                      )}
                     </div>
 
                     <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95">
@@ -938,15 +962,15 @@
                     </div>
                   )}
                   {expenses.length > 0 && (
-                     <a href="#resumen" className="mt-3 w-full bg-gray-900 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+                     <button type="button" onClick={() => navigateTo('resumen')} className="mt-3 w-full bg-gray-900 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95">
                        Ver resumen <IconChevronRight />
-                     </a>
+                     </button>
                   )}
                 </div>
               </section>
             )}
 
-            {expenses.length > 0 && (
+            {activeSection === 'resumen' && (
               <section id="resumen" aria-label="Resumen" className="flex flex-col gap-6">
                 <div className="grid grid-cols-3 gap-3">
                   <div className="summary-stat bg-white p-3.5 rounded-2xl border border-gray-200 shadow-sm text-center">
