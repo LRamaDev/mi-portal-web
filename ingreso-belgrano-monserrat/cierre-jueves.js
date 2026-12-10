@@ -65,10 +65,10 @@ function render(){
   const b=el('button','Entregar y ver explicaciones',{type:'submit',class:'primary-button'});form.append(b);form.addEventListener('submit',e=>{e.preventDefault();if(active()!==pid||d.submission)return;const values=inputs.map(fs=>fs.map(x=>x.value.trim()));if(values.some(v=>v.some(x=>!x))&&!confirm('Hay respuestas vacías. ¿Querés entregar igual?'))return;const items=BANK[pid].map((t,i)=>({id:i+1,prompt:t.prompt,expected:t.answer,values:values[i],explain:t.explain,...grade(t,values[i])}));const submission={kind:'cierre-submission',at:Date.now(),items};d.submission=submission;save();event('entrega',submission);render();});host.append(form);return;
  }
  if(screen==='tips'){
-  host.append(el('h3','Lo que ya sé'),el('p','Mirá el video del manual de tips y elegí las fichas que necesites recordar. No hace falta leerlas todas.'));
+  host.append(el('h3','Lo que ya sé'),el('p','Podés mirar el video de repaso y elegir las fichas del Belgrano 2027 que necesites recordar. No hace falta leerlas todas.'));
   const video=el('video',null,{controls:'',playsinline:'',preload:'none',style:'display:block;width:100%;max-width:760px;max-height:65vh;background:#10263e;border-radius:12px;margin:.7rem auto;'});const sources={horizontal:'./recursos-manual/video-horizontal.mp4',vertical:'./recursos-manual/video-vertical.mp4'};video.src=window.matchMedia('(max-width:600px)').matches?sources.vertical:sources.horizontal;video.setAttribute('aria-label','Video del manual de tips');
   const controls=el('div',null,{style:'display:flex;flex-wrap:wrap;gap:.5rem;'});for(const [k,label] of [['horizontal','Video horizontal'],['vertical','Video vertical']])controls.append(btn(label,()=>{video.pause();video.src=sources[k];video.load();}));host.append(video,controls);
-  const manual=el('a','Abrir manual completo y video',{href:'./manual-de-tips.html?v=bosque-1',class:'secondary-button'});host.append(manual);
+  const manual=el('a','Abrir manual Belgrano 2027',{href:'./manual-de-tips.html?v=belgrano-2027',class:'secondary-button'});host.append(manual);
   for(const [title,rows] of TIPS){host.append(el('h4',title));const grid=el('div',null,{style:'display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0;'});for(const [id,label] of rows)grid.append(el('button',label,{type:'button',class:'secondary-button','data-tip-id':id}));host.append(grid);}
   host.append(btn('Terminé mi repaso',()=>{mark('tips');show('strategies');},true));return;
  }
