@@ -1,8 +1,8 @@
-const CACHE='ingreso-bm-v6-60-13-cierre-celebracion-belgrano2027';
+const CACHE='ingreso-bm-v6-60-13-cierre-celebracion-belgrano2027-repaso';
 
 const VERSION='6.60.13';
 const VERSIONED=[
-  './cierre-jueves.js?v=6.60.13-manual2027',
+  './cierre-jueves.js?v=6.60.13-manual2027-repaso',
   './final-training-cloud.js?v=6.60.13',
   './ultimo-entrenamiento.js?v=6.60.13',
   './semana-entrega.js?v=6.60.13',
