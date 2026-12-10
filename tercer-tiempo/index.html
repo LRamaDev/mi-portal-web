@@ -26,7 +26,10 @@
       --ink: #1A1A1A;
       --muted: #55514B;
       --tint: #EAE3D8;
-      --rule: 1px solid var(--ink);
+      --olive: #34462E;
+      --sage: #E4E9DA;
+      --line: #C9C0B2;
+      --rule: 1px solid var(--line);
       --corner: 4px;
       --gutter: clamp(1rem, 4vw, 2rem);
       --display: Georgia, "Times New Roman", serif;
@@ -35,8 +38,13 @@
     body { margin: 0; background: var(--paper); color: var(--ink); }
     .app-shell { display: flex; flex-direction: column; max-width: 42rem; min-height: 100vh; margin: auto; }
 
-    .app-header { padding: 1.5rem var(--gutter); border-bottom: var(--rule); }
-    .brand-kicker { margin: 0 0 0.4rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .app-header {
+      padding: 1.5rem var(--gutter);
+      border-top: 5px solid var(--olive);
+      border-bottom: var(--rule);
+      background: var(--sage);
+    }
+    .brand-kicker { color: var(--olive); margin: 0 0 0.4rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
     .brand-title { margin: 0; font: 700 clamp(2rem, 8vw, 3.75rem)/0.98 var(--display); letter-spacing: -0.05em; }
     .brand-subtitle { margin-top: 0.65rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 
@@ -46,7 +54,7 @@
 
     .app-shell [class*="rounded"] { border-radius: var(--corner); }
     .app-shell [class*="shadow"] { box-shadow: none !important; }
-    .app-shell :is(.border, .border-t, .border-b) { border-color: var(--ink); }
+    .app-shell :is(.border, .border-t, .border-b) { border-color: var(--line); }
     .app-shell :is(.bg-white, .bg-gray-50) { background-color: var(--paper); }
     .app-shell :is([class*="text-gray-"], [class*="text-emerald-"], [class*="text-indigo-"], [class*="text-red-"]) { color: var(--ink); }
     .app-shell :is([class*="bg-emerald-100"], [class*="bg-indigo-100"], [class*="bg-red-100"], [class*="bg-orange-100"], [class*="bg-blue-100"], [class*="bg-purple-100"]) {
@@ -73,7 +81,7 @@
     .app-navigation button { min-height: 2.75rem; }
     .app-shell button:disabled { cursor: default; }
     .app-shell :is(button.bg-gray-900, button.bg-emerald-600, button.bg-emerald-700, button.share-action),
-    .app-shell button[aria-current="page"] { background: var(--ink); color: var(--paper); }
+    .app-shell button[aria-current="page"] { background: var(--olive); color: var(--paper); }
 
     .app-shell :is(.category-grid, .app-navigation) button:not(:disabled):hover,
     .app-shell :is(button.bg-gray-900, button.bg-emerald-600, button.bg-emerald-700, button.share-action):hover {
@@ -86,16 +94,23 @@
     .app-shell .participant-mark { border-color: var(--ink); }
     .app-shell [aria-pressed="true"] .participant-mark { background: var(--ink); color: var(--paper); }
 
-    .summary-stat { min-width: 0; }
+    .summary-overview { background: var(--sage); border: var(--rule); border-radius: var(--corner); }
+    .summary-stat { min-width: 0; padding: 0.85rem 0.4rem; }
+    .summary-stat + .summary-stat { border-left: var(--rule); }
+    .summary-overview .summary-stat > :last-child { color: var(--olive); font-size: clamp(0.9rem, 4vw, 1.3rem); }
+    .app-shell .settlement-panel { background: #FCFAF6; }
+    .transfer-row { border-top: var(--rule); padding: 1rem 0; }
+    .transfer-row + .transfer-row { margin-top: 0.25rem; }
+    .transfer-alias { margin-top: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
     .summary-stat > :last-child { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-    .summary-stat:first-child { background: var(--tint); }
     .app-shell .transfer-amount {
+      color: var(--olive);
       font: 700 clamp(1.45rem, 7vw, 2.4rem)/1.05 var(--display);
       font-variant-numeric: lining-nums tabular-nums;
       overflow-wrap: anywhere;
     }
-    .transfer-parties { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem 1rem; overflow-wrap: anywhere; }
-    .transfer-parties > :nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+    .transfer-parties { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: center; overflow-wrap: anywhere; }
+    .transfer-arrow { color: var(--olive); }
 
     .app-toast { border: var(--rule); background: var(--ink); color: var(--paper); }
     .app-footer { padding: 1rem var(--gutter) calc(1rem + env(safe-area-inset-bottom)); border-top: var(--rule); color: var(--muted); font-size: 0.75rem; }
@@ -766,23 +781,23 @@
 
             {activeSection === 'resumen' && (
               <section id="resumen" aria-label="Resumen" className="flex flex-col gap-6">
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="summary-stat bg-white p-3.5 rounded-2xl border border-gray-200 shadow-sm text-center">
+                <div className="summary-overview grid grid-cols-3">
+                  <div className="summary-stat text-center">
                     <span className="text-[9px] text-gray-500 uppercase font-extrabold block mb-1">Total</span>
                     <span className="text-sm font-black text-gray-900">${calculations.totalSpent.toLocaleString('es-AR')}</span>
                   </div>
-                  <div className="summary-stat bg-white p-3.5 rounded-2xl border border-gray-200 shadow-sm text-center">
-                    <span className="text-[9px] text-gray-500 uppercase font-extrabold block mb-1">Gente</span>
+                  <div className="summary-stat text-center">
+                    <span className="text-[9px] text-gray-500 uppercase font-extrabold block mb-1">Personas</span>
                     <span className="text-sm font-black text-gray-900">{players.length}</span>
                   </div>
-                  <div className="summary-stat bg-white p-3.5 rounded-2xl border border-gray-200 shadow-sm text-center">
+                  <div className="summary-stat text-center">
                     <span className="text-[9px] text-gray-500 uppercase font-extrabold block mb-1">Transf.</span>
                     <span className="text-sm font-black text-indigo-600">{calculations.transactions.length}</span>
                   </div>
                 </div>
 
-                <div className="panel-card bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col gap-4">
-                  <div className="flex flex-col gap-1.5 border-b border-gray-100 pb-3">
+                <div className="panel-card settlement-panel bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col gap-4">
+                  <div className="flex flex-col gap-1.5">
                     <h2 className="text-sm font-extrabold text-gray-800 flex items-center gap-2">
                       <span className="bg-emerald-100 text-emerald-600 p-1.5 rounded-lg"><IconReceipt /></span>
                       ¿Quién le paga a quién?
@@ -797,30 +812,25 @@
                   ) : (
                     <div className="flex flex-col gap-3">
                       {calculations.transactions.map((t, idx) => (
-                        <div key={idx} className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex flex-col shadow-sm">
+                        <div key={idx} className="transfer-row">
+                          <p className="transfer-amount mb-3">${formatMoney(t.amount)}</p>
                           <div className="transfer-parties">
                             <div className="flex flex-col">
-                              <span className="font-extrabold text-gray-900 text-sm">{t.from}</span>
-                              <span className="text-[10px] text-red-500 font-bold">Transfiere</span>
+                              <span className="text-xs text-gray-500">Transfiere</span>
+                              <span className="font-extrabold">{t.from}</span>
                             </div>
-                            
-                            <div className="flex flex-col items-center">
-                              <span className="transfer-amount">${formatMoney(t.amount)}</span>
-                            </div>
-
+                            <span className="transfer-arrow" aria-hidden="true"><IconChevronRight /></span>
                             <div className="flex flex-col text-right">
-                              <span className="font-extrabold text-gray-900 text-sm">{t.to}</span>
-                              <span className="text-[10px] text-emerald-600 font-bold">Recibe</span>
+                              <span className="text-xs text-gray-500">Recibe</span>
+                              <span className="font-extrabold">{t.to}</span>
                             </div>
                           </div>
-                          
-                          {/* Datos bancarios opcionales */}
-                          <div className="bg-white rounded-lg p-2.5 mt-3 border border-gray-100 flex flex-col gap-2">
-                             <div className="flex items-center gap-2 text-gray-700 text-xs font-bold">
-                               <IconBank />
-                               <span>{t.toAlias ? `Alias: ${t.toAlias}` : 'Sin alias cargado'}</span>
-                             </div>
-                          </div>
+                          {t.toAlias && (
+                            <p className="transfer-alias flex items-center justify-end gap-2 text-right text-xs">
+                              <span className="shrink-0"><IconBank /></span>
+                              <span className="min-w-0">Alias: {t.toAlias}</span>
+                            </p>
+                          )}
                         </div>
                       ))}
 
